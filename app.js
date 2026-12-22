@@ -2903,41 +2903,57 @@
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    // 海报底衬极简金色暗纹（纤细斜向拉丝线条 + 底部散落金色微粒点点，无夸张图标）
+    // 海报底衬金色暗纹（交错起伏流线细丝 + 多角度微光短丝 + 疏密散落金色微点，打破单向平行斜线）
     ctx.save();
-    ctx.strokeStyle = 'rgba(242, 198, 114, 0.055)';
-    ctx.lineWidth = 0.8;
-    for (let c = 40; c < W + H; c += 48) {
-      ctx.beginPath();
-      ctx.moveTo(0, c);
-      ctx.lineTo(c, 0);
-      ctx.stroke();
-    }
     const btmGlow = ctx.createRadialGradient(W * 0.5, H, 16, W * 0.5, H, 300);
     btmGlow.addColorStop(0, 'rgba(242, 198, 114, 0.14)');
     btmGlow.addColorStop(1, 'rgba(242, 198, 114, 0)');
     ctx.fillStyle = btmGlow;
     ctx.fillRect(0, H - 320, W, 320);
 
-    // 底部柔和流线细丝
-    [82, 46].forEach((offset, idx) => {
+    // 多向交错柔和流线细丝
+    const silkWaves = [
+      { m: [0, 180], c: [W * 0.32, 120, W * 0.68, 250, W, 168], op: 0.065, dash: [] },
+      { m: [0, 460], c: [W * 0.38, 530, W * 0.65, 390, W, 476], op: 0.06, dash: [3, 9] },
+      { m: [0, 760], c: [W * 0.28, 690, W * 0.72, 830, W, 742], op: 0.075, dash: [] },
+      { m: [150, 0], c: [70, H * 0.34, 240, H * 0.68, 130, H], op: 0.055, dash: [2, 8] },
+      { m: [W - 140, 0], c: [W - 55, H * 0.38, W - 230, H * 0.66, W - 120, H], op: 0.055, dash: [] },
+      { m: [0, H - 54], c: [W * 0.26, H - 118, W * 0.64, H - 14, W, H - 82], op: 0.14, dash: [] },
+      { m: [0, H - 96], c: [W * 0.34, H - 34, W * 0.70, H - 152, W, H - 64], op: 0.11, dash: [3, 8] }
+    ];
+    silkWaves.forEach((w) => {
       ctx.beginPath();
-      ctx.strokeStyle = idx === 0 ? 'rgba(242, 198, 114, 0.10)' : 'rgba(242, 198, 114, 0.14)';
+      ctx.strokeStyle = `rgba(242, 198, 114, ${w.op})`;
       ctx.lineWidth = 1;
-      if (idx === 0) ctx.setLineDash([3, 9]);
-      else ctx.setLineDash([]);
-      ctx.moveTo(0, H - offset);
-      ctx.bezierCurveTo(W * 0.30, H - offset - 38, W * 0.70, H - offset + 26, W, H - offset - 20);
+      ctx.setLineDash(w.dash);
+      ctx.moveTo(w.m[0], w.m[1]);
+      ctx.bezierCurveTo(w.c[0], w.c[1], w.c[2], w.c[3], w.c[4], w.c[5]);
       ctx.stroke();
     });
     ctx.setLineDash([]);
 
-    // 散落香槟金微粒点点（越靠近底部越细腻密集）
+    // 多角度微光细金丝（角度各不相同）
+    const wisps = [
+      [54, 130, 108, 152], [610, 148, 646, 92], [86, 610, 112, 668],
+      [626, 560, 580, 594], [92, H - 72, 156, H - 48], [268, H - 36, 294, H - 96],
+      [448, H - 92, 504, H - 50], [618, H - 42, 640, H - 104]
+    ];
+    ctx.lineCap = 'round';
+    wisps.forEach((seg, idx) => {
+      ctx.beginPath();
+      ctx.strokeStyle = `rgba(246, 213, 142, ${(0.10 + (idx % 3) * 0.025).toFixed(3)})`;
+      ctx.lineWidth = 1.1;
+      ctx.moveTo(seg[0], seg[1]);
+      ctx.lineTo(seg[2], seg[3]);
+      ctx.stroke();
+    });
+
+    // 散落香槟金微粒点点（大小、明暗、疏密自然变化）
     for (let i = 0; i < 64; i++) {
       const px = ((i * 137 + 43) % (W - 40)) + 20;
-      const pyRatio = (i * 73 + 19) % 100 / 100;
-      const py = i < 38 ? H - 24 - pyRatio * 240 : 40 + pyRatio * (H - 300);
-      const pr = 1.0 + ((i * 29) % 14) / 10;
+      const pyRatio = ((i * 73 + 19) % 100) / 100;
+      const py = i < 38 ? H - 22 - pyRatio * 235 : 40 + pyRatio * (H - 300);
+      const pr = 0.85 + ((i * 29) % 15) / 10;
       const alpha = i < 38 ? 0.14 + ((i * 17) % 18) / 100 : 0.08 + ((i * 13) % 12) / 100;
       ctx.beginPath();
       ctx.fillStyle = `rgba(252, 228, 172, ${alpha.toFixed(2)})`;

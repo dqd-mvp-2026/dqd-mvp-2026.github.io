@@ -78,10 +78,10 @@ html[data-theme="dark"] {
   --dp-shadow-card: 0 8px 22px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 236, 190, 0.08);
   --dp-shadow-bar: 0 -10px 28px rgba(0, 0, 0, 0.74);
 
-  /* 黑金极简线条 + 金色微粒点点暗纹（无夸张图标，仅纤细斜向拉丝金线、流线细丝与香槟金星尘微点） */
-  --dp-gold-pattern-canvas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23F2C672'%3E%3Cpath d='M0 40L40 0M0 80L80 0M0 120L120 0M0 160L160 0M40 160L160 40M80 160L160 80M120 160L160 120' stroke-width='0.55' stroke-opacity='0.068'/%3E%3Cpath d='M0 20L20 0M0 60L60 0M0 100L100 0M0 140L140 0M20 160L160 20M60 160L160 60M100 160L160 100M140 160L160 140' stroke-width='0.45' stroke-opacity='0.048' stroke-dasharray='1.6 7.4'/%3E%3Cpath d='M20 60L44 36M94 66L122 38M46 134L74 106M116 144L140 120' stroke-width='0.75' stroke-opacity='0.15' stroke-linecap='round'/%3E%3C/g%3E%3Cg fill='%23F6D58E'%3E%3Ccircle cx='18' cy='24' r='1.05' fill-opacity='0.22'/%3E%3Ccircle cx='52' cy='14' r='0.7' fill-opacity='0.14'/%3E%3Ccircle cx='88' cy='28' r='1.25' fill-opacity='0.25'/%3E%3Ccircle cx='134' cy='19' r='0.8' fill-opacity='0.15'/%3E%3Ccircle cx='148' cy='48' r='1.1' fill-opacity='0.20'/%3E%3Ccircle cx='33' cy='68' r='0.75' fill-opacity='0.14'/%3E%3Ccircle cx='71' cy='54' r='1.3' fill-opacity='0.26'/%3E%3Ccircle cx='112' cy='76' r='0.85' fill-opacity='0.17'/%3E%3Ccircle cx='14' cy='96' r='1.15' fill-opacity='0.21'/%3E%3Ccircle cx='59' cy='92' r='0.65' fill-opacity='0.12'/%3E%3Ccircle cx='98' cy='108' r='1.2' fill-opacity='0.24'/%3E%3Ccircle cx='142' cy='98' r='0.75' fill-opacity='0.14'/%3E%3Ccircle cx='27' cy='138' r='0.95' fill-opacity='0.19'/%3E%3Ccircle cx='78' cy='144' r='1.15' fill-opacity='0.22'/%3E%3Ccircle cx='116' cy='132' r='0.7' fill-opacity='0.13'/%3E%3Ccircle cx='151' cy='146' r='1.2' fill-opacity='0.23'/%3E%3C/g%3E%3C/svg%3E");
-  --dp-gold-pattern-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='104' viewBox='0 0 104 104'%3E%3Cg fill='none' stroke='%23F2C672'%3E%3Cpath d='M0 26L26 0M0 52L52 0M0 78L78 0M0 104L104 0M26 104L104 26M52 104L104 52M78 104L104 78' stroke-width='0.48' stroke-opacity='0.055'/%3E%3Cpath d='M16 36L34 18M64 88L84 68' stroke-width='0.65' stroke-opacity='0.12' stroke-linecap='round'/%3E%3C/g%3E%3Cg fill='%23F6D58E'%3E%3Ccircle cx='16' cy='18' r='0.85' fill-opacity='0.18'/%3E%3Ccircle cx='58' cy='14' r='0.65' fill-opacity='0.12'/%3E%3Ccircle cx='88' cy='26' r='1.05' fill-opacity='0.21'/%3E%3Ccircle cx='34' cy='46' r='1' fill-opacity='0.19'/%3E%3Ccircle cx='76' cy='52' r='0.7' fill-opacity='0.13'/%3E%3Ccircle cx='14' cy='74' r='0.75' fill-opacity='0.14'/%3E%3Ccircle cx='48' cy='82' r='1.1' fill-opacity='0.22'/%3E%3Ccircle cx='90' cy='88' r='0.85' fill-opacity='0.17'/%3E%3Ccircle cx='26' cy='96' r='0.65' fill-opacity='0.12'/%3E%3C/g%3E%3C/svg%3E");
-  --dp-gold-lines-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='260' viewBox='0 0 480 260'%3E%3Cg fill='none' stroke='%23F2C672'%3E%3Cpath d='M-10 236C125 198 325 252 490 210' stroke-width='0.7' stroke-opacity='0.16'/%3E%3Cpath d='M-10 216C145 176 335 234 490 188' stroke-width='0.6' stroke-opacity='0.12' stroke-dasharray='2 6'/%3E%3Cpath d='M-10 192C165 154 340 212 490 164' stroke-width='0.55' stroke-opacity='0.085'/%3E%3Cpath d='M-10 250C140 222 330 262 490 230' stroke-width='0.55' stroke-opacity='0.13'/%3E%3Cpath d='M36 248L84 200M152 254L212 194M286 246L338 194M396 252L448 200' stroke-width='0.65' stroke-opacity='0.12' stroke-linecap='round'/%3E%3C/g%3E%3Cg fill='%23FCE4AC'%3E%3Ccircle cx='24' cy='238' r='1.3' fill-opacity='0.30'/%3E%3Ccircle cx='54' cy='216' r='0.85' fill-opacity='0.20'/%3E%3Ccircle cx='82' cy='246' r='1.1' fill-opacity='0.26'/%3E%3Ccircle cx='112' cy='224' r='1.4' fill-opacity='0.32'/%3E%3Ccircle cx='138' cy='196' r='0.8' fill-opacity='0.16'/%3E%3Ccircle cx='168' cy='242' r='1.2' fill-opacity='0.28'/%3E%3Ccircle cx='196' cy='212' r='0.95' fill-opacity='0.22'/%3E%3Ccircle cx='226' cy='248' r='1.35' fill-opacity='0.32'/%3E%3Ccircle cx='254' cy='222' r='0.85' fill-opacity='0.19'/%3E%3Ccircle cx='282' cy='238' r='1.25' fill-opacity='0.29'/%3E%3Ccircle cx='314' cy='208' r='1' fill-opacity='0.22'/%3E%3Ccircle cx='344' cy='244' r='1.4' fill-opacity='0.31'/%3E%3Ccircle cx='372' cy='218' r='0.8' fill-opacity='0.18'/%3E%3Ccircle cx='406' cy='240' r='1.2' fill-opacity='0.28'/%3E%3Ccircle cx='434' cy='210' r='0.95' fill-opacity='0.21'/%3E%3Ccircle cx='462' cy='236' r='1.3' fill-opacity='0.29'/%3E%3Ccircle cx='42' cy='174' r='0.8' fill-opacity='0.14'/%3E%3Ccircle cx='96' cy='162' r='1.05' fill-opacity='0.17'/%3E%3Ccircle cx='158' cy='172' r='0.75' fill-opacity='0.13'/%3E%3Ccircle cx='218' cy='154' r='1.1' fill-opacity='0.18'/%3E%3Ccircle cx='274' cy='168' r='0.85' fill-opacity='0.15'/%3E%3Ccircle cx='332' cy='152' r='1' fill-opacity='0.16'/%3E%3Ccircle cx='388' cy='170' r='0.75' fill-opacity='0.13'/%3E%3Ccircle cx='446' cy='158' r='1.05' fill-opacity='0.17'/%3E%3Ccircle cx='74' cy='118' r='0.7' fill-opacity='0.10'/%3E%3Ccircle cx='186' cy='112' r='0.85' fill-opacity='0.11'/%3E%3Ccircle cx='304' cy='108' r='0.75' fill-opacity='0.10'/%3E%3Ccircle cx='418' cy='116' r='0.8' fill-opacity='0.11'/%3E%3C/g%3E%3C/svg%3E");
+  /* 黑金灵动流线 + 多角度交错细金丝 + 疏密星尘微点暗纹（打破单一方向平行斜线，呈现自然丝线起伏与多向微光变化） */
+  --dp-gold-pattern-canvas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23F2C672'%3E%3Cpath d='M0 46C65 12 175 80 240 46' stroke-width='0.6' stroke-opacity='0.085'/%3E%3Cpath d='M0 134C82 178 158 90 240 134' stroke-width='0.55' stroke-opacity='0.07'/%3E%3Cpath d='M0 202C70 168 170 236 240 202' stroke-width='0.5' stroke-opacity='0.065' stroke-dasharray='1.6 5.8'/%3E%3Cpath d='M74 0C36 78 112 162 74 240' stroke-width='0.55' stroke-opacity='0.068'/%3E%3Cpath d='M186 0C224 84 148 156 186 240' stroke-width='0.5' stroke-opacity='0.058' stroke-dasharray='2 7'/%3E%3Cpath d='M22 86Q46 92 68 104' stroke-width='0.75' stroke-opacity='0.14' stroke-linecap='round'/%3E%3Cpath d='M124 60L141 22' stroke-width='0.7' stroke-opacity='0.13' stroke-linecap='round'/%3E%3Cpath d='M146 96Q165 116 178 140' stroke-width='0.65' stroke-opacity='0.12' stroke-dasharray='1.5 4.5' stroke-linecap='round'/%3E%3Cpath d='M32 168Q62 150 96 155' stroke-width='0.7' stroke-opacity='0.13' stroke-linecap='round'/%3E%3Cpath d='M108 176L120 216' stroke-width='0.65' stroke-opacity='0.115' stroke-linecap='round'/%3E%3Cpath d='M192 74L225 48' stroke-width='0.7' stroke-opacity='0.13' stroke-linecap='round'/%3E%3Cpath d='M148 214L196 224' stroke-width='0.6' stroke-opacity='0.11' stroke-linecap='round'/%3E%3Cpath d='M48 20L26 52' stroke-width='0.55' stroke-opacity='0.095' stroke-dasharray='1.2 4.2' stroke-linecap='round'/%3E%3C/g%3E%3Cg fill='%23F6D58E'%3E%3Ccircle cx='28' cy='34' r='1.15' fill-opacity='0.24'/%3E%3Ccircle cx='35' cy='39' r='0.6' fill-opacity='0.15'/%3E%3Ccircle cx='88' cy='24' r='0.75' fill-opacity='0.14'/%3E%3Ccircle cx='138' cy='28' r='1.3' fill-opacity='0.26'/%3E%3Ccircle cx='146' cy='33' r='0.65' fill-opacity='0.15'/%3E%3Ccircle cx='206' cy='22' r='0.85' fill-opacity='0.17'/%3E%3Ccircle cx='58' cy='78' r='0.7' fill-opacity='0.13'/%3E%3Ccircle cx='71' cy='105' r='1.2' fill-opacity='0.23'/%3E%3Ccircle cx='112' cy='88' r='0.9' fill-opacity='0.18'/%3E%3Ccircle cx='168' cy='68' r='1.05' fill-opacity='0.21'/%3E%3Ccircle cx='222' cy='86' r='0.75' fill-opacity='0.14'/%3E%3Ccircle cx='18' cy='132' r='0.85' fill-opacity='0.16'/%3E%3Ccircle cx='62' cy='154' r='1.35' fill-opacity='0.27'/%3E%3Ccircle cx='55' cy='160' r='0.65' fill-opacity='0.15'/%3E%3Ccircle cx='132' cy='142' r='0.75' fill-opacity='0.14'/%3E%3Ccircle cx='178' cy='138' r='1.2' fill-opacity='0.24'/%3E%3Ccircle cx='185' cy='145' r='0.6' fill-opacity='0.14'/%3E%3Ccircle cx='216' cy='158' r='0.9' fill-opacity='0.18'/%3E%3Ccircle cx='36' cy='208' r='1.1' fill-opacity='0.22'/%3E%3Ccircle cx='94' cy='194' r='0.7' fill-opacity='0.13'/%3E%3Ccircle cx='122' cy='218' r='1.25' fill-opacity='0.25'/%3E%3Ccircle cx='164' cy='196' r='0.8' fill-opacity='0.16'/%3E%3Ccircle cx='204' cy='224' r='1.15' fill-opacity='0.22'/%3E%3Ccircle cx='228' cy='198' r='0.65' fill-opacity='0.13'/%3E%3C/g%3E%3C/svg%3E");
+  --dp-gold-pattern-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23F2C672'%3E%3Cpath d='M0 38C46 14 94 62 140 38' stroke-width='0.52' stroke-opacity='0.072'/%3E%3Cpath d='M92 0C118 46 66 94 92 140' stroke-width='0.48' stroke-opacity='0.062'/%3E%3Cpath d='M0 106C50 128 90 84 140 106' stroke-width='0.48' stroke-opacity='0.058' stroke-dasharray='1.4 5.2'/%3E%3Cpath d='M16 74Q32 65 48 61' stroke-width='0.65' stroke-opacity='0.115' stroke-linecap='round'/%3E%3Cpath d='M62 22L74 49' stroke-width='0.6' stroke-opacity='0.095' stroke-linecap='round'/%3E%3Cpath d='M104 74L128 94' stroke-width='0.65' stroke-opacity='0.11' stroke-linecap='round'/%3E%3Cpath d='M32 126L43 100' stroke-width='0.58' stroke-opacity='0.09' stroke-linecap='round'/%3E%3C/g%3E%3Cg fill='%23F6D58E'%3E%3Ccircle cx='22' cy='24' r='0.9' fill-opacity='0.18'/%3E%3Ccircle cx='75' cy='48' r='1.1' fill-opacity='0.22'/%3E%3Ccircle cx='81' cy='52' r='0.55' fill-opacity='0.13'/%3E%3Ccircle cx='118' cy='28' r='0.75' fill-opacity='0.15'/%3E%3Ccircle cx='48' cy='62' r='0.95' fill-opacity='0.19'/%3E%3Ccircle cx='18' cy='96' r='0.7' fill-opacity='0.13'/%3E%3Ccircle cx='66' cy='94' r='0.8' fill-opacity='0.15'/%3E%3Ccircle cx='126' cy='94' r='1.1' fill-opacity='0.21'/%3E%3Ccircle cx='42' cy='122' r='1.05' fill-opacity='0.20'/%3E%3Ccircle cx='98' cy='124' r='0.7' fill-opacity='0.14'/%3E%3C/g%3E%3C/svg%3E");
+  --dp-gold-lines-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='260' viewBox='0 0 480 260'%3E%3Cg fill='none' stroke='%23F2C672'%3E%3Cpath d='M-10 242C96 188 232 258 358 210S452 176 490 198' stroke-width='0.75' stroke-opacity='0.17'/%3E%3Cpath d='M-10 196C112 242 254 158 394 222S464 244 490 230' stroke-width='0.6' stroke-opacity='0.125'/%3E%3Cpath d='M-10 222C140 168 300 240 490 172' stroke-width='0.55' stroke-opacity='0.105' stroke-dasharray='1.8 6'/%3E%3Cpath d='M58 262C108 208 188 180 282 142' stroke-width='0.6' stroke-opacity='0.11'/%3E%3Cpath d='M424 262C370 214 282 194 176 150' stroke-width='0.55' stroke-opacity='0.095' stroke-dasharray='1.4 5.2'/%3E%3Cpath d='M26 212L66 228' stroke-width='0.7' stroke-opacity='0.14' stroke-linecap='round'/%3E%3Cpath d='M146 248L164 202' stroke-width='0.68' stroke-opacity='0.135' stroke-linecap='round'/%3E%3Cpath d='M234 186Q264 202 292 224' stroke-width='0.65' stroke-opacity='0.13' stroke-linecap='round'/%3E%3Cpath d='M346 244L388 214' stroke-width='0.7' stroke-opacity='0.14' stroke-linecap='round'/%3E%3Cpath d='M436 184L448 228' stroke-width='0.65' stroke-opacity='0.125' stroke-linecap='round'/%3E%3C/g%3E%3Cg fill='%23FCE4AC'%3E%3Ccircle cx='24' cy='238' r='1.35' fill-opacity='0.31'/%3E%3Ccircle cx='31' cy='243' r='0.65' fill-opacity='0.18'/%3E%3Ccircle cx='66' cy='228' r='1.05' fill-opacity='0.24'/%3E%3Ccircle cx='98' cy='246' r='1.2' fill-opacity='0.27'/%3E%3Ccircle cx='122' cy='214' r='0.8' fill-opacity='0.19'/%3E%3Ccircle cx='164' cy='202' r='1.35' fill-opacity='0.30'/%3E%3Ccircle cx='172' cy='208' r='0.65' fill-opacity='0.17'/%3E%3Ccircle cx='196' cy='238' r='1.1' fill-opacity='0.26'/%3E%3Ccircle cx='228' cy='248' r='1.4' fill-opacity='0.32'/%3E%3Ccircle cx='258' cy='216' r='0.85' fill-opacity='0.20'/%3E%3Ccircle cx='292' cy='224' r='1.25' fill-opacity='0.29'/%3E%3Ccircle cx='318' cy='198' r='0.9' fill-opacity='0.21'/%3E%3Ccircle cx='348' cy='244' r='1.35' fill-opacity='0.31'/%3E%3Ccircle cx='356' cy='238' r='0.6' fill-opacity='0.17'/%3E%3Ccircle cx='388' cy='214' r='1.1' fill-opacity='0.25'/%3E%3Ccircle cx='418' cy='242' r='1.25' fill-opacity='0.28'/%3E%3Ccircle cx='448' cy='228' r='1.3' fill-opacity='0.29'/%3E%3Ccircle cx='466' cy='198' r='0.85' fill-opacity='0.19'/%3E%3Ccircle cx='44' cy='176' r='0.85' fill-opacity='0.15'/%3E%3Ccircle cx='106' cy='162' r='1.1' fill-opacity='0.18'/%3E%3Ccircle cx='176' cy='150' r='0.95' fill-opacity='0.17'/%3E%3Ccircle cx='232' cy='166' r='0.75' fill-opacity='0.14'/%3E%3Ccircle cx='282' cy='142' r='1.15' fill-opacity='0.19'/%3E%3Ccircle cx='342' cy='162' r='0.85' fill-opacity='0.15'/%3E%3Ccircle cx='404' cy='154' r='1.05' fill-opacity='0.17'/%3E%3Ccircle cx='76' cy='118' r='0.7' fill-opacity='0.11'/%3E%3Ccircle cx='198' cy='110' r='0.85' fill-opacity='0.12'/%3E%3Ccircle cx='316' cy='108' r='0.75' fill-opacity='0.11'/%3E%3Ccircle cx='426' cy='118' r='0.8' fill-opacity='0.12'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* 盛典舞台深色 Token */
@@ -155,7 +155,7 @@ button {
     radial-gradient(120% 260px at 50% 220px, rgba(232, 185, 98, 0.07) 0%, transparent 74%),
     radial-gradient(110% 250px at 50% 100%, rgba(242, 198, 114, 0.11) 0%, rgba(197, 140, 50, 0.035) 56%, transparent 86%),
     var(--dp-gold-pattern-canvas);
-  background-size: 100% 100%, 100% 100%, 160px 160px;
+  background-size: 100% 100%, 100% 100%, 240px 240px;
   background-repeat: no-repeat, no-repeat, repeat;
   background-position: center top, center bottom, center top;
   position: relative;
@@ -191,7 +191,7 @@ button {
     radial-gradient(62% 44% at 50% 0%, rgba(255, 232, 175, 0.18) 0%, transparent 76%),
     var(--dp-gold-pattern-canvas),
     linear-gradient(180deg, #17130D 0%, #221A10 42%, #0B0D12 100%);
-  background-size: 100% 100%, 100% 100%, 160px 160px, 100% 100%;
+  background-size: 100% 100%, 100% 100%, 240px 240px, 100% 100%;
   border-bottom: 1px solid rgba(242, 198, 114, 0.18);
   color: #FFFFFF;
   position: relative;
@@ -830,7 +830,7 @@ body[data-mode="prod"] .dp-dark-header {
     var(--dp-gold-pattern-card),
     radial-gradient(90% 55% at 50% 100%, rgba(242, 198, 114, 0.08) 0%, transparent 75%),
     linear-gradient(175deg, rgba(28, 33, 46, 0.94) 0%, rgba(19, 23, 34, 0.94) 58%, rgba(14, 17, 25, 0.96) 100%);
-  background-size: 104px 104px, 100% 100%, 100% 100%;
+  background-size: 140px 140px, 100% 100%, 100% 100%;
   border-radius: 10px;
   border: 1px solid rgba(235, 190, 106, 0.28);
   box-shadow: var(--dp-shadow-card);
@@ -1546,7 +1546,7 @@ html[data-theme="dark"] .dp-team-crest.is-nation {
     var(--dp-gold-pattern-card),
     radial-gradient(85% 120% at 50% 100%, rgba(242, 198, 114, 0.13) 0%, transparent 74%),
     linear-gradient(180deg, rgba(20, 23, 32, 0.94) 0%, rgba(13, 15, 22, 0.96) 100%);
-  background-size: 104px 104px, 100% 100%, 100% 100%;
+  background-size: 140px 140px, 100% 100%, 100% 100%;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-top: 1px solid rgba(242, 198, 114, 0.34);
@@ -1767,7 +1767,7 @@ html[data-theme="dark"] .dp-team-crest.is-nation {
   background-image:
     var(--dp-gold-pattern-card),
     linear-gradient(180deg, rgba(26, 31, 44, 0.94) 0%, rgba(18, 22, 31, 0.95) 100%);
-  background-size: 104px 104px, 100% 100%;
+  background-size: 140px 140px, 100% 100%;
   border: 1px solid var(--dp-line3);
   border-radius: 10px;
   padding: 10px 7px;
@@ -1790,7 +1790,7 @@ html[data-theme="dark"] .dp-team-crest.is-nation {
     var(--dp-gold-pattern-card),
     radial-gradient(95% 62% at 50% 0%, rgba(245, 201, 112, 0.28) 0%, rgba(245, 201, 112, 0.05) 58%, transparent 100%),
     linear-gradient(180deg, rgba(34, 28, 19, 0.95) 0%, rgba(20, 24, 34, 0.95) 56%, rgba(16, 19, 27, 0.96) 100%);
-  background-size: 104px 104px, 100% 100%, 100% 100%;
+  background-size: 140px 140px, 100% 100%, 100% 100%;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.54), 0 0 18px rgba(242, 198, 114, 0.18), inset 0 1px 0 rgba(255, 244, 212, 0.28);
 }
 
@@ -1803,7 +1803,7 @@ html[data-theme="dark"] .dp-team-crest.is-nation {
     var(--dp-gold-pattern-card),
     radial-gradient(90% 58% at 50% 0%, rgba(203, 213, 225, 0.18) 0%, transparent 64%),
     linear-gradient(180deg, rgba(28, 33, 45, 0.95) 0%, rgba(19, 23, 32, 0.95) 60%, rgba(16, 19, 27, 0.96) 100%);
-  background-size: 104px 104px, 100% 100%, 100% 100%;
+  background-size: 140px 140px, 100% 100%, 100% 100%;
 }
 
 /* 季军台 NO.3（第三级：174px · 暖古铜金 + 细暗纹） */
@@ -1815,7 +1815,7 @@ html[data-theme="dark"] .dp-team-crest.is-nation {
     var(--dp-gold-pattern-card),
     radial-gradient(90% 58% at 50% 0%, rgba(224, 159, 115, 0.18) 0%, transparent 64%),
     linear-gradient(180deg, rgba(33, 25, 22, 0.95) 0%, rgba(19, 23, 32, 0.95) 60%, rgba(16, 19, 27, 0.96) 100%);
-  background-size: 104px 104px, 100% 100%, 100% 100%;
+  background-size: 140px 140px, 100% 100%, 100% 100%;
 }
 
 .dp-pod-badge {
@@ -2565,7 +2565,7 @@ html[data-theme="dark"] .dp-pod-card.place-3 .dp-pod-badge {
   background-image:
     var(--dp-gold-pattern-card),
     linear-gradient(180deg, rgba(24, 29, 40, 0.93) 0%, rgba(18, 22, 31, 0.95) 100%);
-  background-size: 104px 104px, 100% 100%;
+  background-size: 140px 140px, 100% 100%;
   border-radius: 10px;
   border: 1px solid var(--dp-line3);
   box-shadow: var(--dp-shadow-card);
@@ -3105,7 +3105,7 @@ html[data-theme="dark"] .dp-pod-card.place-3 .dp-pod-badge {
     var(--dp-gold-pattern-card),
     radial-gradient(90% 90% at 50% 0%, rgba(242, 198, 114, 0.12) 0%, transparent 70%),
     linear-gradient(180deg, rgba(24, 28, 38, 0.94) 0%, rgba(16, 19, 27, 0.96) 100%);
-  background-size: 104px 104px, 100% 100%, 100% 100%;
+  background-size: 140px 140px, 100% 100%, 100% 100%;
   border: 1px solid var(--dp-line3);
   border-radius: 10px;
   padding: 10px 12px;
@@ -3257,7 +3257,7 @@ html[data-theme="dark"] .dp-pod-card.place-3 .dp-pod-badge {
     radial-gradient(110% 44% at 50% 0%, rgba(242, 198, 114, 0.13) 0%, transparent 72%),
     radial-gradient(90% 38% at 50% 100%, rgba(242, 198, 114, 0.10) 0%, transparent 76%),
     linear-gradient(180deg, #1A1F2C 0%, #11141D 100%);
-  background-size: 104px 104px, 100% 100%, 100% 100%, 100% 100%;
+  background-size: 140px 140px, 100% 100%, 100% 100%, 100% 100%;
   border: 1px solid rgba(242, 198, 114, 0.30);
   color: var(--dp-color2);
   border-radius: 14px;
