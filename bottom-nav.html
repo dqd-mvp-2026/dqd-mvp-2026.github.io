@@ -1791,6 +1791,430 @@ html[data-theme="dark"] .dp-pod-card.place-3 .dp-pod-badge {
   color: #E2A987;
 }
 
+/* 实时榜单四栏头像 1v1 对比可点击触发器 */
+.dp-ava-cmp-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease;
+}
+
+.dp-ava-cmp-btn:active {
+  transform: scale(0.93);
+}
+
+.dp-ava-cmp-btn.is-pod {
+  margin-bottom: 7px;
+}
+
+.dp-pod-card.place-1 .dp-ava-cmp-btn.is-pod {
+  margin-bottom: 9px;
+}
+
+.dp-pod-card.place-3 .dp-ava-cmp-btn.is-pod {
+  margin-bottom: 5px;
+}
+
+.dp-ava-cmp-btn.is-pod .dp-pod-ava {
+  margin-bottom: 0;
+}
+
+.dp-ava-vs-tag {
+  position: absolute;
+  bottom: -3px;
+  right: -4px;
+  height: 14px;
+  padding: 0 4.5px;
+  border-radius: 100px;
+  background: #1D2328;
+  border: 1px solid rgba(48, 181, 68, 0.85);
+  color: #5CE070;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 12px;
+  letter-spacing: 0.2px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+
+.dp-ava-vs-tag.is-sm {
+  bottom: -2px;
+  right: -4px;
+  height: 13px;
+  padding: 0 3.5px;
+  font-size: 8.5px;
+  line-height: 11px;
+}
+
+/* ==================== 1v1 全年数据多维图对比弹窗 ==================== */
+.dp-cmp-head-title {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--dp-color2);
+  padding-right: 28px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dp-cmp-rule-pill {
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--dp-bg14);
+  color: var(--dp-color1);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.dp-cmp-vs-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--dp-bg2);
+  border: 0.5px solid var(--dp-line3);
+  margin-bottom: 10px;
+}
+
+.dp-cmp-fighter {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+}
+
+.dp-cmp-f-ava {
+  width: 48px;
+  height: 48px;
+  border-radius: 100px;
+  background: #1D2328;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dp-cmp-fighter.is-left .dp-cmp-f-ava {
+  border: 2px solid #30B544;
+  box-shadow: 0 2px 8px rgba(48, 181, 68, 0.24);
+}
+
+.dp-cmp-fighter.is-right .dp-cmp-f-ava {
+  border: 2px solid #1D9FF9;
+  box-shadow: 0 2px 8px rgba(29, 159, 249, 0.24);
+}
+
+.dp-cmp-fighter.is-empty .dp-cmp-f-ava {
+  background: var(--dp-bg1);
+  border: 1.5px dashed #1D9FF9;
+  box-shadow: none;
+  align-items: center;
+  color: #1D9FF9;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.dp-cmp-f-name {
+  font-size: 13.5px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--dp-color2);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dp-cmp-fighter.is-empty .dp-cmp-f-name {
+  color: #1D9FF9;
+  font-size: 12.5px;
+}
+
+.dp-cmp-f-meta {
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--dp-color4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.dp-cmp-vs-emblem {
+  width: 32px;
+  height: 32px;
+  border-radius: 100px;
+  background: #1D2328;
+  border: 1px solid rgba(226, 178, 122, 0.55);
+  color: #FFD58D;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dp-cmp-picker-box {
+  margin-bottom: 11px;
+}
+
+.dp-cmp-picker-lbl {
+  font-size: 11.5px;
+  color: var(--dp-color4);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dp-cmp-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.dp-cmp-pick-item {
+  padding: 5px 2px;
+  border-radius: 8px;
+  background: var(--dp-bg2);
+  border: 1px solid var(--dp-line3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.dp-cmp-pick-item:active {
+  transform: scale(0.95);
+}
+
+.dp-cmp-pick-item.is-selected {
+  background: rgba(29, 159, 249, 0.12);
+  border: 1.5px solid #1D9FF9;
+}
+
+.dp-cmp-pick-ava {
+  width: 32px;
+  height: 32px;
+  border-radius: 100px;
+  background: #1D2328;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.dp-cmp-pick-item.is-selected .dp-cmp-pick-ava {
+  border-color: #1D9FF9;
+}
+
+.dp-cmp-pick-nm {
+  font-size: 10.5px;
+  line-height: 13px;
+  font-weight: 500;
+  color: var(--dp-color2);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dp-cmp-pick-item.is-selected .dp-cmp-pick-nm {
+  color: #1D9FF9;
+  font-weight: 600;
+}
+
+.dp-cmp-scope-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  height: 34px;
+  margin-bottom: 10px;
+  background: var(--dp-bg1);
+  border: 1px solid var(--dp-line3);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.dp-cmp-scope-tab {
+  height: 100%;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--dp-color4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.dp-cmp-scope-tab + .dp-cmp-scope-tab {
+  border-left: 1px solid var(--dp-line3);
+}
+
+.dp-cmp-scope-tab.active {
+  background: rgba(48, 181, 68, 0.11);
+  color: var(--dp-color1);
+  font-weight: 600;
+}
+
+.dp-cmp-scope-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--dp-color1);
+}
+
+.dp-cmp-empty-guide {
+  padding: 22px 12px;
+  border-radius: 8px;
+  background: var(--dp-bg2);
+  border: 0.5px dashed var(--dp-line3);
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--dp-color4);
+}
+
+.dp-cmp-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 6px 8px 2px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--dp-color2);
+}
+
+.dp-cmp-lg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dp-cmp-lg-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.dp-cmp-lg-swatch.left {
+  background: #30B544;
+}
+
+.dp-cmp-lg-swatch.right {
+  background: #1D9FF9;
+}
+
+.dp-cmp-radar-svg {
+  width: 100%;
+  max-width: 342px;
+  height: auto;
+  display: block;
+}
+
+.dp-cmp-bars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dp-cmp-bar-row {
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: var(--dp-bg2);
+  border: 0.5px solid var(--dp-line3);
+}
+
+.dp-cmp-bar-nums {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.dp-cmp-val {
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 700;
+  color: var(--dp-color3);
+}
+
+.dp-cmp-val.is-left {
+  text-align: left;
+}
+
+.dp-cmp-val.is-right {
+  text-align: right;
+}
+
+.dp-cmp-val.is-left.is-win {
+  color: #30B544;
+}
+
+.dp-cmp-val.is-right.is-win {
+  color: #1D9FF9;
+}
+
+.dp-cmp-metric-nm {
+  font-size: 11px;
+  color: var(--dp-color4);
+  white-space: nowrap;
+}
+
+.dp-cmp-dual-track {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.dp-cmp-half-track {
+  height: 4.5px;
+  border-radius: 3px;
+  background: var(--dp-bg4);
+  overflow: hidden;
+  display: flex;
+}
+
+.dp-cmp-half-track.is-left {
+  justify-content: flex-end;
+}
+
+.dp-cmp-half-fill.is-left {
+  height: 100%;
+  background: #30B544;
+  border-radius: 3px;
+}
+
+.dp-cmp-half-fill.is-right {
+  height: 100%;
+  background: #1D9FF9;
+  border-radius: 3px;
+}
+
 .dp-pod-ava {
   width: 54px;
   height: 54px;
@@ -3414,14 +3838,10 @@ html[data-theme="dark"] .dp-pod-card.place-3 .dp-pod-badge {
     <!-- ==================== 模块 2：实时榜单（顶部内嵌跳转文章评论区实时飘屏） ==================== -->
     <main class="dp-page hidden" id="pageRank">
       <!-- 顶部：直接抓取本篇懂球帝跳转文章评论区的实时飘屏 -->
-      <section class="dp-danmaku-box" aria-label="文章评论区实时飘屏">
+      <section class="dp-danmaku-box" aria-label="实时热评">
         <div class="dp-dm-header">
           <div class="dp-dm-title-group">
-            <span class="dp-dm-title"><i class="dp-live-dot"></i>文章评论实时飘屏</span>
-            <span class="dp-dm-sync-tag" id="danmakuSyncBadge">同步主贴评论区</span>
-          </div>
-          <div class="dp-dm-tools">
-            <button type="button" class="dp-dm-btn green" id="btnGoArticleComment">去评论上墙 ›</button>
+            <span class="dp-dm-title"><i class="dp-live-dot"></i>实时热评</span>
           </div>
         </div>
 
@@ -4438,8 +4858,8 @@ window.MVP_DATA = {
         extraValue: '236次'
       },
       annualSplit: {
-        club: { apps: 46, starts: 43, goals: 31, assists: 23, keyPasses: 135, xg: 22.41, dribblesWon: 204 },
-        nt: { apps: 14, starts: 13, goals: 5, assists: 2, keyPasses: 20, xg: 3.48, dribblesWon: 32 }
+        club: { apps: 46, starts: 43, goals: 31, assists: 23, keyPasses: 135, xg: 22.41, dribblesWon: 204, passAccuracy: 79.9, tacklesPerGame: 1.13, interceptionsPerGame: 0.37, clearancesPerGame: 0.11, aerialsPerGame: 0.02 },
+        nt: { apps: 14, starts: 13, goals: 5, assists: 2, keyPasses: 20, xg: 3.48, dribblesWon: 32, passAccuracy: 82.1, tacklesPerGame: 1.21, interceptionsPerGame: 0.64, clearancesPerGame: 0.21, aerialsPerGame: 0.00 }
       },
       initialVotes: 246800,
       officialTiers: [
@@ -4503,8 +4923,8 @@ window.MVP_DATA = {
         extraValue: '83次'
       },
       annualSplit: {
-        club: { apps: 44, starts: 37, goals: 41, assists: 15, keyPasses: 71, xg: 30.40, dribblesWon: 41 },
-        nt: { apps: 15, starts: 15, goals: 15, assists: 2, keyPasses: 12, xg: 8.92, dribblesWon: 3 }
+        club: { apps: 44, starts: 37, goals: 41, assists: 15, keyPasses: 71, xg: 30.40, dribblesWon: 41, passAccuracy: 79.2, tacklesPerGame: 0.48, interceptionsPerGame: 0.18, clearancesPerGame: 0.70, aerialsPerGame: 1.16 },
+        nt: { apps: 15, starts: 15, goals: 15, assists: 2, keyPasses: 12, xg: 8.92, dribblesWon: 3, passAccuracy: 78.1, tacklesPerGame: 0.27, interceptionsPerGame: 0.13, clearancesPerGame: 0.67, aerialsPerGame: 1.40 }
       },
       initialVotes: 192400,
       officialTiers: [
@@ -4559,8 +4979,8 @@ window.MVP_DATA = {
         extraValue: '92.8%'
       },
       annualSplit: {
-        club: { apps: 44, starts: 35, goals: 3, assists: 1, keyPasses: 46, passAccuracy: 92.6, tacklesPerGame: 1.70 },
-        nt: { apps: 14, starts: 12, goals: 1, assists: 0, keyPasses: 13, passAccuracy: 93.3, tacklesPerGame: 2.36 }
+        club: { apps: 44, starts: 35, goals: 3, assists: 1, keyPasses: 46, xg: 2.47, dribblesWon: 15, passAccuracy: 92.6, tacklesPerGame: 1.70, interceptionsPerGame: 0.77, clearancesPerGame: 1.23, aerialsPerGame: 1.14 },
+        nt: { apps: 14, starts: 12, goals: 1, assists: 0, keyPasses: 13, xg: 0.62, dribblesWon: 5, passAccuracy: 93.3, tacklesPerGame: 2.36, interceptionsPerGame: 0.57, clearancesPerGame: 1.21, aerialsPerGame: 1.36 }
       },
       initialVotes: 139200,
       officialTiers: [
@@ -4622,8 +5042,8 @@ window.MVP_DATA = {
         extraValue: '133次'
       },
       annualSplit: {
-        club: { apps: 41, starts: 38, goals: 32, assists: 17, keyPasses: 99, xg: 21.53, dribblesWon: 76 },
-        nt: { apps: 12, starts: 9, goals: 11, assists: 6, keyPasses: 34, xg: 7.18, dribblesWon: 37 }
+        club: { apps: 41, starts: 38, goals: 32, assists: 17, keyPasses: 99, xg: 21.53, dribblesWon: 76, passAccuracy: 81.3, tacklesPerGame: 0.49, interceptionsPerGame: 0.15, clearancesPerGame: 0.00, aerialsPerGame: 0.12 },
+        nt: { apps: 12, starts: 9, goals: 11, assists: 6, keyPasses: 34, xg: 7.18, dribblesWon: 37, passAccuracy: 82.3, tacklesPerGame: 0.92, interceptionsPerGame: 0.08, clearancesPerGame: 0.08, aerialsPerGame: 0.08 }
       },
       initialVotes: 276500,
       officialTiers: [
@@ -4682,8 +5102,8 @@ window.MVP_DATA = {
         extraValue: '102次'
       },
       annualSplit: {
-        club: { apps: 49, starts: 46, goals: 32, assists: 5, keyPasses: 36, xg: 26.60, dribblesWon: 21 },
-        nt: { apps: 13, starts: 13, goals: 13, assists: 1, keyPasses: 11, xg: 10.53, dribblesWon: 2 }
+        club: { apps: 49, starts: 46, goals: 32, assists: 5, keyPasses: 36, xg: 26.60, dribblesWon: 21, passAccuracy: 67.2, tacklesPerGame: 0.29, interceptionsPerGame: 0.16, clearancesPerGame: 0.88, aerialsPerGame: 1.69 },
+        nt: { apps: 13, starts: 13, goals: 13, assists: 1, keyPasses: 11, xg: 10.53, dribblesWon: 2, passAccuracy: 64.4, tacklesPerGame: 0.38, interceptionsPerGame: 0.08, clearancesPerGame: 0.85, aerialsPerGame: 2.54 }
       },
       initialVotes: 158900,
       officialTiers: [
@@ -4739,8 +5159,8 @@ window.MVP_DATA = {
         extraValue: '381次'
       },
       annualSplit: {
-        club: { apps: 43, starts: 36, goals: 11, assists: 8, keyPasses: 63, passAccuracy: 88.9, tacklesPerGame: 1.60 },
-        nt: { apps: 16, starts: 13, goals: 8, assists: 7, keyPasses: 28, passAccuracy: 86.6, tacklesPerGame: 1.44 }
+        club: { apps: 43, starts: 36, goals: 11, assists: 8, keyPasses: 63, xg: 11.38, dribblesWon: 73, passAccuracy: 88.9, tacklesPerGame: 1.60, interceptionsPerGame: 0.63, clearancesPerGame: 0.93, aerialsPerGame: 1.14 },
+        nt: { apps: 16, starts: 13, goals: 8, assists: 7, keyPasses: 28, xg: 5.52, dribblesWon: 36, passAccuracy: 86.6, tacklesPerGame: 1.44, interceptionsPerGame: 0.25, clearancesPerGame: 0.62, aerialsPerGame: 0.31 }
       },
       initialVotes: 174300,
       officialTiers: [
@@ -4803,8 +5223,8 @@ window.MVP_DATA = {
         extraValue: '111次'
       },
       annualSplit: {
-        club: { apps: 42, starts: 28, goals: 22, assists: 14, keyPasses: 81, xg: 16.83, dribblesWon: 48 },
-        nt: { apps: 14, starts: 12, goals: 6, assists: 3, keyPasses: 30, xg: 2.95, dribblesWon: 13 }
+        club: { apps: 42, starts: 28, goals: 22, assists: 14, keyPasses: 81, xg: 16.83, dribblesWon: 48, passAccuracy: 83.3, tacklesPerGame: 0.14, interceptionsPerGame: 0.17, clearancesPerGame: 0.19, aerialsPerGame: 0.02 },
+        nt: { apps: 14, starts: 12, goals: 6, assists: 3, keyPasses: 30, xg: 2.95, dribblesWon: 13, passAccuracy: 81.7, tacklesPerGame: 0.43, interceptionsPerGame: 0.00, clearancesPerGame: 0.14, aerialsPerGame: 0.14 }
       },
       initialVotes: 92400,
       officialTiers: [
@@ -4866,8 +5286,8 @@ window.MVP_DATA = {
         extraValue: '190次'
       },
       annualSplit: {
-        club: { apps: 48, starts: 39, goals: 27, assists: 23, keyPasses: 154, xg: 14.44, dribblesWon: 130 },
-        nt: { apps: 18, starts: 15, goals: 8, assists: 10, keyPasses: 36, xg: 4.23, dribblesWon: 31 }
+        club: { apps: 48, starts: 39, goals: 27, assists: 23, keyPasses: 154, xg: 14.44, dribblesWon: 130, passAccuracy: 84.2, tacklesPerGame: 0.96, interceptionsPerGame: 0.35, clearancesPerGame: 0.27, aerialsPerGame: 0.23 },
+        nt: { apps: 18, starts: 15, goals: 8, assists: 10, keyPasses: 36, xg: 4.23, dribblesWon: 31, passAccuracy: 86.8, tacklesPerGame: 1.33, interceptionsPerGame: 0.56, clearancesPerGame: 0.06, aerialsPerGame: 0.06 }
       },
       initialVotes: 86700,
       officialTiers: [
@@ -4923,8 +5343,8 @@ window.MVP_DATA = {
         extraValue: '268次'
       },
       annualSplit: {
-        club: { apps: 50, starts: 47, goals: 4, assists: 11, keyPasses: 82, passAccuracy: 88.7, tacklesPerGame: 1.76 },
-        nt: { apps: 10, starts: 10, goals: 2, assists: 3, keyPasses: 25, passAccuracy: 92.6, tacklesPerGame: 1.30 }
+        club: { apps: 50, starts: 47, goals: 4, assists: 11, keyPasses: 82, xg: 2.43, dribblesWon: 21, passAccuracy: 88.7, tacklesPerGame: 1.76, interceptionsPerGame: 1.14, clearancesPerGame: 1.66, aerialsPerGame: 1.10 },
+        nt: { apps: 10, starts: 10, goals: 2, assists: 3, keyPasses: 25, xg: 0.22, dribblesWon: 6, passAccuracy: 92.6, tacklesPerGame: 1.30, interceptionsPerGame: 1.00, clearancesPerGame: 0.70, aerialsPerGame: 0.40 }
       },
       initialVotes: 98500,
       officialTiers: [
@@ -4979,28 +5399,8 @@ window.MVP_DATA = {
         extraValue: '316次'
       },
       annualSplit: {
-        club: {
-          apps: 41,
-          starts: 38,
-          goals: 6,
-          assists: 3,
-          passAccuracy: 92.1,
-          tacklesPerGame: 2.44,
-          interceptionsPerGame: 1.24,
-          clearancesPerGame: 2.95,
-          aerialsPerGame: 1.78
-        },
-        nt: {
-          apps: 14,
-          starts: 13,
-          goals: 0,
-          assists: 1,
-          passAccuracy: 91.8,
-          tacklesPerGame: 1.64,
-          interceptionsPerGame: 2.00,
-          clearancesPerGame: 2.79,
-          aerialsPerGame: 1.29
-        }
+        club: { apps: 41, starts: 38, goals: 6, assists: 3, keyPasses: 15, xg: 4.94, dribblesWon: 14, passAccuracy: 92.1, tacklesPerGame: 2.44, interceptionsPerGame: 1.24, clearancesPerGame: 2.95, aerialsPerGame: 1.78 },
+        nt: { apps: 14, starts: 13, goals: 0, assists: 1, keyPasses: 5, xg: 0.60, dribblesWon: 5, passAccuracy: 91.8, tacklesPerGame: 1.64, interceptionsPerGame: 2.00, clearancesPerGame: 2.79, aerialsPerGame: 1.29 }
       },
       initialVotes: 62800,
       officialTiers: [
@@ -7095,7 +7495,10 @@ window.MVP_DATA = {
               <span class="dp-pod-badge">${badge}</span>
               ${isVoted ? '<em class="dp-voted-mini">✓已投</em>' : ''}
             </div>
-            <div class="dp-pod-ava">${renderPlayerBust(item, 'pod')}</div>
+            <button type="button" class="dp-ava-cmp-btn is-pod" data-compare-ava="${item.id}" title="点击选择另一名球员进行1v1对比" aria-label="点击选择另一名球员与${escapeHTML(item.name)}进行1v1全年数据对比">
+              <div class="dp-pod-ava">${renderPlayerBust(item, 'pod')}</div>
+              <span class="dp-ava-vs-tag din-num">1v1</span>
+            </button>
             <div class="dp-pod-name">${escapeHTML(item.name)}</div>
             <div class="dp-pod-score din-num">${formatTabShare(item)}</div>
             <div class="dp-pod-sub din-num">${escapeHTML(formatTabSubMeta(item))}</div>
@@ -7119,7 +7522,10 @@ window.MVP_DATA = {
             <div class="dp-st-row" style="--club-aura:${tone}66;">
               <div class="dp-st-row-main">
                 <div class="dp-st-rank din-num">${rankStr}</div>
-                <div class="dp-st-ava">${renderPlayerBust(item, 'list')}</div>
+                <button type="button" class="dp-ava-cmp-btn is-list" data-compare-ava="${item.id}" title="点击选择另一名球员进行1v1对比" aria-label="点击选择另一名球员与${escapeHTML(item.name)}进行1v1全年数据对比">
+                  <div class="dp-st-ava">${renderPlayerBust(item, 'list')}</div>
+                  <span class="dp-ava-vs-tag is-sm din-num">1v1</span>
+                </button>
                 <div class="dp-st-mid">
                   <div class="dp-st-top">
                     <div class="dp-st-who">
@@ -7424,6 +7830,7 @@ window.MVP_DATA = {
   const modalBody = document.getElementById('modalBody');
 
   function openModal(html, opts = {}) {
+    modalBody.onclick = null;
     if (modalSheet) {
       modalSheet.classList.toggle('is-pure-image', Boolean(opts && opts.pureImage));
     }
@@ -7437,6 +7844,7 @@ window.MVP_DATA = {
     if (modalSheet) {
       modalSheet.classList.remove('is-pure-image');
     }
+    modalBody.onclick = null;
     modalBody.innerHTML = '';
     document.body.style.overflow = '';
   }
@@ -7534,6 +7942,303 @@ window.MVP_DATA = {
         });
       });
     }
+  }
+
+  /* ==================== 实时榜单四栏头像点击：1v1 全年数据多维图对比（仅限 1v1） ==================== */
+  const MASTER_COMPARE_DIMS = {
+    apps: { key: 'apps', label: '出场数', short: '出场数', decimals: 0, suffix: '', min: 0, clubCap: 50, ntCap: 18 },
+    starts: { key: 'starts', label: '首发数', short: '首发数', decimals: 0, suffix: '', min: 0, clubCap: 48, ntCap: 16 },
+    goals: { key: 'goals', label: '进球', short: '进球', decimals: 0, suffix: '', min: 0, clubCap: 42, ntCap: 15 },
+    assists: { key: 'assists', label: '助攻', short: '助攻', decimals: 0, suffix: '', min: 0, clubCap: 25, ntCap: 10 },
+    keyPasses: { key: 'keyPasses', label: '关键传球', short: '关键传球', decimals: 0, suffix: '', min: 0, clubCap: 155, ntCap: 38 },
+    xg: { key: 'xg', label: '预期进球', short: '预期进球', decimals: 2, suffix: '', min: 0, clubCap: 31, ntCap: 11 },
+    dribblesWon: { key: 'dribblesWon', label: '成功过人', short: '成功过人', decimals: 0, suffix: '', min: 0, clubCap: 205, ntCap: 40 },
+    passAccuracy: { key: 'passAccuracy', label: '传球成功率', short: '传球成功率', decimals: 1, suffix: '%', min: 60, clubCap: 95, ntCap: 95 },
+    tacklesPerGame: { key: 'tacklesPerGame', label: '场均抢断', short: '场均抢断', decimals: 2, suffix: '', min: 0, clubCap: 2.6, ntCap: 2.5 },
+    interceptionsPerGame: { key: 'interceptionsPerGame', label: '场均拦截', short: '场均拦截', decimals: 2, suffix: '', min: 0, clubCap: 1.5, ntCap: 2.1 },
+    clearancesPerGame: { key: 'clearancesPerGame', label: '场均解围', short: '场均解围', decimals: 2, suffix: '', min: 0, clubCap: 3.1, ntCap: 2.9 },
+    aerialsPerGame: { key: 'aerialsPerGame', label: '场均争顶', short: '场均争顶', decimals: 2, suffix: '', min: 0, clubCap: 2.0, ntCap: 2.6 }
+  };
+
+  function get1v1CompareDimensions(candA, candB) {
+    const posA = candA.position;
+    const posB = candB.position;
+    let keys;
+    if (posA === 'FW' && posB === 'FW') {
+      keys = ['apps', 'starts', 'goals', 'assists', 'keyPasses', 'xg', 'dribblesWon'];
+    } else if (posA === 'MF' && posB === 'MF') {
+      keys = ['apps', 'starts', 'goals', 'assists', 'keyPasses', 'passAccuracy', 'tacklesPerGame'];
+    } else if (posA === 'DF' && posB === 'DF') {
+      keys = ['apps', 'starts', 'goals', 'assists', 'passAccuracy', 'tacklesPerGame', 'interceptionsPerGame', 'clearancesPerGame', 'aerialsPerGame'];
+    } else if (posA === 'DF' || posB === 'DF') {
+      keys = ['apps', 'starts', 'goals', 'assists', 'keyPasses', 'passAccuracy', 'tacklesPerGame', 'interceptionsPerGame', 'clearancesPerGame'];
+    } else {
+      // FW vs MF：完整覆盖双方核心 9 维指标，基于同一标尺公平对比
+      keys = ['apps', 'starts', 'goals', 'assists', 'keyPasses', 'xg', 'dribblesWon', 'passAccuracy', 'tacklesPerGame'];
+    }
+    return keys.map((k) => MASTER_COMPARE_DIMS[k]);
+  }
+
+  function build1v1CompareRadarSVG(candA, candB, scopeKey) {
+    const dims = get1v1CompareDimensions(candA, candB);
+    const isNt = scopeKey === 'nt';
+    const dataA = ((candA.annualSplit || {})[isNt ? 'nt' : 'club']) || {};
+    const dataB = ((candB.annualSplit || {})[isNt ? 'nt' : 'club']) || {};
+
+    const colorA = '#30B544';
+    const fillA = 'rgba(48, 181, 68, 0.20)';
+    const colorB = '#1D9FF9';
+    const fillB = 'rgba(29, 159, 249, 0.18)';
+
+    const N = dims.length;
+    const cx = 184;
+    const cy = 126;
+    const maxR = 63;
+    const labelR = 79;
+    const angles = dims.map((_, i) => -Math.PI / 2 + (2 * Math.PI * i) / N);
+
+    const ringPolygon = (ratio) =>
+      angles
+        .map((a) => `${(cx + maxR * ratio * Math.cos(a)).toFixed(1)},${(cy + maxR * ratio * Math.sin(a)).toFixed(1)}`)
+        .join(' ');
+
+    const ringsSVG = [0.25, 0.5, 0.75, 1.0]
+      .map((r) => `<polygon points="${ringPolygon(r)}" fill="none" stroke="var(--dp-radar-grid)" stroke-width="1" />`)
+      .join('');
+
+    const axesSVG = angles
+      .map(
+        (a) =>
+          `<line x1="${cx}" y1="${cy}" x2="${(cx + maxR * Math.cos(a)).toFixed(1)}" y2="${(cy + maxR * Math.sin(a)).toFixed(1)}" stroke="var(--dp-radar-grid)" stroke-width="1" />`
+      )
+      .join('');
+
+    const coordsFor = (dataObj) =>
+      dims.map((d, i) => {
+        const cap = isNt ? d.ntCap : d.clubCap;
+        const ratio = normalizeDimRatio(dataObj[d.key], d.min, cap);
+        return [cx + maxR * ratio * Math.cos(angles[i]), cy + maxR * ratio * Math.sin(angles[i])];
+      });
+
+    const coordsA = coordsFor(dataA);
+    const coordsB = coordsFor(dataB);
+    const ptsA = coordsA.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+    const ptsB = coordsB.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+
+    const dotsA = coordsA
+      .map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.7" fill="${colorA}" />`)
+      .join('');
+    const dotsB = coordsB
+      .map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.7" fill="${colorB}" />`)
+      .join('');
+
+    const labelsSVG = dims
+      .map((d, i) => {
+        const a = angles[i];
+        const cosA = Math.cos(a);
+        const sinA = Math.sin(a);
+        const lx = cx + labelR * cosA;
+        let ly = cy + labelR * sinA;
+        let anchor = 'middle';
+        if (cosA > 0.24) anchor = 'start';
+        else if (cosA < -0.24) anchor = 'end';
+
+        if (sinA < -0.85) ly -= 8;
+        else if (sinA > 0.82) ly += 5;
+
+        const vAStr = formatMetricVal(dataA[d.key], d);
+        const vBStr = formatMetricVal(dataB[d.key], d);
+        return `
+          <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="10" fill="var(--dp-color2)" font-weight="600">
+            <tspan x="${lx.toFixed(1)}" dy="0">${escapeHTML(d.short)}</tspan>
+            <tspan x="${lx.toFixed(1)}" dy="12" font-family="D-DIN Exp, sans-serif" font-size="10" font-weight="700">
+              <tspan fill="${colorA}">${escapeHTML(vAStr)}</tspan><tspan fill="var(--dp-color5)"> / </tspan><tspan fill="${colorB}">${escapeHTML(vBStr)}</tspan>
+            </tspan>
+          </text>
+        `;
+      })
+      .join('');
+
+    return `
+      <svg class="dp-cmp-radar-svg" viewBox="0 0 368 250" aria-label="${escapeHTML(candA.name)}与${escapeHTML(candB.name)}1v1多维数据对比图">
+        ${ringsSVG}
+        ${axesSVG}
+        <polygon points="${ptsB}" fill="${fillB}" stroke="${colorB}" stroke-width="2" />
+        <polygon points="${ptsA}" fill="${fillA}" stroke="${colorA}" stroke-width="2.2" />
+        ${dotsB}
+        ${dotsA}
+        ${labelsSVG}
+      </svg>
+    `;
+  }
+
+  function render1v1StatBarsHTML(candA, candB, scopeKey) {
+    const dims = get1v1CompareDimensions(candA, candB);
+    const isNt = scopeKey === 'nt';
+    const dataA = ((candA.annualSplit || {})[isNt ? 'nt' : 'club']) || {};
+    const dataB = ((candB.annualSplit || {})[isNt ? 'nt' : 'club']) || {};
+
+    return `
+      <div class="dp-cmp-bars-list">
+        ${dims
+          .map((d) => {
+            const rawA = Number(dataA[d.key] || 0);
+            const rawB = Number(dataB[d.key] || 0);
+            const cap = isNt ? d.ntCap : d.clubCap;
+            const span = Math.max(0.0001, cap - d.min);
+            const pctA = Math.max(6, Math.min(100, ((rawA - d.min) / span) * 100));
+            const pctB = Math.max(6, Math.min(100, ((rawB - d.min) / span) * 100));
+            const winA = rawA > rawB + 1e-6;
+            const winB = rawB > rawA + 1e-6;
+            return `
+              <div class="dp-cmp-bar-row">
+                <div class="dp-cmp-bar-nums">
+                  <span class="dp-cmp-val is-left ${winA ? 'is-win' : ''} din-num">${escapeHTML(formatMetricVal(rawA, d))}</span>
+                  <span class="dp-cmp-metric-nm">${escapeHTML(d.label)}</span>
+                  <span class="dp-cmp-val is-right ${winB ? 'is-win' : ''} din-num">${escapeHTML(formatMetricVal(rawB, d))}</span>
+                </div>
+                <div class="dp-cmp-dual-track">
+                  <div class="dp-cmp-half-track is-left"><div class="dp-cmp-half-fill is-left" style="width:${pctA.toFixed(1)}%"></div></div>
+                  <div class="dp-cmp-half-track is-right"><div class="dp-cmp-half-fill is-right" style="width:${pctB.toFixed(1)}%"></div></div>
+                </div>
+              </div>
+            `;
+          })
+          .join('')}
+      </div>
+    `;
+  }
+
+  function open1v1CompareModal(primaryId, initialOpponentId = null) {
+    ensureRankAvatarsPackLoaded();
+    const allList =
+      (state.standings && Array.isArray(state.standings.candidates) && state.standings.candidates) ||
+      DATA.candidates;
+    const candA = allList.find((c) => c.id === primaryId) || DATA.candidates.find((c) => c.id === primaryId);
+    if (!candA) return;
+
+    let opponentId = initialOpponentId && initialOpponentId !== candA.id ? initialOpponentId : null;
+    let cmpScope = 'club';
+
+    const getShortCmpName = (p) =>
+      p.id === 'kane' ? '哈里-凯恩' : p.name.includes('-') ? p.name.split('-').pop() : p.name;
+
+    const getScopeTeamLabel = (cand, sc) => {
+      if (sc === 'nt') return cand.nation;
+      const ah = cand.annualHonors || {};
+      return (((ah.teamLabel || '').split('/')[0] || '').trim() || cand.club);
+    };
+
+    function renderCompareView() {
+      const candB = opponentId
+        ? allList.find((c) => c.id === opponentId) || DATA.candidates.find((c) => c.id === opponentId)
+        : null;
+      const otherNine = DATA.candidates
+        .filter((raw) => raw.id !== candA.id)
+        .map((raw) => allList.find((c) => c.id === raw.id) || raw);
+
+      const rightFighterHTML = candB
+        ? `
+          <div class="dp-cmp-fighter is-right">
+            <div class="dp-cmp-f-ava">${renderPlayerBust(candB, 'pod')}</div>
+            <div class="dp-cmp-f-name">${escapeHTML(candB.name)}</div>
+            <div class="dp-cmp-f-meta"><span>${getPosShortCn(candB.position)} ·</span>${renderTeamLogosHTML(getScopeTeamLabel(candB, cmpScope), 'sm')}</div>
+          </div>
+        `
+        : `
+          <div class="dp-cmp-fighter is-right is-empty">
+            <div class="dp-cmp-f-ava">+</div>
+            <div class="dp-cmp-f-name">选择对比球员</div>
+            <div class="dp-cmp-f-meta">点击下方头像选择 1 人</div>
+          </div>
+        `;
+
+      const pickerHTML = otherNine
+        .map((p) => {
+          const isSel = candB && candB.id === p.id;
+          return `
+            <button type="button" class="dp-cmp-pick-item ${isSel ? 'is-selected' : ''}" data-pick-opponent="${p.id}">
+              <div class="dp-cmp-pick-ava">${renderPlayerBust(p, 'list')}</div>
+              <span class="dp-cmp-pick-nm">${escapeHTML(getShortCmpName(p))}</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      const chartAndStatsHTML = candB
+        ? `
+          <div class="dp-cmp-scope-tabs" role="tablist">
+            <button type="button" class="dp-cmp-scope-tab ${cmpScope === 'club' ? 'active' : ''}" data-cmp-scope="club">俱乐部数据</button>
+            <button type="button" class="dp-cmp-scope-tab ${cmpScope === 'nt' ? 'active' : ''}" data-cmp-scope="nt">国家队数据</button>
+          </div>
+
+          <div class="dp-hm-radar-box" style="flex-direction:column;">
+            <div class="dp-cmp-legend-row">
+              <span class="dp-cmp-lg-item"><i class="dp-cmp-lg-swatch left"></i><span>${escapeHTML(getShortCmpName(candA))}</span>${renderTeamLogosHTML(getScopeTeamLabel(candA, cmpScope), 'sm')}</span>
+              <span class="dp-cmp-lg-item"><i class="dp-cmp-lg-swatch right"></i><span>${escapeHTML(getShortCmpName(candB))}</span>${renderTeamLogosHTML(getScopeTeamLabel(candB, cmpScope), 'sm')}</span>
+            </div>
+            ${build1v1CompareRadarSVG(candA, candB, cmpScope)}
+          </div>
+
+          ${render1v1StatBarsHTML(candA, candB, cmpScope)}
+        `
+        : `
+          <div class="dp-cmp-empty-guide">
+            请从上方点选 1 名候选球员，生成 1v1 全年数据多维对比图
+          </div>
+        `;
+
+      modalBody.innerHTML = `
+        <div class="dp-cmp-head-title">
+          <span>全年数据多维图对比</span>
+          <span class="dp-cmp-rule-pill">仅限 1v1</span>
+        </div>
+
+        <div class="dp-cmp-vs-stage">
+          <div class="dp-cmp-fighter is-left">
+            <div class="dp-cmp-f-ava">${renderPlayerBust(candA, 'pod')}</div>
+            <div class="dp-cmp-f-name">${escapeHTML(candA.name)}</div>
+            <div class="dp-cmp-f-meta"><span>${getPosShortCn(candA.position)} ·</span>${renderTeamLogosHTML(getScopeTeamLabel(candA, cmpScope), 'sm')}</div>
+          </div>
+          <div class="dp-cmp-vs-emblem din-num">1v1</div>
+          ${rightFighterHTML}
+        </div>
+
+        <div class="dp-cmp-picker-box">
+          <div class="dp-cmp-picker-lbl">
+            <span>${candB ? '点击头像可切换对比球员' : '选择 1 名对比球员'}</span>
+          </div>
+          <div class="dp-cmp-picker-grid">
+            ${pickerHTML}
+          </div>
+        </div>
+
+        ${chartAndStatsHTML}
+      `;
+    }
+
+    openModal('<div id="cmpHostLoading"></div>');
+    renderCompareView();
+
+    modalBody.onclick = (ev) => {
+      const pickBtn = ev.target.closest('[data-pick-opponent]');
+      if (pickBtn && pickBtn.dataset.pickOpponent) {
+        const nextId = pickBtn.dataset.pickOpponent;
+        if (nextId !== candA.id && nextId !== opponentId) {
+          opponentId = nextId;
+          renderCompareView();
+        }
+        return;
+      }
+      const scopeBtn = ev.target.closest('[data-cmp-scope]');
+      if (scopeBtn && scopeBtn.dataset.cmpScope) {
+        const nextScope = scopeBtn.dataset.cmpScope;
+        if (nextScope !== cmpScope) {
+          cmpScope = nextScope;
+          renderCompareView();
+        }
+      }
+    };
   }
 
   function openPlayerCardPreviewModal(candidateId) {
@@ -8398,7 +9103,10 @@ window.MVP_DATA = {
     document.getElementById('btnOpenRules').addEventListener('click', openRulesModal);
     document.getElementById('btnTopShare').addEventListener('click', openDefaultPoster);
     document.getElementById('btnSubmitBallot').addEventListener('click', handleBallotSubmitClick);
-    document.getElementById('btnGoArticleComment').addEventListener('click', handleJumpToArticleComments);
+    const btnGoComment = document.getElementById('btnGoArticleComment');
+    if (btnGoComment) {
+      btnGoComment.addEventListener('click', handleJumpToArticleComments);
+    }
 
     document.getElementById('positionFilters').addEventListener('click', (e) => {
       const btn = e.target.closest('.dp-chip');
@@ -8446,6 +9154,13 @@ window.MVP_DATA = {
       if (!btn) return;
       state.leaderboardTab = btn.dataset.tab;
       renderLeaderboard();
+    });
+
+    document.getElementById('pageRank').addEventListener('click', (e) => {
+      const avaBtn = e.target.closest('[data-compare-ava]');
+      if (avaBtn && avaBtn.dataset.compareAva) {
+        open1v1CompareModal(avaBtn.dataset.compareAva);
+      }
     });
 
     document.getElementById('btnCloseModal').addEventListener('click', closeModal);

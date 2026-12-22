@@ -396,8 +396,8 @@ window.MVP_DATA = {
         extraValue: '236次'
       },
       annualSplit: {
-        club: { apps: 46, starts: 43, goals: 31, assists: 23, keyPasses: 135, xg: 22.41, dribblesWon: 204 },
-        nt: { apps: 14, starts: 13, goals: 5, assists: 2, keyPasses: 20, xg: 3.48, dribblesWon: 32 }
+        club: { apps: 46, starts: 43, goals: 31, assists: 23, keyPasses: 135, xg: 22.41, dribblesWon: 204, passAccuracy: 79.9, tacklesPerGame: 1.13, interceptionsPerGame: 0.37, clearancesPerGame: 0.11, aerialsPerGame: 0.02 },
+        nt: { apps: 14, starts: 13, goals: 5, assists: 2, keyPasses: 20, xg: 3.48, dribblesWon: 32, passAccuracy: 82.1, tacklesPerGame: 1.21, interceptionsPerGame: 0.64, clearancesPerGame: 0.21, aerialsPerGame: 0.00 }
       },
       initialVotes: 246800,
       officialTiers: [
@@ -461,8 +461,8 @@ window.MVP_DATA = {
         extraValue: '83次'
       },
       annualSplit: {
-        club: { apps: 44, starts: 37, goals: 41, assists: 15, keyPasses: 71, xg: 30.40, dribblesWon: 41 },
-        nt: { apps: 15, starts: 15, goals: 15, assists: 2, keyPasses: 12, xg: 8.92, dribblesWon: 3 }
+        club: { apps: 44, starts: 37, goals: 41, assists: 15, keyPasses: 71, xg: 30.40, dribblesWon: 41, passAccuracy: 79.2, tacklesPerGame: 0.48, interceptionsPerGame: 0.18, clearancesPerGame: 0.70, aerialsPerGame: 1.16 },
+        nt: { apps: 15, starts: 15, goals: 15, assists: 2, keyPasses: 12, xg: 8.92, dribblesWon: 3, passAccuracy: 78.1, tacklesPerGame: 0.27, interceptionsPerGame: 0.13, clearancesPerGame: 0.67, aerialsPerGame: 1.40 }
       },
       initialVotes: 192400,
       officialTiers: [
@@ -517,8 +517,8 @@ window.MVP_DATA = {
         extraValue: '92.8%'
       },
       annualSplit: {
-        club: { apps: 44, starts: 35, goals: 3, assists: 1, keyPasses: 46, passAccuracy: 92.6, tacklesPerGame: 1.70 },
-        nt: { apps: 14, starts: 12, goals: 1, assists: 0, keyPasses: 13, passAccuracy: 93.3, tacklesPerGame: 2.36 }
+        club: { apps: 44, starts: 35, goals: 3, assists: 1, keyPasses: 46, xg: 2.47, dribblesWon: 15, passAccuracy: 92.6, tacklesPerGame: 1.70, interceptionsPerGame: 0.77, clearancesPerGame: 1.23, aerialsPerGame: 1.14 },
+        nt: { apps: 14, starts: 12, goals: 1, assists: 0, keyPasses: 13, xg: 0.62, dribblesWon: 5, passAccuracy: 93.3, tacklesPerGame: 2.36, interceptionsPerGame: 0.57, clearancesPerGame: 1.21, aerialsPerGame: 1.36 }
       },
       initialVotes: 139200,
       officialTiers: [
@@ -580,8 +580,8 @@ window.MVP_DATA = {
         extraValue: '133次'
       },
       annualSplit: {
-        club: { apps: 41, starts: 38, goals: 32, assists: 17, keyPasses: 99, xg: 21.53, dribblesWon: 76 },
-        nt: { apps: 12, starts: 9, goals: 11, assists: 6, keyPasses: 34, xg: 7.18, dribblesWon: 37 }
+        club: { apps: 41, starts: 38, goals: 32, assists: 17, keyPasses: 99, xg: 21.53, dribblesWon: 76, passAccuracy: 81.3, tacklesPerGame: 0.49, interceptionsPerGame: 0.15, clearancesPerGame: 0.00, aerialsPerGame: 0.12 },
+        nt: { apps: 12, starts: 9, goals: 11, assists: 6, keyPasses: 34, xg: 7.18, dribblesWon: 37, passAccuracy: 82.3, tacklesPerGame: 0.92, interceptionsPerGame: 0.08, clearancesPerGame: 0.08, aerialsPerGame: 0.08 }
       },
       initialVotes: 276500,
       officialTiers: [
@@ -640,8 +640,8 @@ window.MVP_DATA = {
         extraValue: '102次'
       },
       annualSplit: {
-        club: { apps: 49, starts: 46, goals: 32, assists: 5, keyPasses: 36, xg: 26.60, dribblesWon: 21 },
-        nt: { apps: 13, starts: 13, goals: 13, assists: 1, keyPasses: 11, xg: 10.53, dribblesWon: 2 }
+        club: { apps: 49, starts: 46, goals: 32, assists: 5, keyPasses: 36, xg: 26.60, dribblesWon: 21, passAccuracy: 67.2, tacklesPerGame: 0.29, interceptionsPerGame: 0.16, clearancesPerGame: 0.88, aerialsPerGame: 1.69 },
+        nt: { apps: 13, starts: 13, goals: 13, assists: 1, keyPasses: 11, xg: 10.53, dribblesWon: 2, passAccuracy: 64.4, tacklesPerGame: 0.38, interceptionsPerGame: 0.08, clearancesPerGame: 0.85, aerialsPerGame: 2.54 }
       },
       initialVotes: 158900,
       officialTiers: [
@@ -697,8 +697,8 @@ window.MVP_DATA = {
         extraValue: '381次'
       },
       annualSplit: {
-        club: { apps: 43, starts: 36, goals: 11, assists: 8, keyPasses: 63, passAccuracy: 88.9, tacklesPerGame: 1.60 },
-        nt: { apps: 16, starts: 13, goals: 8, assists: 7, keyPasses: 28, passAccuracy: 86.6, tacklesPerGame: 1.44 }
+        club: { apps: 43, starts: 36, goals: 11, assists: 8, keyPasses: 63, xg: 11.38, dribblesWon: 73, passAccuracy: 88.9, tacklesPerGame: 1.60, interceptionsPerGame: 0.63, clearancesPerGame: 0.93, aerialsPerGame: 1.14 },
+        nt: { apps: 16, starts: 13, goals: 8, assists: 7, keyPasses: 28, xg: 5.52, dribblesWon: 36, passAccuracy: 86.6, tacklesPerGame: 1.44, interceptionsPerGame: 0.25, clearancesPerGame: 0.62, aerialsPerGame: 0.31 }
       },
       initialVotes: 174300,
       officialTiers: [
@@ -761,8 +761,8 @@ window.MVP_DATA = {
         extraValue: '111次'
       },
       annualSplit: {
-        club: { apps: 42, starts: 28, goals: 22, assists: 14, keyPasses: 81, xg: 16.83, dribblesWon: 48 },
-        nt: { apps: 14, starts: 12, goals: 6, assists: 3, keyPasses: 30, xg: 2.95, dribblesWon: 13 }
+        club: { apps: 42, starts: 28, goals: 22, assists: 14, keyPasses: 81, xg: 16.83, dribblesWon: 48, passAccuracy: 83.3, tacklesPerGame: 0.14, interceptionsPerGame: 0.17, clearancesPerGame: 0.19, aerialsPerGame: 0.02 },
+        nt: { apps: 14, starts: 12, goals: 6, assists: 3, keyPasses: 30, xg: 2.95, dribblesWon: 13, passAccuracy: 81.7, tacklesPerGame: 0.43, interceptionsPerGame: 0.00, clearancesPerGame: 0.14, aerialsPerGame: 0.14 }
       },
       initialVotes: 92400,
       officialTiers: [
@@ -824,8 +824,8 @@ window.MVP_DATA = {
         extraValue: '190次'
       },
       annualSplit: {
-        club: { apps: 48, starts: 39, goals: 27, assists: 23, keyPasses: 154, xg: 14.44, dribblesWon: 130 },
-        nt: { apps: 18, starts: 15, goals: 8, assists: 10, keyPasses: 36, xg: 4.23, dribblesWon: 31 }
+        club: { apps: 48, starts: 39, goals: 27, assists: 23, keyPasses: 154, xg: 14.44, dribblesWon: 130, passAccuracy: 84.2, tacklesPerGame: 0.96, interceptionsPerGame: 0.35, clearancesPerGame: 0.27, aerialsPerGame: 0.23 },
+        nt: { apps: 18, starts: 15, goals: 8, assists: 10, keyPasses: 36, xg: 4.23, dribblesWon: 31, passAccuracy: 86.8, tacklesPerGame: 1.33, interceptionsPerGame: 0.56, clearancesPerGame: 0.06, aerialsPerGame: 0.06 }
       },
       initialVotes: 86700,
       officialTiers: [
@@ -881,8 +881,8 @@ window.MVP_DATA = {
         extraValue: '268次'
       },
       annualSplit: {
-        club: { apps: 50, starts: 47, goals: 4, assists: 11, keyPasses: 82, passAccuracy: 88.7, tacklesPerGame: 1.76 },
-        nt: { apps: 10, starts: 10, goals: 2, assists: 3, keyPasses: 25, passAccuracy: 92.6, tacklesPerGame: 1.30 }
+        club: { apps: 50, starts: 47, goals: 4, assists: 11, keyPasses: 82, xg: 2.43, dribblesWon: 21, passAccuracy: 88.7, tacklesPerGame: 1.76, interceptionsPerGame: 1.14, clearancesPerGame: 1.66, aerialsPerGame: 1.10 },
+        nt: { apps: 10, starts: 10, goals: 2, assists: 3, keyPasses: 25, xg: 0.22, dribblesWon: 6, passAccuracy: 92.6, tacklesPerGame: 1.30, interceptionsPerGame: 1.00, clearancesPerGame: 0.70, aerialsPerGame: 0.40 }
       },
       initialVotes: 98500,
       officialTiers: [
@@ -937,28 +937,8 @@ window.MVP_DATA = {
         extraValue: '316次'
       },
       annualSplit: {
-        club: {
-          apps: 41,
-          starts: 38,
-          goals: 6,
-          assists: 3,
-          passAccuracy: 92.1,
-          tacklesPerGame: 2.44,
-          interceptionsPerGame: 1.24,
-          clearancesPerGame: 2.95,
-          aerialsPerGame: 1.78
-        },
-        nt: {
-          apps: 14,
-          starts: 13,
-          goals: 0,
-          assists: 1,
-          passAccuracy: 91.8,
-          tacklesPerGame: 1.64,
-          interceptionsPerGame: 2.00,
-          clearancesPerGame: 2.79,
-          aerialsPerGame: 1.29
-        }
+        club: { apps: 41, starts: 38, goals: 6, assists: 3, keyPasses: 15, xg: 4.94, dribblesWon: 14, passAccuracy: 92.1, tacklesPerGame: 2.44, interceptionsPerGame: 1.24, clearancesPerGame: 2.95, aerialsPerGame: 1.78 },
+        nt: { apps: 14, starts: 13, goals: 0, assists: 1, keyPasses: 5, xg: 0.60, dribblesWon: 5, passAccuracy: 91.8, tacklesPerGame: 1.64, interceptionsPerGame: 2.00, clearancesPerGame: 2.79, aerialsPerGame: 1.29 }
       },
       initialVotes: 62800,
       officialTiers: [

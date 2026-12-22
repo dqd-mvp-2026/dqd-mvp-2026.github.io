@@ -1788,7 +1788,10 @@
               <span class="dp-pod-badge">${badge}</span>
               ${isVoted ? '<em class="dp-voted-mini">✓已投</em>' : ''}
             </div>
-            <div class="dp-pod-ava">${renderPlayerBust(item, 'pod')}</div>
+            <button type="button" class="dp-ava-cmp-btn is-pod" data-compare-ava="${item.id}" title="点击选择另一名球员进行1v1对比" aria-label="点击选择另一名球员与${escapeHTML(item.name)}进行1v1全年数据对比">
+              <div class="dp-pod-ava">${renderPlayerBust(item, 'pod')}</div>
+              <span class="dp-ava-vs-tag din-num">1v1</span>
+            </button>
             <div class="dp-pod-name">${escapeHTML(item.name)}</div>
             <div class="dp-pod-score din-num">${formatTabShare(item)}</div>
             <div class="dp-pod-sub din-num">${escapeHTML(formatTabSubMeta(item))}</div>
@@ -1812,7 +1815,10 @@
             <div class="dp-st-row" style="--club-aura:${tone}66;">
               <div class="dp-st-row-main">
                 <div class="dp-st-rank din-num">${rankStr}</div>
-                <div class="dp-st-ava">${renderPlayerBust(item, 'list')}</div>
+                <button type="button" class="dp-ava-cmp-btn is-list" data-compare-ava="${item.id}" title="点击选择另一名球员进行1v1对比" aria-label="点击选择另一名球员与${escapeHTML(item.name)}进行1v1全年数据对比">
+                  <div class="dp-st-ava">${renderPlayerBust(item, 'list')}</div>
+                  <span class="dp-ava-vs-tag is-sm din-num">1v1</span>
+                </button>
                 <div class="dp-st-mid">
                   <div class="dp-st-top">
                     <div class="dp-st-who">
@@ -2117,6 +2123,7 @@
   const modalBody = document.getElementById('modalBody');
 
   function openModal(html, opts = {}) {
+    modalBody.onclick = null;
     if (modalSheet) {
       modalSheet.classList.toggle('is-pure-image', Boolean(opts && opts.pureImage));
     }
@@ -2130,6 +2137,7 @@
     if (modalSheet) {
       modalSheet.classList.remove('is-pure-image');
     }
+    modalBody.onclick = null;
     modalBody.innerHTML = '';
     document.body.style.overflow = '';
   }
@@ -2227,6 +2235,303 @@
         });
       });
     }
+  }
+
+  /* ==================== 实时榜单四栏头像点击：1v1 全年数据多维图对比（仅限 1v1） ==================== */
+  const MASTER_COMPARE_DIMS = {
+    apps: { key: 'apps', label: '出场数', short: '出场数', decimals: 0, suffix: '', min: 0, clubCap: 50, ntCap: 18 },
+    starts: { key: 'starts', label: '首发数', short: '首发数', decimals: 0, suffix: '', min: 0, clubCap: 48, ntCap: 16 },
+    goals: { key: 'goals', label: '进球', short: '进球', decimals: 0, suffix: '', min: 0, clubCap: 42, ntCap: 15 },
+    assists: { key: 'assists', label: '助攻', short: '助攻', decimals: 0, suffix: '', min: 0, clubCap: 25, ntCap: 10 },
+    keyPasses: { key: 'keyPasses', label: '关键传球', short: '关键传球', decimals: 0, suffix: '', min: 0, clubCap: 155, ntCap: 38 },
+    xg: { key: 'xg', label: '预期进球', short: '预期进球', decimals: 2, suffix: '', min: 0, clubCap: 31, ntCap: 11 },
+    dribblesWon: { key: 'dribblesWon', label: '成功过人', short: '成功过人', decimals: 0, suffix: '', min: 0, clubCap: 205, ntCap: 40 },
+    passAccuracy: { key: 'passAccuracy', label: '传球成功率', short: '传球成功率', decimals: 1, suffix: '%', min: 60, clubCap: 95, ntCap: 95 },
+    tacklesPerGame: { key: 'tacklesPerGame', label: '场均抢断', short: '场均抢断', decimals: 2, suffix: '', min: 0, clubCap: 2.6, ntCap: 2.5 },
+    interceptionsPerGame: { key: 'interceptionsPerGame', label: '场均拦截', short: '场均拦截', decimals: 2, suffix: '', min: 0, clubCap: 1.5, ntCap: 2.1 },
+    clearancesPerGame: { key: 'clearancesPerGame', label: '场均解围', short: '场均解围', decimals: 2, suffix: '', min: 0, clubCap: 3.1, ntCap: 2.9 },
+    aerialsPerGame: { key: 'aerialsPerGame', label: '场均争顶', short: '场均争顶', decimals: 2, suffix: '', min: 0, clubCap: 2.0, ntCap: 2.6 }
+  };
+
+  function get1v1CompareDimensions(candA, candB) {
+    const posA = candA.position;
+    const posB = candB.position;
+    let keys;
+    if (posA === 'FW' && posB === 'FW') {
+      keys = ['apps', 'starts', 'goals', 'assists', 'keyPasses', 'xg', 'dribblesWon'];
+    } else if (posA === 'MF' && posB === 'MF') {
+      keys = ['apps', 'starts', 'goals', 'assists', 'keyPasses', 'passAccuracy', 'tacklesPerGame'];
+    } else if (posA === 'DF' && posB === 'DF') {
+      keys = ['apps', 'starts', 'goals', 'assists', 'passAccuracy', 'tacklesPerGame', 'interceptionsPerGame', 'clearancesPerGame', 'aerialsPerGame'];
+    } else if (posA === 'DF' || posB === 'DF') {
+      keys = ['apps', 'starts', 'goals', 'assists', 'keyPasses', 'passAccuracy', 'tacklesPerGame', 'interceptionsPerGame', 'clearancesPerGame'];
+    } else {
+      // FW vs MF：完整覆盖双方核心 9 维指标，基于同一标尺公平对比
+      keys = ['apps', 'starts', 'goals', 'assists', 'keyPasses', 'xg', 'dribblesWon', 'passAccuracy', 'tacklesPerGame'];
+    }
+    return keys.map((k) => MASTER_COMPARE_DIMS[k]);
+  }
+
+  function build1v1CompareRadarSVG(candA, candB, scopeKey) {
+    const dims = get1v1CompareDimensions(candA, candB);
+    const isNt = scopeKey === 'nt';
+    const dataA = ((candA.annualSplit || {})[isNt ? 'nt' : 'club']) || {};
+    const dataB = ((candB.annualSplit || {})[isNt ? 'nt' : 'club']) || {};
+
+    const colorA = '#30B544';
+    const fillA = 'rgba(48, 181, 68, 0.20)';
+    const colorB = '#1D9FF9';
+    const fillB = 'rgba(29, 159, 249, 0.18)';
+
+    const N = dims.length;
+    const cx = 184;
+    const cy = 126;
+    const maxR = 63;
+    const labelR = 79;
+    const angles = dims.map((_, i) => -Math.PI / 2 + (2 * Math.PI * i) / N);
+
+    const ringPolygon = (ratio) =>
+      angles
+        .map((a) => `${(cx + maxR * ratio * Math.cos(a)).toFixed(1)},${(cy + maxR * ratio * Math.sin(a)).toFixed(1)}`)
+        .join(' ');
+
+    const ringsSVG = [0.25, 0.5, 0.75, 1.0]
+      .map((r) => `<polygon points="${ringPolygon(r)}" fill="none" stroke="var(--dp-radar-grid)" stroke-width="1" />`)
+      .join('');
+
+    const axesSVG = angles
+      .map(
+        (a) =>
+          `<line x1="${cx}" y1="${cy}" x2="${(cx + maxR * Math.cos(a)).toFixed(1)}" y2="${(cy + maxR * Math.sin(a)).toFixed(1)}" stroke="var(--dp-radar-grid)" stroke-width="1" />`
+      )
+      .join('');
+
+    const coordsFor = (dataObj) =>
+      dims.map((d, i) => {
+        const cap = isNt ? d.ntCap : d.clubCap;
+        const ratio = normalizeDimRatio(dataObj[d.key], d.min, cap);
+        return [cx + maxR * ratio * Math.cos(angles[i]), cy + maxR * ratio * Math.sin(angles[i])];
+      });
+
+    const coordsA = coordsFor(dataA);
+    const coordsB = coordsFor(dataB);
+    const ptsA = coordsA.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+    const ptsB = coordsB.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+
+    const dotsA = coordsA
+      .map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.7" fill="${colorA}" />`)
+      .join('');
+    const dotsB = coordsB
+      .map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.7" fill="${colorB}" />`)
+      .join('');
+
+    const labelsSVG = dims
+      .map((d, i) => {
+        const a = angles[i];
+        const cosA = Math.cos(a);
+        const sinA = Math.sin(a);
+        const lx = cx + labelR * cosA;
+        let ly = cy + labelR * sinA;
+        let anchor = 'middle';
+        if (cosA > 0.24) anchor = 'start';
+        else if (cosA < -0.24) anchor = 'end';
+
+        if (sinA < -0.85) ly -= 8;
+        else if (sinA > 0.82) ly += 5;
+
+        const vAStr = formatMetricVal(dataA[d.key], d);
+        const vBStr = formatMetricVal(dataB[d.key], d);
+        return `
+          <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="10" fill="var(--dp-color2)" font-weight="600">
+            <tspan x="${lx.toFixed(1)}" dy="0">${escapeHTML(d.short)}</tspan>
+            <tspan x="${lx.toFixed(1)}" dy="12" font-family="D-DIN Exp, sans-serif" font-size="10" font-weight="700">
+              <tspan fill="${colorA}">${escapeHTML(vAStr)}</tspan><tspan fill="var(--dp-color5)"> / </tspan><tspan fill="${colorB}">${escapeHTML(vBStr)}</tspan>
+            </tspan>
+          </text>
+        `;
+      })
+      .join('');
+
+    return `
+      <svg class="dp-cmp-radar-svg" viewBox="0 0 368 250" aria-label="${escapeHTML(candA.name)}与${escapeHTML(candB.name)}1v1多维数据对比图">
+        ${ringsSVG}
+        ${axesSVG}
+        <polygon points="${ptsB}" fill="${fillB}" stroke="${colorB}" stroke-width="2" />
+        <polygon points="${ptsA}" fill="${fillA}" stroke="${colorA}" stroke-width="2.2" />
+        ${dotsB}
+        ${dotsA}
+        ${labelsSVG}
+      </svg>
+    `;
+  }
+
+  function render1v1StatBarsHTML(candA, candB, scopeKey) {
+    const dims = get1v1CompareDimensions(candA, candB);
+    const isNt = scopeKey === 'nt';
+    const dataA = ((candA.annualSplit || {})[isNt ? 'nt' : 'club']) || {};
+    const dataB = ((candB.annualSplit || {})[isNt ? 'nt' : 'club']) || {};
+
+    return `
+      <div class="dp-cmp-bars-list">
+        ${dims
+          .map((d) => {
+            const rawA = Number(dataA[d.key] || 0);
+            const rawB = Number(dataB[d.key] || 0);
+            const cap = isNt ? d.ntCap : d.clubCap;
+            const span = Math.max(0.0001, cap - d.min);
+            const pctA = Math.max(6, Math.min(100, ((rawA - d.min) / span) * 100));
+            const pctB = Math.max(6, Math.min(100, ((rawB - d.min) / span) * 100));
+            const winA = rawA > rawB + 1e-6;
+            const winB = rawB > rawA + 1e-6;
+            return `
+              <div class="dp-cmp-bar-row">
+                <div class="dp-cmp-bar-nums">
+                  <span class="dp-cmp-val is-left ${winA ? 'is-win' : ''} din-num">${escapeHTML(formatMetricVal(rawA, d))}</span>
+                  <span class="dp-cmp-metric-nm">${escapeHTML(d.label)}</span>
+                  <span class="dp-cmp-val is-right ${winB ? 'is-win' : ''} din-num">${escapeHTML(formatMetricVal(rawB, d))}</span>
+                </div>
+                <div class="dp-cmp-dual-track">
+                  <div class="dp-cmp-half-track is-left"><div class="dp-cmp-half-fill is-left" style="width:${pctA.toFixed(1)}%"></div></div>
+                  <div class="dp-cmp-half-track is-right"><div class="dp-cmp-half-fill is-right" style="width:${pctB.toFixed(1)}%"></div></div>
+                </div>
+              </div>
+            `;
+          })
+          .join('')}
+      </div>
+    `;
+  }
+
+  function open1v1CompareModal(primaryId, initialOpponentId = null) {
+    ensureRankAvatarsPackLoaded();
+    const allList =
+      (state.standings && Array.isArray(state.standings.candidates) && state.standings.candidates) ||
+      DATA.candidates;
+    const candA = allList.find((c) => c.id === primaryId) || DATA.candidates.find((c) => c.id === primaryId);
+    if (!candA) return;
+
+    let opponentId = initialOpponentId && initialOpponentId !== candA.id ? initialOpponentId : null;
+    let cmpScope = 'club';
+
+    const getShortCmpName = (p) =>
+      p.id === 'kane' ? '哈里-凯恩' : p.name.includes('-') ? p.name.split('-').pop() : p.name;
+
+    const getScopeTeamLabel = (cand, sc) => {
+      if (sc === 'nt') return cand.nation;
+      const ah = cand.annualHonors || {};
+      return (((ah.teamLabel || '').split('/')[0] || '').trim() || cand.club);
+    };
+
+    function renderCompareView() {
+      const candB = opponentId
+        ? allList.find((c) => c.id === opponentId) || DATA.candidates.find((c) => c.id === opponentId)
+        : null;
+      const otherNine = DATA.candidates
+        .filter((raw) => raw.id !== candA.id)
+        .map((raw) => allList.find((c) => c.id === raw.id) || raw);
+
+      const rightFighterHTML = candB
+        ? `
+          <div class="dp-cmp-fighter is-right">
+            <div class="dp-cmp-f-ava">${renderPlayerBust(candB, 'pod')}</div>
+            <div class="dp-cmp-f-name">${escapeHTML(candB.name)}</div>
+            <div class="dp-cmp-f-meta"><span>${getPosShortCn(candB.position)} ·</span>${renderTeamLogosHTML(getScopeTeamLabel(candB, cmpScope), 'sm')}</div>
+          </div>
+        `
+        : `
+          <div class="dp-cmp-fighter is-right is-empty">
+            <div class="dp-cmp-f-ava">+</div>
+            <div class="dp-cmp-f-name">选择对比球员</div>
+            <div class="dp-cmp-f-meta">点击下方头像选择 1 人</div>
+          </div>
+        `;
+
+      const pickerHTML = otherNine
+        .map((p) => {
+          const isSel = candB && candB.id === p.id;
+          return `
+            <button type="button" class="dp-cmp-pick-item ${isSel ? 'is-selected' : ''}" data-pick-opponent="${p.id}">
+              <div class="dp-cmp-pick-ava">${renderPlayerBust(p, 'list')}</div>
+              <span class="dp-cmp-pick-nm">${escapeHTML(getShortCmpName(p))}</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      const chartAndStatsHTML = candB
+        ? `
+          <div class="dp-cmp-scope-tabs" role="tablist">
+            <button type="button" class="dp-cmp-scope-tab ${cmpScope === 'club' ? 'active' : ''}" data-cmp-scope="club">俱乐部数据</button>
+            <button type="button" class="dp-cmp-scope-tab ${cmpScope === 'nt' ? 'active' : ''}" data-cmp-scope="nt">国家队数据</button>
+          </div>
+
+          <div class="dp-hm-radar-box" style="flex-direction:column;">
+            <div class="dp-cmp-legend-row">
+              <span class="dp-cmp-lg-item"><i class="dp-cmp-lg-swatch left"></i><span>${escapeHTML(getShortCmpName(candA))}</span>${renderTeamLogosHTML(getScopeTeamLabel(candA, cmpScope), 'sm')}</span>
+              <span class="dp-cmp-lg-item"><i class="dp-cmp-lg-swatch right"></i><span>${escapeHTML(getShortCmpName(candB))}</span>${renderTeamLogosHTML(getScopeTeamLabel(candB, cmpScope), 'sm')}</span>
+            </div>
+            ${build1v1CompareRadarSVG(candA, candB, cmpScope)}
+          </div>
+
+          ${render1v1StatBarsHTML(candA, candB, cmpScope)}
+        `
+        : `
+          <div class="dp-cmp-empty-guide">
+            请从上方点选 1 名候选球员，生成 1v1 全年数据多维对比图
+          </div>
+        `;
+
+      modalBody.innerHTML = `
+        <div class="dp-cmp-head-title">
+          <span>全年数据多维图对比</span>
+          <span class="dp-cmp-rule-pill">仅限 1v1</span>
+        </div>
+
+        <div class="dp-cmp-vs-stage">
+          <div class="dp-cmp-fighter is-left">
+            <div class="dp-cmp-f-ava">${renderPlayerBust(candA, 'pod')}</div>
+            <div class="dp-cmp-f-name">${escapeHTML(candA.name)}</div>
+            <div class="dp-cmp-f-meta"><span>${getPosShortCn(candA.position)} ·</span>${renderTeamLogosHTML(getScopeTeamLabel(candA, cmpScope), 'sm')}</div>
+          </div>
+          <div class="dp-cmp-vs-emblem din-num">1v1</div>
+          ${rightFighterHTML}
+        </div>
+
+        <div class="dp-cmp-picker-box">
+          <div class="dp-cmp-picker-lbl">
+            <span>${candB ? '点击头像可切换对比球员' : '选择 1 名对比球员'}</span>
+          </div>
+          <div class="dp-cmp-picker-grid">
+            ${pickerHTML}
+          </div>
+        </div>
+
+        ${chartAndStatsHTML}
+      `;
+    }
+
+    openModal('<div id="cmpHostLoading"></div>');
+    renderCompareView();
+
+    modalBody.onclick = (ev) => {
+      const pickBtn = ev.target.closest('[data-pick-opponent]');
+      if (pickBtn && pickBtn.dataset.pickOpponent) {
+        const nextId = pickBtn.dataset.pickOpponent;
+        if (nextId !== candA.id && nextId !== opponentId) {
+          opponentId = nextId;
+          renderCompareView();
+        }
+        return;
+      }
+      const scopeBtn = ev.target.closest('[data-cmp-scope]');
+      if (scopeBtn && scopeBtn.dataset.cmpScope) {
+        const nextScope = scopeBtn.dataset.cmpScope;
+        if (nextScope !== cmpScope) {
+          cmpScope = nextScope;
+          renderCompareView();
+        }
+      }
+    };
   }
 
   function openPlayerCardPreviewModal(candidateId) {
@@ -3091,7 +3396,10 @@
     document.getElementById('btnOpenRules').addEventListener('click', openRulesModal);
     document.getElementById('btnTopShare').addEventListener('click', openDefaultPoster);
     document.getElementById('btnSubmitBallot').addEventListener('click', handleBallotSubmitClick);
-    document.getElementById('btnGoArticleComment').addEventListener('click', handleJumpToArticleComments);
+    const btnGoComment = document.getElementById('btnGoArticleComment');
+    if (btnGoComment) {
+      btnGoComment.addEventListener('click', handleJumpToArticleComments);
+    }
 
     document.getElementById('positionFilters').addEventListener('click', (e) => {
       const btn = e.target.closest('.dp-chip');
@@ -3139,6 +3447,13 @@
       if (!btn) return;
       state.leaderboardTab = btn.dataset.tab;
       renderLeaderboard();
+    });
+
+    document.getElementById('pageRank').addEventListener('click', (e) => {
+      const avaBtn = e.target.closest('[data-compare-ava]');
+      if (avaBtn && avaBtn.dataset.compareAva) {
+        open1v1CompareModal(avaBtn.dataset.compareAva);
+      }
     });
 
     document.getElementById('btnCloseModal').addEventListener('click', closeModal);
