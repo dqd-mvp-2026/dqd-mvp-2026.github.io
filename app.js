@@ -2895,13 +2895,47 @@
     const W = canvas.width;
     const H = canvas.height;
 
-    // 1. 黑金荣耀盛典背景 + 顶部流金聚光 + 金属细边内框
+    // 1. 黑金荣耀盛典背景 + 全域与底部流金几何暗纹 + 顶部流金聚光 + 金属细边内框
     const bg = ctx.createLinearGradient(0, 0, 0, H);
     bg.addColorStop(0, '#14120E');
     bg.addColorStop(0.45, '#101319');
     bg.addColorStop(1, '#090B0E');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
+
+    // 海报底衬金色暗纹（斜向菱格纹 + 底部同心星冕圆弧与放射光线）
+    ctx.save();
+    ctx.strokeStyle = 'rgba(242, 198, 114, 0.075)';
+    ctx.lineWidth = 1;
+    const step = 120;
+    for (let y = -step; y < H + step; y += step) {
+      for (let x = -step; x < W + step; x += step) {
+        ctx.beginPath();
+        ctx.moveTo(x + step / 2, y);
+        ctx.lineTo(x + step, y + step / 2);
+        ctx.lineTo(x + step / 2, y + step);
+        ctx.lineTo(x, y + step / 2);
+        ctx.closePath();
+        ctx.stroke();
+      }
+    }
+    const btmGlow = ctx.createRadialGradient(W * 0.5, H, 16, W * 0.5, H, 340);
+    btmGlow.addColorStop(0, 'rgba(242, 198, 114, 0.18)');
+    btmGlow.addColorStop(1, 'rgba(242, 198, 114, 0)');
+    ctx.fillStyle = btmGlow;
+    ctx.fillRect(0, H - 360, W, 360);
+
+    [130, 195, 265, 335].forEach((r, idx) => {
+      ctx.beginPath();
+      ctx.strokeStyle = `rgba(242, 198, 114, ${(0.18 - idx * 0.032).toFixed(3)})`;
+      ctx.lineWidth = idx === 0 ? 1.4 : 1;
+      if (idx % 2 === 1) ctx.setLineDash([6, 6]);
+      else ctx.setLineDash([]);
+      ctx.arc(W * 0.5, H + 20, r, Math.PI, Math.PI * 2);
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+    ctx.restore();
 
     const topGlow = ctx.createRadialGradient(W * 0.5, 95, 20, W * 0.5, 95, 360);
     topGlow.addColorStop(0, 'rgba(236, 189, 101, 0.28)');
