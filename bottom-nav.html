@@ -1734,27 +1734,27 @@ html[data-theme="dark"] .dp-team-crest.is-nation {
   transition: border-color 0.15s ease;
 }
 
-/* 冠军台 NO.1（最高：220px） */
+/* 冠军台 NO.1（最高：236px） */
 .dp-pod-card.place-1 {
-  min-height: 220px;
-  padding: 15px 8px 14px;
+  min-height: 236px;
+  padding: 15px 5px 14px;
   border: 1.5px solid var(--dp-gold-solid);
   background: linear-gradient(180deg, rgba(226, 178, 122, 0.16) 0%, var(--dp-bg1) 42%);
   box-shadow: 0 4px 14px rgba(226, 178, 122, 0.18), var(--dp-shadow-card);
 }
 
-/* 亚军台 NO.2（次高：188px，比 NO.1 低 32px，比 NO.3 高 28px） */
+/* 亚军台 NO.2（次高：204px，比 NO.1 低 32px，比 NO.3 高 30px） */
 .dp-pod-card.place-2 {
-  min-height: 188px;
-  padding: 12px 7px 12px;
+  min-height: 204px;
+  padding: 12px 4px 12px;
   border: 1px solid rgba(154, 165, 178, 0.65);
   background: linear-gradient(180deg, rgba(164, 176, 190, 0.13) 0%, var(--dp-bg1) 38%);
 }
 
-/* 季军台 NO.3（第三级：160px，比 NO.2 低 28px，比 NO.1 低 60px） */
+/* 季军台 NO.3（第三级：174px，比 NO.2 低 30px，比 NO.1 低 62px） */
 .dp-pod-card.place-3 {
-  min-height: 160px;
-  padding: 10px 6px 10px;
+  min-height: 174px;
+  padding: 10px 4px 10px;
   border: 1px solid rgba(205, 149, 117, 0.55);
   background: linear-gradient(180deg, rgba(205, 149, 117, 0.12) 0%, var(--dp-bg1) 36%);
 }
@@ -1791,7 +1791,31 @@ html[data-theme="dark"] .dp-pod-card.place-3 .dp-pod-badge {
   color: #E2A987;
 }
 
-/* 实时榜单四栏头像 1v1 对比可点击触发器 */
+/* 实时榜单四栏头像 1v1 对比可点击触发器（头像框外围动态呼吸流光引导圈 + 头像旁引导文字） */
+@keyframes dpAvaPulseWave {
+  0% {
+    transform: scale(0.98);
+    opacity: 0.80;
+  }
+  72% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+}
+
+@keyframes dpAvaOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .dp-ava-cmp-btn {
   position: relative;
   display: inline-flex;
@@ -1800,10 +1824,45 @@ html[data-theme="dark"] .dp-pod-card.place-3 .dp-pod-badge {
   padding: 0;
   background: none;
   border: none;
+  border-radius: 50%;
   cursor: pointer;
   flex-shrink: 0;
+  isolation: isolate;
   -webkit-tap-highlight-color: transparent;
   transition: transform 0.12s ease;
+}
+
+.dp-ava-cmp-btn::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(48, 181, 68, 0.78);
+  pointer-events: none;
+  z-index: 0;
+  animation: dpAvaPulseWave 2.1s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+.dp-ava-cmp-btn::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  padding: 2px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(48, 181, 68, 0.10) 0deg,
+    rgba(48, 181, 68, 0.95) 115deg,
+    #5CE070 175deg,
+    rgba(48, 181, 68, 0.10) 265deg,
+    rgba(48, 181, 68, 0.95) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+  animation: dpAvaOrbitSpin 2.6s linear infinite;
 }
 
 .dp-ava-cmp-btn:active {
@@ -1811,46 +1870,56 @@ html[data-theme="dark"] .dp-pod-card.place-3 .dp-pod-badge {
 }
 
 .dp-ava-cmp-btn.is-pod {
-  margin-bottom: 7px;
+  margin-bottom: 5px;
 }
 
 .dp-pod-card.place-1 .dp-ava-cmp-btn.is-pod {
-  margin-bottom: 9px;
+  margin-bottom: 6px;
 }
 
 .dp-pod-card.place-3 .dp-ava-cmp-btn.is-pod {
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .dp-ava-cmp-btn.is-pod .dp-pod-ava {
   margin-bottom: 0;
+  position: relative;
+  z-index: 1;
 }
 
-.dp-ava-vs-tag {
-  position: absolute;
-  bottom: -3px;
-  right: -4px;
-  height: 14px;
-  padding: 0 4.5px;
-  border-radius: 100px;
-  background: #1D2328;
-  border: 1px solid rgba(48, 181, 68, 0.85);
-  color: #5CE070;
+.dp-ava-cmp-btn.is-list {
+  margin: 2px;
+}
+
+.dp-ava-cmp-btn.is-list .dp-st-ava {
+  position: relative;
+  z-index: 1;
+}
+
+.dp-pod-pk-tip {
   font-size: 9px;
-  font-weight: 700;
-  line-height: 12px;
-  letter-spacing: 0.2px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
-  pointer-events: none;
+  line-height: 13px;
+  letter-spacing: -0.25px;
+  font-weight: 500;
+  color: var(--dp-color1);
+  white-space: nowrap;
+  max-width: 100%;
+  margin-bottom: 3px;
+  cursor: pointer;
 }
 
-.dp-ava-vs-tag.is-sm {
-  bottom: -2px;
-  right: -4px;
-  height: 13px;
-  padding: 0 3.5px;
-  font-size: 8.5px;
-  line-height: 11px;
+.dp-pod-card.place-1 .dp-pod-pk-tip {
+  font-size: 9.5px;
+  letter-spacing: -0.15px;
+}
+
+.dp-st-pk-tip {
+  font-size: 10.5px;
+  line-height: 14px;
+  font-weight: 500;
+  color: var(--dp-color1);
+  white-space: nowrap;
+  cursor: pointer;
 }
 
 /* ==================== 1v1 全年数据多维图对比弹窗 ==================== */
@@ -2842,10 +2911,18 @@ html[data-theme="dark"] .dp-pod-card.place-3 .dp-pod-badge {
 
 .dp-st-top {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 5px;
+  margin-bottom: 6px;
+}
+
+.dp-st-who-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
 }
 
 .dp-st-who {
@@ -2853,6 +2930,7 @@ html[data-theme="dark"] .dp-pod-card.place-3 .dp-pod-badge {
   align-items: center;
   gap: 6px;
   min-width: 0;
+  max-width: 100%;
 }
 
 .dp-st-name {
@@ -7495,10 +7573,10 @@ window.MVP_DATA = {
               <span class="dp-pod-badge">${badge}</span>
               ${isVoted ? '<em class="dp-voted-mini">✓已投</em>' : ''}
             </div>
-            <button type="button" class="dp-ava-cmp-btn is-pod" data-compare-ava="${item.id}" title="点击选择另一名球员进行1v1对比" aria-label="点击选择另一名球员与${escapeHTML(item.name)}进行1v1全年数据对比">
+            <button type="button" class="dp-ava-cmp-btn is-pod" data-compare-ava="${item.id}" title="点击头像进行1v1数据PK" aria-label="点击头像进行1v1数据PK：${escapeHTML(item.name)}">
               <div class="dp-pod-ava">${renderPlayerBust(item, 'pod')}</div>
-              <span class="dp-ava-vs-tag din-num">1v1</span>
             </button>
+            <span class="dp-pod-pk-tip" data-compare-ava="${item.id}">点击头像进行1v1数据PK</span>
             <div class="dp-pod-name">${escapeHTML(item.name)}</div>
             <div class="dp-pod-score din-num">${formatTabShare(item)}</div>
             <div class="dp-pod-sub din-num">${escapeHTML(formatTabSubMeta(item))}</div>
@@ -7522,17 +7600,19 @@ window.MVP_DATA = {
             <div class="dp-st-row" style="--club-aura:${tone}66;">
               <div class="dp-st-row-main">
                 <div class="dp-st-rank din-num">${rankStr}</div>
-                <button type="button" class="dp-ava-cmp-btn is-list" data-compare-ava="${item.id}" title="点击选择另一名球员进行1v1对比" aria-label="点击选择另一名球员与${escapeHTML(item.name)}进行1v1全年数据对比">
+                <button type="button" class="dp-ava-cmp-btn is-list" data-compare-ava="${item.id}" title="点击头像进行1v1数据PK" aria-label="点击头像进行1v1数据PK：${escapeHTML(item.name)}">
                   <div class="dp-st-ava">${renderPlayerBust(item, 'list')}</div>
-                  <span class="dp-ava-vs-tag is-sm din-num">1v1</span>
                 </button>
                 <div class="dp-st-mid">
                   <div class="dp-st-top">
-                    <div class="dp-st-who">
-                      <span class="dp-st-name">${escapeHTML(item.name)}</span>
-                      ${isVoted ? '<em class="dp-voted-mini">✓已投</em>' : ''}
-                      <span class="dp-st-club">${renderTeamLogosHTML(item.club, 'sm')}</span>
-                      ${renderDeltaHTML(item)}
+                    <div class="dp-st-who-col">
+                      <div class="dp-st-who">
+                        <span class="dp-st-name">${escapeHTML(item.name)}</span>
+                        ${isVoted ? '<em class="dp-voted-mini">✓已投</em>' : ''}
+                        <span class="dp-st-club">${renderTeamLogosHTML(item.club, 'sm')}</span>
+                        ${renderDeltaHTML(item)}
+                      </div>
+                      <span class="dp-st-pk-tip" data-compare-ava="${item.id}">点击头像进行1v1数据PK</span>
                     </div>
                     <div class="dp-st-pts-wrap">
                       <span class="dp-st-pts din-num">${formatTabShare(item)}</span>

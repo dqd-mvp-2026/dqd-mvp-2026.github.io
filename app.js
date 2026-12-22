@@ -1788,10 +1788,10 @@
               <span class="dp-pod-badge">${badge}</span>
               ${isVoted ? '<em class="dp-voted-mini">✓已投</em>' : ''}
             </div>
-            <button type="button" class="dp-ava-cmp-btn is-pod" data-compare-ava="${item.id}" title="点击选择另一名球员进行1v1对比" aria-label="点击选择另一名球员与${escapeHTML(item.name)}进行1v1全年数据对比">
+            <button type="button" class="dp-ava-cmp-btn is-pod" data-compare-ava="${item.id}" title="点击头像进行1v1数据PK" aria-label="点击头像进行1v1数据PK：${escapeHTML(item.name)}">
               <div class="dp-pod-ava">${renderPlayerBust(item, 'pod')}</div>
-              <span class="dp-ava-vs-tag din-num">1v1</span>
             </button>
+            <span class="dp-pod-pk-tip" data-compare-ava="${item.id}">点击头像进行1v1数据PK</span>
             <div class="dp-pod-name">${escapeHTML(item.name)}</div>
             <div class="dp-pod-score din-num">${formatTabShare(item)}</div>
             <div class="dp-pod-sub din-num">${escapeHTML(formatTabSubMeta(item))}</div>
@@ -1815,17 +1815,19 @@
             <div class="dp-st-row" style="--club-aura:${tone}66;">
               <div class="dp-st-row-main">
                 <div class="dp-st-rank din-num">${rankStr}</div>
-                <button type="button" class="dp-ava-cmp-btn is-list" data-compare-ava="${item.id}" title="点击选择另一名球员进行1v1对比" aria-label="点击选择另一名球员与${escapeHTML(item.name)}进行1v1全年数据对比">
+                <button type="button" class="dp-ava-cmp-btn is-list" data-compare-ava="${item.id}" title="点击头像进行1v1数据PK" aria-label="点击头像进行1v1数据PK：${escapeHTML(item.name)}">
                   <div class="dp-st-ava">${renderPlayerBust(item, 'list')}</div>
-                  <span class="dp-ava-vs-tag is-sm din-num">1v1</span>
                 </button>
                 <div class="dp-st-mid">
                   <div class="dp-st-top">
-                    <div class="dp-st-who">
-                      <span class="dp-st-name">${escapeHTML(item.name)}</span>
-                      ${isVoted ? '<em class="dp-voted-mini">✓已投</em>' : ''}
-                      <span class="dp-st-club">${renderTeamLogosHTML(item.club, 'sm')}</span>
-                      ${renderDeltaHTML(item)}
+                    <div class="dp-st-who-col">
+                      <div class="dp-st-who">
+                        <span class="dp-st-name">${escapeHTML(item.name)}</span>
+                        ${isVoted ? '<em class="dp-voted-mini">✓已投</em>' : ''}
+                        <span class="dp-st-club">${renderTeamLogosHTML(item.club, 'sm')}</span>
+                        ${renderDeltaHTML(item)}
+                      </div>
+                      <span class="dp-st-pk-tip" data-compare-ava="${item.id}">点击头像进行1v1数据PK</span>
                     </div>
                     <div class="dp-st-pts-wrap">
                       <span class="dp-st-pts din-num">${formatTabShare(item)}</span>
