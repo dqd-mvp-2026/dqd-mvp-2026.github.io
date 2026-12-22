@@ -260,7 +260,7 @@
     typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches;
 
   const state = {
-    theme: IS_PROD_VIEW ? (systemPrefersDark ? 'dark' : 'light') : saved.theme === 'dark' ? 'dark' : 'light',
+    theme: 'dark',
     activePage: initialPage,
     stage: IS_PROD_VIEW ? 'voting' : saved.stage || 'voting',
     env: IS_IN_DQD_APP ? 'app_guest' : 'app_logged', // 'app_logged' | 'app_guest' | 'wechat'
@@ -1185,7 +1185,7 @@
           </linearGradient>
           <linearGradient id="rr_${uid}" x1="118" y1="16" x2="72" y2="150" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="${tone}" stop-opacity="0.92" />
-            <stop offset="100%" stop-color="#30B544" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#E5B869" stop-opacity="0.24" />
           </linearGradient>
         </defs>
 
@@ -1635,8 +1635,8 @@
     const split = candidate.annualSplit || { club: {}, nt: {} };
     const isNt = scopeKey === 'nt';
     const dataObj = (isNt ? split.nt : split.club) || {};
-    const strokeColor = isNt ? '#1D9FF9' : '#30B544';
-    const fillColor = isNt ? 'rgba(29, 159, 249, 0.18)' : 'rgba(48, 181, 68, 0.20)';
+    const strokeColor = isNt ? '#4AB3FF' : '#F2C672';
+    const fillColor = isNt ? 'rgba(74, 179, 255, 0.20)' : 'rgba(242, 198, 114, 0.22)';
 
     const N = dims.length;
     const cx = 172;
@@ -2282,10 +2282,10 @@
     const dataA = ((candA.annualSplit || {})[isNt ? 'nt' : 'club']) || {};
     const dataB = ((candB.annualSplit || {})[isNt ? 'nt' : 'club']) || {};
 
-    const colorA = '#30B544';
-    const fillA = 'rgba(48, 181, 68, 0.20)';
-    const colorB = '#1D9FF9';
-    const fillB = 'rgba(29, 159, 249, 0.18)';
+    const colorA = '#F2C672';
+    const fillA = 'rgba(242, 198, 114, 0.22)';
+    const colorB = '#4AB3FF';
+    const fillB = 'rgba(74, 179, 255, 0.20)';
 
     const N = dims.length;
     const cx = 184;
@@ -2895,21 +2895,21 @@
     const W = canvas.width;
     const H = canvas.height;
 
-    // 1. 沉浸深色球场背景 + 顶部品牌绿聚光 + 内边框
+    // 1. 黑金荣耀盛典背景 + 顶部流金聚光 + 金属细边内框
     const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#1D2328');
-    bg.addColorStop(0.55, '#161B1F');
-    bg.addColorStop(1, '#111518');
+    bg.addColorStop(0, '#14120E');
+    bg.addColorStop(0.45, '#101319');
+    bg.addColorStop(1, '#090B0E');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    const topGlow = ctx.createRadialGradient(W * 0.5, 90, 20, W * 0.5, 90, 340);
-    topGlow.addColorStop(0, 'rgba(48, 181, 68, 0.22)');
-    topGlow.addColorStop(1, 'rgba(48, 181, 68, 0)');
+    const topGlow = ctx.createRadialGradient(W * 0.5, 95, 20, W * 0.5, 95, 360);
+    topGlow.addColorStop(0, 'rgba(236, 189, 101, 0.28)');
+    topGlow.addColorStop(1, 'rgba(236, 189, 101, 0)');
     ctx.fillStyle = topGlow;
-    ctx.fillRect(0, 0, W, 420);
+    ctx.fillRect(0, 0, W, 440);
 
-    ctx.strokeStyle = '#2B353D';
+    ctx.strokeStyle = 'rgba(232, 185, 98, 0.36)';
     ctx.lineWidth = 2;
     roundRectStroke(ctx, 26, 26, W - 52, H - 52, 16);
 
@@ -2940,10 +2940,10 @@
     const titleStartX = (W - (yearW + titleGap + titleW)) / 2;
 
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#30B544';
+    ctx.fillStyle = '#F3C773';
     ctx.font = '700 50px "D-DIN Exp", sans-serif';
     ctx.fillText(yearStr, titleStartX, 156);
-    ctx.fillStyle = '#FFFFFF';
+    ctx.fillStyle = '#FAF3E3';
     ctx.font = '800 46px "Source Han Sans SC", "PingFang SC", sans-serif';
     ctx.fillText(titleStr, titleStartX + yearW + titleGap, 156);
 
@@ -2965,9 +2965,9 @@
     const stageY = 222;
     const stageW = W - 104; // 616
     const stageH = 532;
-    ctx.fillStyle = '#262E35';
+    ctx.fillStyle = '#171B23';
     roundRectFill(ctx, stageX, stageY, stageW, stageH, 16);
-    ctx.strokeStyle = 'rgba(48, 181, 68, 0.50)';
+    ctx.strokeStyle = 'rgba(232, 185, 98, 0.46)';
     ctx.lineWidth = 2;
     roundRectStroke(ctx, stageX, stageY, stageW, stageH, 16);
 
@@ -2996,9 +2996,9 @@
         ctx.fillText(p.name, cx + cw / 2, cy + ch + 22, cw + 4);
       });
 
-      ctx.fillStyle = 'rgba(48, 181, 68, 0.14)';
+      ctx.fillStyle = 'rgba(232, 185, 98, 0.14)';
       roundRectFill(ctx, startX, 662, cw * 5 + gapX * 4, 46, 10);
-      ctx.fillStyle = '#5CE070';
+      ctx.fillStyle = '#F6D58E';
       ctx.font = '500 17px "PingFang SC", sans-serif';
       ctx.fillText('每个账号限投一次（最多3名球员）· 球迷票占 50% 核心权重', W / 2, 691);
 
@@ -3051,15 +3051,15 @@
       ];
       cols.forEach((col, i) => {
         const x = 164 + i * 196;
-        ctx.fillStyle = i === 0 ? '#30B544' : '#FFFFFF';
+        ctx.fillStyle = i === 0 ? '#F4CA76' : '#FAF3E3';
         ctx.font = '700 34px "D-DIN Exp", sans-serif';
         ctx.fillText(col.val, x, 662);
-        ctx.fillStyle = '#929CAD';
+        ctx.fillStyle = '#A69F91';
         ctx.font = '400 17.5px "PingFang SC", sans-serif';
         ctx.fillText(col.lbl, x, 692);
       });
 
-      ctx.fillStyle = '#30B544';
+      ctx.fillStyle = '#F5CF7E';
       ctx.font = '600 21px "PingFang SC", sans-serif';
       ctx.fillText(
         isFinale
@@ -3084,16 +3084,16 @@
       targetPlayers.forEach((p, idx) => {
         const cx = startX + idx * (cardW + gap);
         const centerX = cx + cardW / 2;
-        ctx.fillStyle = '#1D2328';
+        ctx.fillStyle = '#12151C';
         roundRectFill(ctx, cx, cardY, cardW, cardH, 12);
-        ctx.strokeStyle = '#333D46';
+        ctx.strokeStyle = 'rgba(232, 185, 98, 0.34)';
         ctx.lineWidth = 1.5;
         roundRectStroke(ctx, cx, cardY, cardW, cardH, 12);
 
         // 选票序号胶囊
-        ctx.fillStyle = 'rgba(48, 181, 68, 0.16)';
+        ctx.fillStyle = 'rgba(232, 185, 98, 0.16)';
         roundRectFill(ctx, centerX - 44, cardY + 14, 88, 24, 12);
-        ctx.fillStyle = '#5CE070';
+        ctx.fillStyle = '#F6D690';
         ctx.font = '600 13px "PingFang SC", sans-serif';
         ctx.fillText(`✓ 选票 ${idx + 1}`, centerX, cardY + 31);
 
@@ -3102,19 +3102,19 @@
         const ph = 230;
         drawClippedPosterImg(ctx, playerImgs[idx], centerX - pw / 2, cardY + 50, pw, ph, 10, '#E2B27A', 2);
 
-        ctx.fillStyle = '#FFFFFF';
+        ctx.fillStyle = '#FAF3E3';
         ctx.font = '600 25px "PingFang SC", sans-serif';
         ctx.fillText(p.name, centerX, cardY + 314, cardW - 20);
 
-        ctx.fillStyle = '#929CAD';
+        ctx.fillStyle = '#A69F91';
         ctx.font = '400 15px "PingFang SC", sans-serif';
         drawPosAndClubCrest(ctx, getPosShortCn(p.position), clubImgs[idx], p.club, '', centerX, cardY + 340, 15, 17);
 
-        ctx.fillStyle = '#30B544';
+        ctx.fillStyle = '#F4CA76';
         ctx.font = '700 23px "D-DIN Exp", sans-serif';
         ctx.fillText(formatWanVotes(p.metrics.votes), centerX, cardY + 378);
 
-        ctx.fillStyle = '#D5D5D5';
+        ctx.fillStyle = '#D5CFC2';
         ctx.font = '400 14px "PingFang SC", sans-serif';
         ctx.fillText(
           `官方均分 ${p.metrics.officialWeighted.toFixed(2)} · D站 ${p.metrics.dqdTrimmed.toFixed(2)}`,
@@ -3124,7 +3124,7 @@
         );
       });
 
-      ctx.fillStyle = '#30B544';
+      ctx.fillStyle = '#F5CF7E';
       ctx.font = '600 21px "PingFang SC", sans-serif';
       ctx.fillText(`✓ 我的选票：${targetPlayers.map((p) => p.name).join(' · ')}`, W / 2, 794, W - 104);
     } else {
@@ -3143,16 +3143,16 @@
       targetPlayers.forEach((p, idx) => {
         const cx = startX + idx * (cardW + gap);
         const centerX = cx + cardW / 2;
-        ctx.fillStyle = '#1D2328';
+        ctx.fillStyle = '#12151C';
         roundRectFill(ctx, cx, cardY, cardW, cardH, 12);
-        ctx.strokeStyle = '#333D46';
+        ctx.strokeStyle = 'rgba(232, 185, 98, 0.34)';
         ctx.lineWidth = 1.5;
         roundRectStroke(ctx, cx, cardY, cardW, cardH, 12);
 
         // 选票序号胶囊
-        ctx.fillStyle = 'rgba(48, 181, 68, 0.16)';
+        ctx.fillStyle = 'rgba(232, 185, 98, 0.16)';
         roundRectFill(ctx, centerX - 42, cardY + 13, 84, 23, 12);
-        ctx.fillStyle = '#5CE070';
+        ctx.fillStyle = '#F6D690';
         ctx.font = '600 12.5px "PingFang SC", sans-serif';
         ctx.fillText(`✓ 选票 ${idx + 1}`, centerX, cardY + 29);
 
@@ -3161,25 +3161,25 @@
         const ph = 190;
         drawClippedPosterImg(ctx, playerImgs[idx], centerX - pw / 2, cardY + 46, pw, ph, 8, '#E2B27A', 2);
 
-        ctx.fillStyle = '#FFFFFF';
+        ctx.fillStyle = '#FAF3E3';
         ctx.font = '600 21px "PingFang SC", sans-serif';
         ctx.fillText(p.name, centerX, cardY + 272, cardW - 16);
 
-        ctx.fillStyle = '#929CAD';
+        ctx.fillStyle = '#A69F91';
         ctx.font = '400 14px "PingFang SC", sans-serif';
         drawPosAndClubCrest(ctx, getPosShortCn(p.position), clubImgs[idx], p.club, '', centerX, cardY + 298, 14, 16);
 
-        ctx.fillStyle = '#30B544';
+        ctx.fillStyle = '#F4CA76';
         ctx.font = '700 22px "D-DIN Exp", sans-serif';
         ctx.fillText(formatWanVotes(p.metrics.votes), centerX, cardY + 342);
 
-        ctx.fillStyle = '#D5D5D5';
+        ctx.fillStyle = '#D5CFC2';
         ctx.font = '400 13.5px "PingFang SC", sans-serif';
         ctx.fillText(`官方均分 ${p.metrics.officialWeighted.toFixed(2)}`, centerX, cardY + 378);
         ctx.fillText(`D站球迷均分 ${p.metrics.dqdTrimmed.toFixed(2)}`, centerX, cardY + 404);
       });
 
-      ctx.fillStyle = '#30B544';
+      ctx.fillStyle = '#F5CF7E';
       ctx.font = '600 20px "PingFang SC", sans-serif';
       ctx.fillText(`✓ 我的选票：${targetPlayers.map((p) => p.name).join(' · ')}`, W / 2, 794, W - 104);
     }
@@ -3189,8 +3189,11 @@
     const footY = 828;
     const footW = W - 104; // 616
     const footH = 152;
-    ctx.fillStyle = '#262E35';
+    ctx.fillStyle = '#171B23';
     roundRectFill(ctx, footX, footY, footW, footH, 16);
+    ctx.strokeStyle = 'rgba(232, 185, 98, 0.28)';
+    ctx.lineWidth = 1.5;
+    roundRectStroke(ctx, footX, footY, footW, footH, 16);
 
     const qrSize = 104;
     const qrX = footX + footW - 22 - qrSize; // 542
@@ -3198,13 +3201,13 @@
     const maxLeftTextW = qrX - (footX + 26) - 18; // 446px 安全宽度
 
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#FFFFFF';
+    ctx.fillStyle = '#FAF3E3';
     ctx.font = '600 22px "PingFang SC", sans-serif';
     ctx.fillText('上懂球帝 APP · 投出你的年度MVP', footX + 26, footY + 52, maxLeftTextW);
-    ctx.fillStyle = '#929CAD';
+    ctx.fillStyle = '#A69F91';
     ctx.font = '400 15.5px "PingFang SC", sans-serif';
     ctx.fillText('球迷票50% · 官方均分25% · D站球迷均分25%', footX + 26, footY + 88, maxLeftTextW);
-    ctx.fillStyle = '#30B544';
+    ctx.fillStyle = '#F3C773';
     ctx.font = '500 16.5px "PingFang SC", sans-serif';
     ctx.fillText('每个懂球帝账号限投一次 · 每次最多投给三名球员', footX + 26, footY + 118, maxLeftTextW);
 
