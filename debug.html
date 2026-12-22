@@ -1791,18 +1791,17 @@ html[data-theme="dark"] .dp-pod-card.place-3 .dp-pod-badge {
   color: #E2A987;
 }
 
-/* 实时榜单四栏头像 1v1 对比可点击触发器（头像框外围向外扩散的动态呼吸脉冲波纹 + 头像旁引导文字） */
+/* 实时榜单四栏头像 1v1 对比可点击触发器（严格 1:1 正圆容器 + 三层同心正圆环波纹向外扩散 + 头像旁引导文字） */
 @keyframes dpAvaPulseWave {
   0% {
     transform: scale(1);
     opacity: 0.78;
   }
-  75% {
-    transform: scale(1.24);
-    opacity: 0;
+  65% {
+    opacity: 0.28;
   }
   100% {
-    transform: scale(1.26);
+    transform: scale(1.34);
     opacity: 0;
   }
 }
@@ -1813,6 +1812,8 @@ html[data-theme="dark"] .dp-pod-card.place-3 .dp-pod-badge {
   align-items: center;
   justify-content: center;
   padding: 0;
+  line-height: 0;
+  aspect-ratio: 1 / 1;
   background: none;
   border: none;
   border-radius: 50%;
@@ -1824,19 +1825,30 @@ html[data-theme="dark"] .dp-pod-card.place-3 .dp-pod-badge {
 }
 
 .dp-ava-cmp-btn::before,
-.dp-ava-cmp-btn::after {
+.dp-ava-cmp-btn::after,
+.dp-ava-cmp-btn .dp-ava-ripple {
   content: "";
   position: absolute;
-  inset: -2px;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
-  border: 1.5px solid rgba(48, 181, 68, 0.74);
+  border: 1.5px solid rgba(48, 181, 68, 0.76);
+  box-sizing: border-box;
   pointer-events: none;
   z-index: 0;
-  animation: dpAvaPulseWave 2.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+  will-change: transform, opacity;
+  animation: dpAvaPulseWave 2.4s cubic-bezier(0.20, 0.58, 0.36, 1) infinite;
 }
 
 .dp-ava-cmp-btn::after {
-  animation-delay: 1.1s;
+  animation-delay: 0.8s;
+}
+
+.dp-ava-cmp-btn .dp-ava-ripple {
+  animation-delay: 1.6s;
 }
 
 .dp-ava-cmp-btn:active {
@@ -1844,28 +1856,39 @@ html[data-theme="dark"] .dp-pod-card.place-3 .dp-pod-badge {
 }
 
 .dp-ava-cmp-btn.is-pod {
-  margin-bottom: 5px;
+  width: 54px;
+  height: 54px;
+  margin: 3px 0 7px;
 }
 
 .dp-pod-card.place-1 .dp-ava-cmp-btn.is-pod {
-  margin-bottom: 6px;
+  width: 66px;
+  height: 66px;
+  margin: 4px 0 8px;
 }
 
 .dp-pod-card.place-3 .dp-ava-cmp-btn.is-pod {
-  margin-bottom: 4px;
+  width: 44px;
+  height: 44px;
+  margin: 2px 0 6px;
 }
 
-.dp-ava-cmp-btn.is-pod .dp-pod-ava {
-  margin-bottom: 0;
+.dp-ava-cmp-btn.is-pod .dp-pod-ava,
+.dp-pod-card.place-1 .dp-ava-cmp-btn.is-pod .dp-pod-ava,
+.dp-pod-card.place-3 .dp-ava-cmp-btn.is-pod .dp-pod-ava {
+  margin: 0;
   position: relative;
   z-index: 1;
 }
 
 .dp-ava-cmp-btn.is-list {
-  margin: 2px;
+  width: 38px;
+  height: 38px;
+  margin: 3px;
 }
 
 .dp-ava-cmp-btn.is-list .dp-st-ava {
+  margin: 0;
   position: relative;
   z-index: 1;
 }
@@ -7549,6 +7572,7 @@ window.MVP_DATA = {
               ${isVoted ? '<em class="dp-voted-mini">✓已投</em>' : ''}
             </div>
             <button type="button" class="dp-ava-cmp-btn is-pod" data-compare-ava="${item.id}" title="点击头像进行1v1数据PK" aria-label="点击头像进行1v1数据PK：${escapeHTML(item.name)}">
+              <i class="dp-ava-ripple" aria-hidden="true"></i>
               <div class="dp-pod-ava">${renderPlayerBust(item, 'pod')}</div>
             </button>
             <span class="dp-pod-pk-tip" data-compare-ava="${item.id}">点击头像进行1v1数据PK</span>
@@ -7576,6 +7600,7 @@ window.MVP_DATA = {
               <div class="dp-st-row-main">
                 <div class="dp-st-rank din-num">${rankStr}</div>
                 <button type="button" class="dp-ava-cmp-btn is-list" data-compare-ava="${item.id}" title="点击头像进行1v1数据PK" aria-label="点击头像进行1v1数据PK：${escapeHTML(item.name)}">
+                  <i class="dp-ava-ripple" aria-hidden="true"></i>
                   <div class="dp-st-ava">${renderPlayerBust(item, 'list')}</div>
                 </button>
                 <div class="dp-st-mid">

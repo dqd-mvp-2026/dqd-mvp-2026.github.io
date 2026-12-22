@@ -1789,6 +1789,7 @@
               ${isVoted ? '<em class="dp-voted-mini">✓已投</em>' : ''}
             </div>
             <button type="button" class="dp-ava-cmp-btn is-pod" data-compare-ava="${item.id}" title="点击头像进行1v1数据PK" aria-label="点击头像进行1v1数据PK：${escapeHTML(item.name)}">
+              <i class="dp-ava-ripple" aria-hidden="true"></i>
               <div class="dp-pod-ava">${renderPlayerBust(item, 'pod')}</div>
             </button>
             <span class="dp-pod-pk-tip" data-compare-ava="${item.id}">点击头像进行1v1数据PK</span>
@@ -1816,6 +1817,7 @@
               <div class="dp-st-row-main">
                 <div class="dp-st-rank din-num">${rankStr}</div>
                 <button type="button" class="dp-ava-cmp-btn is-list" data-compare-ava="${item.id}" title="点击头像进行1v1数据PK" aria-label="点击头像进行1v1数据PK：${escapeHTML(item.name)}">
+                  <i class="dp-ava-ripple" aria-hidden="true"></i>
                   <div class="dp-st-ava">${renderPlayerBust(item, 'list')}</div>
                 </button>
                 <div class="dp-st-mid">
