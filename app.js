@@ -2903,38 +2903,47 @@
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    // 海报底衬金色暗纹（斜向菱格纹 + 底部同心星冕圆弧与放射光线）
+    // 海报底衬极简金色暗纹（纤细斜向拉丝线条 + 底部散落金色微粒点点，无夸张图标）
     ctx.save();
-    ctx.strokeStyle = 'rgba(242, 198, 114, 0.075)';
-    ctx.lineWidth = 1;
-    const step = 120;
-    for (let y = -step; y < H + step; y += step) {
-      for (let x = -step; x < W + step; x += step) {
-        ctx.beginPath();
-        ctx.moveTo(x + step / 2, y);
-        ctx.lineTo(x + step, y + step / 2);
-        ctx.lineTo(x + step / 2, y + step);
-        ctx.lineTo(x, y + step / 2);
-        ctx.closePath();
-        ctx.stroke();
-      }
+    ctx.strokeStyle = 'rgba(242, 198, 114, 0.055)';
+    ctx.lineWidth = 0.8;
+    for (let c = 40; c < W + H; c += 48) {
+      ctx.beginPath();
+      ctx.moveTo(0, c);
+      ctx.lineTo(c, 0);
+      ctx.stroke();
     }
-    const btmGlow = ctx.createRadialGradient(W * 0.5, H, 16, W * 0.5, H, 340);
-    btmGlow.addColorStop(0, 'rgba(242, 198, 114, 0.18)');
+    const btmGlow = ctx.createRadialGradient(W * 0.5, H, 16, W * 0.5, H, 300);
+    btmGlow.addColorStop(0, 'rgba(242, 198, 114, 0.14)');
     btmGlow.addColorStop(1, 'rgba(242, 198, 114, 0)');
     ctx.fillStyle = btmGlow;
-    ctx.fillRect(0, H - 360, W, 360);
+    ctx.fillRect(0, H - 320, W, 320);
 
-    [130, 195, 265, 335].forEach((r, idx) => {
+    // 底部柔和流线细丝
+    [82, 46].forEach((offset, idx) => {
       ctx.beginPath();
-      ctx.strokeStyle = `rgba(242, 198, 114, ${(0.18 - idx * 0.032).toFixed(3)})`;
-      ctx.lineWidth = idx === 0 ? 1.4 : 1;
-      if (idx % 2 === 1) ctx.setLineDash([6, 6]);
+      ctx.strokeStyle = idx === 0 ? 'rgba(242, 198, 114, 0.10)' : 'rgba(242, 198, 114, 0.14)';
+      ctx.lineWidth = 1;
+      if (idx === 0) ctx.setLineDash([3, 9]);
       else ctx.setLineDash([]);
-      ctx.arc(W * 0.5, H + 20, r, Math.PI, Math.PI * 2);
+      ctx.moveTo(0, H - offset);
+      ctx.bezierCurveTo(W * 0.30, H - offset - 38, W * 0.70, H - offset + 26, W, H - offset - 20);
       ctx.stroke();
     });
     ctx.setLineDash([]);
+
+    // 散落香槟金微粒点点（越靠近底部越细腻密集）
+    for (let i = 0; i < 64; i++) {
+      const px = ((i * 137 + 43) % (W - 40)) + 20;
+      const pyRatio = (i * 73 + 19) % 100 / 100;
+      const py = i < 38 ? H - 24 - pyRatio * 240 : 40 + pyRatio * (H - 300);
+      const pr = 1.0 + ((i * 29) % 14) / 10;
+      const alpha = i < 38 ? 0.14 + ((i * 17) % 18) / 100 : 0.08 + ((i * 13) % 12) / 100;
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(252, 228, 172, ${alpha.toFixed(2)})`;
+      ctx.arc(px, py, pr, 0, Math.PI * 2);
+      ctx.fill();
+    }
     ctx.restore();
 
     const topGlow = ctx.createRadialGradient(W * 0.5, 95, 20, W * 0.5, 95, 360);
