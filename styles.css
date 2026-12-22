@@ -797,7 +797,7 @@ body[data-mode="prod"] .dp-dark-header {
   gap: 10px;
 }
 
-/* 投票主场球星卡：整卡可点击进入高清球星卡预览与保存图片（底部 选TA 按钮独立响应投票） */
+/* 投票主场球星卡：仅点击图片区域 (.dp-pcard-stage) 预览/保存大图；点击其余区域打开全年数据及荣誉（底部 +选TA 按钮独立响应投票） */
 .dp-player-card {
   background: var(--dp-bg1);
   border-radius: 8px;
@@ -813,6 +813,10 @@ body[data-mode="prod"] .dp-dark-header {
 
 .dp-pcard-stage:active {
   opacity: 0.93;
+}
+
+.dp-pcard-body:active {
+  background: rgba(48, 181, 68, 0.05);
 }
 
 .dp-player-card.is-picked {

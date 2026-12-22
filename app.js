@@ -3102,7 +3102,8 @@
 
     const candGridEl = document.getElementById('candidateGrid');
     const prewarmCardOnTouch = (e) => {
-      const cardEl = e.target && e.target.closest && e.target.closest('[data-card-id]');
+      const stageEl = e.target && e.target.closest && e.target.closest('.dp-pcard-stage');
+      const cardEl = stageEl && stageEl.closest('[data-card-id]');
       if (cardEl && cardEl.dataset.cardId) {
         preloadPlayerHdCard(cardEl.dataset.cardId);
       }
@@ -3116,14 +3117,13 @@
         togglePickCandidate(voteBtn.dataset.voteBtn);
         return;
       }
-      const honorBtn = e.target.closest('[data-honor-btn]');
-      if (honorBtn) {
-        openPlayerHonorsModal(honorBtn.dataset.honorBtn);
-        return;
-      }
       const cardEl = e.target.closest('[data-card-id]');
-      if (cardEl && cardEl.dataset.cardId) {
+      if (!cardEl || !cardEl.dataset.cardId) return;
+      // 仅点击上方球员卡图片区域 (.dp-pcard-stage) 展示图片；点击卡片其余非【+选TA】区域一律展示【全年数据及荣誉】栏
+      if (e.target.closest('.dp-pcard-stage')) {
         openPlayerCardPreviewModal(cardEl.dataset.cardId);
+      } else {
+        openPlayerHonorsModal(cardEl.dataset.cardId);
       }
     });
 

@@ -811,7 +811,7 @@ body[data-mode="prod"] .dp-dark-header {
   gap: 10px;
 }
 
-/* 投票主场球星卡：整卡可点击进入高清球星卡预览与保存图片（底部 选TA 按钮独立响应投票） */
+/* 投票主场球星卡：仅点击图片区域 (.dp-pcard-stage) 预览/保存大图；点击其余区域打开全年数据及荣誉（底部 +选TA 按钮独立响应投票） */
 .dp-player-card {
   background: var(--dp-bg1);
   border-radius: 8px;
@@ -827,6 +827,10 @@ body[data-mode="prod"] .dp-dark-header {
 
 .dp-pcard-stage:active {
   opacity: 0.93;
+}
+
+.dp-pcard-body:active {
+  background: rgba(48, 181, 68, 0.05);
 }
 
 .dp-player-card.is-picked {
@@ -8371,7 +8375,8 @@ window.MVP_DATA = {
 
     const candGridEl = document.getElementById('candidateGrid');
     const prewarmCardOnTouch = (e) => {
-      const cardEl = e.target && e.target.closest && e.target.closest('[data-card-id]');
+      const stageEl = e.target && e.target.closest && e.target.closest('.dp-pcard-stage');
+      const cardEl = stageEl && stageEl.closest('[data-card-id]');
       if (cardEl && cardEl.dataset.cardId) {
         preloadPlayerHdCard(cardEl.dataset.cardId);
       }
@@ -8385,14 +8390,13 @@ window.MVP_DATA = {
         togglePickCandidate(voteBtn.dataset.voteBtn);
         return;
       }
-      const honorBtn = e.target.closest('[data-honor-btn]');
-      if (honorBtn) {
-        openPlayerHonorsModal(honorBtn.dataset.honorBtn);
-        return;
-      }
       const cardEl = e.target.closest('[data-card-id]');
-      if (cardEl && cardEl.dataset.cardId) {
+      if (!cardEl || !cardEl.dataset.cardId) return;
+      // 仅点击上方球员卡图片区域 (.dp-pcard-stage) 展示图片；点击卡片其余非【+选TA】区域一律展示【全年数据及荣誉】栏
+      if (e.target.closest('.dp-pcard-stage')) {
         openPlayerCardPreviewModal(cardEl.dataset.cardId);
+      } else {
+        openPlayerHonorsModal(cardEl.dataset.cardId);
       }
     });
 
