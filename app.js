@@ -2848,7 +2848,7 @@
       resolveAssetUrl('./assets/brand/dqd-logo-white.png');
     const silkBgSrc = /^(localhost|127\.0\.0\.1|10\.|192\.168\.)/.test(window.location.hostname || '')
       ? './assets/brand/black-gold-silk-sm.jpg'
-      : 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v7/black-gold-silk-sm-v79.jpg';
+      : 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v7/black-gold-silk-sm-v80.jpg';
     const [brandImg, silkBgImg, ...loadedAssets] = await Promise.all([
       loadPosterImage(brandSrc),
       loadPosterImage(silkBgSrc),
