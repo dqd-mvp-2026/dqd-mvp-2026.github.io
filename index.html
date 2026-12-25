@@ -10,6 +10,7 @@
   <link rel="icon" type="image/png" href="./assets/brand/dqd-icon.png" />
   <link rel="apple-touch-icon" href="./assets/brand/dqd-icon.png" />
   <link rel="preconnect" href="https://hhbhszxclkmdzsgbjkma.supabase.co" crossorigin />
+  <link rel="preload" as="image" href="https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v7/black-gold-silk-sm.jpg" fetchpriority="high" />
   <link rel="preload" as="script" href="https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v6/first-screen-imgs-v61.js" />
   <style>
 /**
@@ -41,61 +42,61 @@
   font-display: swap;
 }
 
-/* ==================== 1. 黑金荣耀盛典主题色板 Token (Black & Champagne Gold Gala v7.0) ==================== */
+/* ==================== 1. 黑金丝绸荣耀盛典色板 Token (3D Black-Gold Silk & Brushed Pale Champagne v7.4) ==================== */
 :root,
 html[data-theme="light"],
 html[data-theme="dark"] {
-  /* 黑金主视觉品牌色（香槟金 / 拉丝流金渐变） */
-  --dp-color1: #F2C672;
-  --dp-gold-bright: #FCE8B6;
-  --dp-gold-mid: #E8B962;
-  --dp-gold-deep: #C58C32;
-  --dp-gold-grad: linear-gradient(135deg, #FCE8B6 0%, #E8B962 48%, #C68D34 100%);
-  --dp-gold-ink: #1A1204;
-  --dp-bg3: #E8B962;
-  --dp-bg14: rgba(242, 198, 114, 0.14);
-  --dp-chip-sel-bg: rgba(242, 198, 114, 0.18);
-  --dp-line4: rgba(242, 198, 114, 0.55);
-  --dp-lv-green: #F2C672;
+  /* 高定淡香槟铂金主色（摒弃俗艳偏黄橙色，采用高光泽拉丝淡香槟金） */
+  --dp-color1: #EAD09D;
+  --dp-gold-bright: #FBF3DF;
+  --dp-gold-mid: #DBB46E;
+  --dp-gold-deep: #AC7E36;
+  --dp-gold-grad: linear-gradient(135deg, #FBF2DC 0%, #DFBA76 46%, #B4853C 100%);
+  --dp-gold-ink: #171105;
+  --dp-bg3: #DBB46E;
+  --dp-bg14: rgba(234, 208, 157, 0.13);
+  --dp-chip-sel-bg: rgba(234, 208, 157, 0.17);
+  --dp-line4: rgba(234, 208, 157, 0.52);
+  --dp-lv-green: #EAD09D;
 
-  /* 曜石黑分层背景层级 */
-  --dp-bg1: #151922;        /* 卡片 / 列表行 / TabBar / 弹窗底 */
-  --dp-bg2: #0B0D12;        /* 页面暗夜画布底 */
-  --dp-bg4: #232836;        /* 骨架 / 禁用块 / 分段底槽 */
-  --dp-outer-canvas: #06070A;
+  /* 深邃曜石半透绸缎层级 */
+  --dp-bg1: rgba(18, 20, 26, 0.80);
+  --dp-bg2: #08090C;
+  --dp-bg4: #20232D;
+  --dp-outer-canvas: #050608;
 
   /* 暖象牙白与香槟灰文字层级 */
-  --dp-color2: #F7F2E8;     /* 主文字 */
-  --dp-color3: #C9C0B0;     /* 次要导航字 */
-  --dp-color4: #968D7D;     /* 辅助文字 */
-  --dp-color5: #645E53;     /* 弱提示 / 时间 / 禁用字 */
-  --dp-color7: #FFFFFF;     /* 反白文字 */
+  --dp-color2: #F7F2E8;
+  --dp-color3: #C9C0B0;
+  --dp-color4: #9A9182;
+  --dp-color5: #645E53;
+  --dp-color7: #FFFFFF;
 
-  /* 暗金描边与分割线体系 */
-  --dp-line1: rgba(235, 190, 106, 0.13); /* 卡片内分割线 */
-  --dp-line3: rgba(235, 190, 106, 0.24); /* 卡片/控件外框金线 */
+  /* 极细香槟金属分割线体系 */
+  --dp-line1: rgba(234, 208, 157, 0.12);
+  --dp-line3: rgba(234, 208, 157, 0.22);
 
-  /* 多维数据点缀色（香槟金 + 星耀蓝 + 琥珀橙） */
-  --dp-blue: #4AB3FF;       /* 国家队 / 1v1右侧球员 / 官方分维度蓝 */
-  --dp-orange: #FF8F40;     /* D站球迷评分维度橙 */
-  --dp-amber: #F8D58E;      /* 高亮暖金文字 */
-  --dp-gold-solid: #ECC06B; /* 奖杯纯金边 */
-  --dp-gold-bg: rgba(242, 198, 114, 0.16);
-  --dp-badge-red: #FF5A52;  /* 角标红 */
-  --dp-alert-dim: rgba(3, 5, 9, 0.80);
+  /* 多维数据点缀色 */
+  --dp-blue: #4AB3FF;
+  --dp-orange: #FF8F40;
+  --dp-amber: #F5DEB0;
+  --dp-gold-solid: #E6C78A;
+  --dp-gold-bg: rgba(234, 208, 157, 0.15);
+  --dp-badge-red: #FF5A52;
+  --dp-alert-dim: rgba(3, 4, 7, 0.82);
 
   /* 雷达图暗金网格线 */
-  --dp-radar-grid: rgba(242, 198, 114, 0.18);
+  --dp-radar-grid: rgba(234, 208, 157, 0.18);
   --dp-radar-avg: #8E96A4;
 
   /* 黑金立体高光与深邃投影 */
-  --dp-shadow-card: 0 8px 22px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 236, 190, 0.08);
-  --dp-shadow-bar: 0 -10px 28px rgba(0, 0, 0, 0.74);
+  --dp-shadow-card: 0 10px 26px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 244, 218, 0.09);
+  --dp-shadow-bar: 0 -10px 30px rgba(0, 0, 0, 0.78);
 
-  /* 黑金灵动流线 + 多角度交错细金丝 + 疏密星尘微点暗纹（打破单一方向平行斜线，呈现自然丝线起伏与多向微光变化） */
-  --dp-gold-pattern-canvas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23F2C672'%3E%3Cpath d='M0 46C65 12 175 80 240 46' stroke-width='0.6' stroke-opacity='0.085'/%3E%3Cpath d='M0 134C82 178 158 90 240 134' stroke-width='0.55' stroke-opacity='0.07'/%3E%3Cpath d='M0 202C70 168 170 236 240 202' stroke-width='0.5' stroke-opacity='0.065' stroke-dasharray='1.6 5.8'/%3E%3Cpath d='M74 0C36 78 112 162 74 240' stroke-width='0.55' stroke-opacity='0.068'/%3E%3Cpath d='M186 0C224 84 148 156 186 240' stroke-width='0.5' stroke-opacity='0.058' stroke-dasharray='2 7'/%3E%3Cpath d='M22 86Q46 92 68 104' stroke-width='0.75' stroke-opacity='0.14' stroke-linecap='round'/%3E%3Cpath d='M124 60L141 22' stroke-width='0.7' stroke-opacity='0.13' stroke-linecap='round'/%3E%3Cpath d='M146 96Q165 116 178 140' stroke-width='0.65' stroke-opacity='0.12' stroke-dasharray='1.5 4.5' stroke-linecap='round'/%3E%3Cpath d='M32 168Q62 150 96 155' stroke-width='0.7' stroke-opacity='0.13' stroke-linecap='round'/%3E%3Cpath d='M108 176L120 216' stroke-width='0.65' stroke-opacity='0.115' stroke-linecap='round'/%3E%3Cpath d='M192 74L225 48' stroke-width='0.7' stroke-opacity='0.13' stroke-linecap='round'/%3E%3Cpath d='M148 214L196 224' stroke-width='0.6' stroke-opacity='0.11' stroke-linecap='round'/%3E%3Cpath d='M48 20L26 52' stroke-width='0.55' stroke-opacity='0.095' stroke-dasharray='1.2 4.2' stroke-linecap='round'/%3E%3C/g%3E%3Cg fill='%23F6D58E'%3E%3Ccircle cx='28' cy='34' r='1.15' fill-opacity='0.24'/%3E%3Ccircle cx='35' cy='39' r='0.6' fill-opacity='0.15'/%3E%3Ccircle cx='88' cy='24' r='0.75' fill-opacity='0.14'/%3E%3Ccircle cx='138' cy='28' r='1.3' fill-opacity='0.26'/%3E%3Ccircle cx='146' cy='33' r='0.65' fill-opacity='0.15'/%3E%3Ccircle cx='206' cy='22' r='0.85' fill-opacity='0.17'/%3E%3Ccircle cx='58' cy='78' r='0.7' fill-opacity='0.13'/%3E%3Ccircle cx='71' cy='105' r='1.2' fill-opacity='0.23'/%3E%3Ccircle cx='112' cy='88' r='0.9' fill-opacity='0.18'/%3E%3Ccircle cx='168' cy='68' r='1.05' fill-opacity='0.21'/%3E%3Ccircle cx='222' cy='86' r='0.75' fill-opacity='0.14'/%3E%3Ccircle cx='18' cy='132' r='0.85' fill-opacity='0.16'/%3E%3Ccircle cx='62' cy='154' r='1.35' fill-opacity='0.27'/%3E%3Ccircle cx='55' cy='160' r='0.65' fill-opacity='0.15'/%3E%3Ccircle cx='132' cy='142' r='0.75' fill-opacity='0.14'/%3E%3Ccircle cx='178' cy='138' r='1.2' fill-opacity='0.24'/%3E%3Ccircle cx='185' cy='145' r='0.6' fill-opacity='0.14'/%3E%3Ccircle cx='216' cy='158' r='0.9' fill-opacity='0.18'/%3E%3Ccircle cx='36' cy='208' r='1.1' fill-opacity='0.22'/%3E%3Ccircle cx='94' cy='194' r='0.7' fill-opacity='0.13'/%3E%3Ccircle cx='122' cy='218' r='1.25' fill-opacity='0.25'/%3E%3Ccircle cx='164' cy='196' r='0.8' fill-opacity='0.16'/%3E%3Ccircle cx='204' cy='224' r='1.15' fill-opacity='0.22'/%3E%3Ccircle cx='228' cy='198' r='0.65' fill-opacity='0.13'/%3E%3C/g%3E%3C/svg%3E");
-  --dp-gold-pattern-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23F2C672'%3E%3Cpath d='M0 38C46 14 94 62 140 38' stroke-width='0.52' stroke-opacity='0.072'/%3E%3Cpath d='M92 0C118 46 66 94 92 140' stroke-width='0.48' stroke-opacity='0.062'/%3E%3Cpath d='M0 106C50 128 90 84 140 106' stroke-width='0.48' stroke-opacity='0.058' stroke-dasharray='1.4 5.2'/%3E%3Cpath d='M16 74Q32 65 48 61' stroke-width='0.65' stroke-opacity='0.115' stroke-linecap='round'/%3E%3Cpath d='M62 22L74 49' stroke-width='0.6' stroke-opacity='0.095' stroke-linecap='round'/%3E%3Cpath d='M104 74L128 94' stroke-width='0.65' stroke-opacity='0.11' stroke-linecap='round'/%3E%3Cpath d='M32 126L43 100' stroke-width='0.58' stroke-opacity='0.09' stroke-linecap='round'/%3E%3C/g%3E%3Cg fill='%23F6D58E'%3E%3Ccircle cx='22' cy='24' r='0.9' fill-opacity='0.18'/%3E%3Ccircle cx='75' cy='48' r='1.1' fill-opacity='0.22'/%3E%3Ccircle cx='81' cy='52' r='0.55' fill-opacity='0.13'/%3E%3Ccircle cx='118' cy='28' r='0.75' fill-opacity='0.15'/%3E%3Ccircle cx='48' cy='62' r='0.95' fill-opacity='0.19'/%3E%3Ccircle cx='18' cy='96' r='0.7' fill-opacity='0.13'/%3E%3Ccircle cx='66' cy='94' r='0.8' fill-opacity='0.15'/%3E%3Ccircle cx='126' cy='94' r='1.1' fill-opacity='0.21'/%3E%3Ccircle cx='42' cy='122' r='1.05' fill-opacity='0.20'/%3E%3Ccircle cx='98' cy='124' r='0.7' fill-opacity='0.14'/%3E%3C/g%3E%3C/svg%3E");
-  --dp-gold-lines-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='260' viewBox='0 0 480 260'%3E%3Cg fill='none' stroke='%23F2C672'%3E%3Cpath d='M-10 242C96 188 232 258 358 210S452 176 490 198' stroke-width='0.75' stroke-opacity='0.17'/%3E%3Cpath d='M-10 196C112 242 254 158 394 222S464 244 490 230' stroke-width='0.6' stroke-opacity='0.125'/%3E%3Cpath d='M-10 222C140 168 300 240 490 172' stroke-width='0.55' stroke-opacity='0.105' stroke-dasharray='1.8 6'/%3E%3Cpath d='M58 262C108 208 188 180 282 142' stroke-width='0.6' stroke-opacity='0.11'/%3E%3Cpath d='M424 262C370 214 282 194 176 150' stroke-width='0.55' stroke-opacity='0.095' stroke-dasharray='1.4 5.2'/%3E%3Cpath d='M26 212L66 228' stroke-width='0.7' stroke-opacity='0.14' stroke-linecap='round'/%3E%3Cpath d='M146 248L164 202' stroke-width='0.68' stroke-opacity='0.135' stroke-linecap='round'/%3E%3Cpath d='M234 186Q264 202 292 224' stroke-width='0.65' stroke-opacity='0.13' stroke-linecap='round'/%3E%3Cpath d='M346 244L388 214' stroke-width='0.7' stroke-opacity='0.14' stroke-linecap='round'/%3E%3Cpath d='M436 184L448 228' stroke-width='0.65' stroke-opacity='0.125' stroke-linecap='round'/%3E%3C/g%3E%3Cg fill='%23FCE4AC'%3E%3Ccircle cx='24' cy='238' r='1.35' fill-opacity='0.31'/%3E%3Ccircle cx='31' cy='243' r='0.65' fill-opacity='0.18'/%3E%3Ccircle cx='66' cy='228' r='1.05' fill-opacity='0.24'/%3E%3Ccircle cx='98' cy='246' r='1.2' fill-opacity='0.27'/%3E%3Ccircle cx='122' cy='214' r='0.8' fill-opacity='0.19'/%3E%3Ccircle cx='164' cy='202' r='1.35' fill-opacity='0.30'/%3E%3Ccircle cx='172' cy='208' r='0.65' fill-opacity='0.17'/%3E%3Ccircle cx='196' cy='238' r='1.1' fill-opacity='0.26'/%3E%3Ccircle cx='228' cy='248' r='1.4' fill-opacity='0.32'/%3E%3Ccircle cx='258' cy='216' r='0.85' fill-opacity='0.20'/%3E%3Ccircle cx='292' cy='224' r='1.25' fill-opacity='0.29'/%3E%3Ccircle cx='318' cy='198' r='0.9' fill-opacity='0.21'/%3E%3Ccircle cx='348' cy='244' r='1.35' fill-opacity='0.31'/%3E%3Ccircle cx='356' cy='238' r='0.6' fill-opacity='0.17'/%3E%3Ccircle cx='388' cy='214' r='1.1' fill-opacity='0.25'/%3E%3Ccircle cx='418' cy='242' r='1.25' fill-opacity='0.28'/%3E%3Ccircle cx='448' cy='228' r='1.3' fill-opacity='0.29'/%3E%3Ccircle cx='466' cy='198' r='0.85' fill-opacity='0.19'/%3E%3Ccircle cx='44' cy='176' r='0.85' fill-opacity='0.15'/%3E%3Ccircle cx='106' cy='162' r='1.1' fill-opacity='0.18'/%3E%3Ccircle cx='176' cy='150' r='0.95' fill-opacity='0.17'/%3E%3Ccircle cx='232' cy='166' r='0.75' fill-opacity='0.14'/%3E%3Ccircle cx='282' cy='142' r='1.15' fill-opacity='0.19'/%3E%3Ccircle cx='342' cy='162' r='0.85' fill-opacity='0.15'/%3E%3Ccircle cx='404' cy='154' r='1.05' fill-opacity='0.17'/%3E%3Ccircle cx='76' cy='118' r='0.7' fill-opacity='0.11'/%3E%3Ccircle cx='198' cy='110' r='0.85' fill-opacity='0.12'/%3E%3Ccircle cx='316' cy='108' r='0.75' fill-opacity='0.11'/%3E%3Ccircle cx='426' cy='118' r='0.8' fill-opacity='0.12'/%3E%3C/g%3E%3C/svg%3E");
+  /* 全站 3D 黑金立体丝绸绸缎光影暗纹（Cloudflare CDN 原生织物高清图 + 0ms 内联首帧底图 + 角落极细同心金弧） */
+  --dp-silk-cdn: url("https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v7/black-gold-silk-sm.jpg");
+  --dp-silk-lqip: url("data:image/jpeg;base64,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");
+  --dp-corner-arcs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23EAD09D'%3E%3Ccircle cx='8' cy='6' r='54' stroke-width='0.65' stroke-opacity='0.24'/%3E%3Ccircle cx='8' cy='6' r='68' stroke-width='0.6' stroke-opacity='0.19'/%3E%3Ccircle cx='8' cy='6' r='82' stroke-width='0.55' stroke-opacity='0.14'/%3E%3Ccircle cx='8' cy='6' r='96' stroke-width='0.5' stroke-opacity='0.09'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* 盛典舞台深色 Token */
@@ -158,58 +159,75 @@ button {
   letter-spacing: 0.2px;
 }
 
-/* H5 手机视口容器 (375pt 基准，桌面端居中预览最大 480px，铺设极简纤细金线与金色星尘点点底纹) */
+/* H5 手机视口容器：自顶至底贯通一整幅 3D 黑金立体丝绸绸缎褶皱底衬（呼应高定邀请函丝绸暗纹质感） */
 .dqd-app-shell {
   width: 100%;
   max-width: 480px;
   min-height: 100dvh;
   margin: 0 auto;
   background-color: var(--dp-bg2);
-  background-image:
-    radial-gradient(120% 260px at 50% 220px, rgba(232, 185, 98, 0.07) 0%, transparent 74%),
-    radial-gradient(110% 250px at 50% 100%, rgba(242, 198, 114, 0.11) 0%, rgba(197, 140, 50, 0.035) 56%, transparent 86%),
-    var(--dp-gold-pattern-canvas);
-  background-size: 100% 100%, 100% 100%, 240px 240px;
-  background-repeat: no-repeat, no-repeat, repeat;
-  background-position: center top, center bottom, center top;
   position: relative;
   isolation: isolate;
-  box-shadow: 0 0 48px rgba(0, 0, 0, 0.78);
+  box-shadow: 0 0 56px rgba(0, 0, 0, 0.85);
 }
 
-/* 黑色主题底部柔和流线细丝与金色微粒点点（无夸张图标，悬浮于底色之上、卡片内容之下） */
+/* 全屏固定 3D 黑金丝绸绸缎底衬（0ms 首帧底图 + 高清织物纹理无缝叠合，从顶部导航直贯页面最底端） */
 .dqd-app-shell::before {
   content: "";
   position: fixed;
+  top: 0;
   left: 50%;
   transform: translateX(-50%);
-  bottom: 0;
   width: 100%;
   max-width: 480px;
-  height: 260px;
+  height: 100vh;
+  height: 100lvh;
   background-image:
-    radial-gradient(92% 180px at 50% 100%, rgba(242, 198, 114, 0.11) 0%, rgba(197, 140, 50, 0.035) 58%, transparent 88%),
-    var(--dp-gold-lines-bottom);
-  background-position: center bottom, center bottom;
-  background-size: 100% 100%, 480px 260px;
-  background-repeat: no-repeat, no-repeat;
+    linear-gradient(180deg, rgba(6, 7, 10, 0.14) 0%, rgba(6, 7, 10, 0.04) 40%, rgba(6, 7, 10, 0.18) 100%),
+    var(--dp-silk-cdn),
+    var(--dp-silk-lqip);
+  background-position: center top, center top, center top;
+  background-size: 100% 100%, cover, cover;
+  background-repeat: no-repeat, no-repeat, no-repeat;
   pointer-events: none;
   z-index: 0;
 }
 
-/* ==================== 3. 黑金荣耀盛典头部 (.dp-dark-header 流金聚光舞台 + 10球星暖金剪影底衬) ==================== */
+/* 左上角极细金属同心弧线点缀（呼应参考图角落精致装饰细节） */
+.dqd-app-shell::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: 180px;
+  background: var(--dp-corner-arcs) left top / 180px 180px no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ==================== 3. 高定黑金丝绸头部舞台（摒弃浑浊棕黄光晕，透出底层立体丝绸褶皱与冷调铂金人物光影） ==================== */
 .dp-dark-header {
   z-index: 1;
   background:
-    radial-gradient(112% 70% at 50% 36%, rgba(238, 188, 96, 0.30) 0%, rgba(196, 138, 46, 0.13) 50%, rgba(11, 13, 18, 0) 86%),
-    radial-gradient(62% 44% at 50% 0%, rgba(255, 232, 175, 0.18) 0%, transparent 76%),
-    var(--dp-gold-pattern-canvas),
-    linear-gradient(180deg, #17130D 0%, #221A10 42%, #0B0D12 100%);
-  background-size: 100% 100%, 100% 100%, 240px 240px, 100% 100%;
-  border-bottom: 1px solid rgba(242, 198, 114, 0.18);
+    linear-gradient(180deg, rgba(5, 6, 9, 0.46) 0%, rgba(5, 6, 9, 0.04) 36%, rgba(5, 6, 9, 0.08) 62%, rgba(7, 8, 11, 0.58) 100%);
   color: #FFFFFF;
   position: relative;
   overflow: hidden;
+}
+
+.dp-dark-header::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(234, 208, 157, 0.06) 0%, rgba(234, 208, 157, 0.34) 48%, rgba(234, 208, 157, 0.06) 100%);
+  z-index: 3;
+  pointer-events: none;
 }
 
 body[data-mode="prod"] .dp-dark-header {
@@ -218,7 +236,7 @@ body[data-mode="prod"] .dp-dark-header {
 
 .dp-hero-stage {
   position: relative;
-  min-height: 218px;
+  min-height: 220px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -237,6 +255,8 @@ body[data-mode="prod"] .dp-dark-header {
   align-items: flex-start;
   justify-content: center;
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 54%, rgba(0, 0, 0, 0.42) 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 54%, rgba(0, 0, 0, 0.42) 82%, transparent 100%);
 }
 
 .dp-hero-mural::after {
@@ -244,7 +264,7 @@ body[data-mode="prod"] .dp-dark-header {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(18, 14, 9, 0.24) 0%, rgba(18, 14, 9, 0) 16%, rgba(18, 14, 9, 0) 58%, rgba(11, 13, 18, 0.86) 85%, #0B0D12 100%);
+    linear-gradient(180deg, rgba(6, 7, 10, 0.14) 0%, rgba(6, 7, 10, 0) 22%, rgba(6, 7, 10, 0) 56%, rgba(6, 7, 10, 0.62) 100%);
   pointer-events: none;
 }
 
@@ -254,8 +274,8 @@ body[data-mode="prod"] .dp-dark-header {
   display: block;
   object-fit: cover;
   object-position: center top;
-  opacity: 0.70;
-  filter: sepia(0.42) saturate(1.45) brightness(1.05) contrast(1.04);
+  opacity: 0.78;
+  filter: contrast(1.16) brightness(0.90) sepia(0.13) saturate(1.06);
   user-select: none;
 }
 
@@ -415,25 +435,25 @@ body[data-mode="prod"] .dp-dark-header {
 
 .dp-cobrand-sep {
   width: 1px;
-  height: 19px;
-  background: rgba(242, 198, 114, 0.42);
-  margin: 0 12px;
+  height: 18px;
+  background: linear-gradient(180deg, rgba(234, 208, 157, 0.08) 0%, rgba(234, 208, 157, 0.62) 50%, rgba(234, 208, 157, 0.08) 100%);
+  margin: 0 11px;
   flex-shrink: 0;
 }
 
 .dp-event-sub {
   font-family: var(--font-brand-heavy);
-  font-size: 13px;
-  font-weight: 700;
-  color: #F6E9CE;
-  letter-spacing: 0.4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #EAE1D0;
+  letter-spacing: 0.8px;
   white-space: nowrap;
 }
 
 .dp-nav-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex-shrink: 0;
 }
 
@@ -441,34 +461,36 @@ body[data-mode="prod"] .dp-dark-header {
   height: 26px;
   padding: 0 11px;
   border-radius: 100px;
-  background: rgba(22, 19, 14, 0.72);
-  border: 1px solid rgba(242, 198, 114, 0.28);
-  color: #EFE5D1;
+  background: rgba(10, 11, 15, 0.56);
+  border: 0.5px solid rgba(238, 214, 168, 0.28);
+  color: #EAE2D3;
   font-size: 12px;
   font-weight: 500;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   white-space: nowrap;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 232, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .dp-header-pill.green-outline {
-  background: linear-gradient(135deg, rgba(242, 198, 114, 0.24) 0%, rgba(197, 140, 50, 0.14) 100%);
-  border: 1px solid rgba(242, 198, 114, 0.72);
-  color: #FCE5AE;
-  font-weight: 600;
-  box-shadow: 0 2px 10px rgba(232, 185, 98, 0.18);
+  background: var(--dp-gold-grad);
+  border: 0.5px solid rgba(255, 250, 236, 0.68);
+  color: var(--dp-gold-ink);
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 253, 246, 0.72);
 }
 
 .dp-header-pill.green-outline.unlocked {
   background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(242, 198, 114, 0.24);
+  border-color: rgba(234, 208, 157, 0.24);
   color: var(--dp-dark-txt6);
+  box-shadow: none;
 }
 
-/* 右上角纯音符 BGM 开关（位于【分享】按钮正下方，圆形流金图标，播放时 360° 匀速旋转） */
+/* 右上角纯音符 BGM 开关（位于【分享】按钮正下方，黑曜磨砂玻璃配细香槟金圈） */
 @keyframes bgmSpin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -483,13 +505,15 @@ body[data-mode="prod"] .dp-dark-header {
   height: 30px;
   padding: 0;
   border-radius: 50%;
-  background: rgba(20, 17, 12, 0.82);
-  border: 1px solid rgba(242, 198, 114, 0.30);
-  color: rgba(247, 242, 232, 0.76);
+  background: rgba(10, 11, 15, 0.60);
+  border: 0.5px solid rgba(238, 214, 168, 0.28);
+  color: rgba(242, 226, 192, 0.80);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   user-select: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   -webkit-tap-highlight-color: transparent;
   transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.1s ease;
 }
@@ -504,10 +528,10 @@ body[data-mode="prod"] .dp-dark-header {
 }
 
 .dp-bgm-toggle.is-playing {
-  background: rgba(26, 21, 13, 0.86);
-  border-color: rgba(242, 198, 114, 0.85);
-  color: #FCE2A6;
-  box-shadow: 0 0 14px rgba(242, 198, 114, 0.32);
+  background: rgba(16, 15, 13, 0.72);
+  border-color: rgba(238, 214, 168, 0.64);
+  color: #F5E0B2;
+  box-shadow: 0 0 12px rgba(226, 190, 120, 0.20), inset 0 1px 0 rgba(255, 246, 224, 0.16);
 }
 
 .dp-bgm-toggle.is-playing .dp-bgm-mute-slash {
@@ -518,11 +542,21 @@ body[data-mode="prod"] .dp-dark-header {
   animation: bgmSpin 3.6s linear infinite;
 }
 
-/* 盛典主标题与实时参与计数 */
+/* 盛典主标题（高定铂金香槟烫金字 + 顶部纤细金属装饰线 + 暗夜天鹅绒衬底） */
 .dp-hero-body {
   position: relative;
   z-index: 2;
-  padding: 96px 12px 15px;
+  padding: 92px 12px 16px;
+  background: linear-gradient(180deg, rgba(6, 7, 10, 0) 0%, rgba(6, 7, 10, 0.50) 50%, rgba(7, 8, 11, 0.76) 100%);
+}
+
+.dp-hero-body::before {
+  content: "";
+  display: block;
+  width: 112px;
+  height: 1px;
+  margin-bottom: 7px;
+  background: linear-gradient(90deg, #F6E3BA 0%, rgba(223, 185, 115, 0.45) 54%, transparent 100%);
 }
 
 .dp-hero-title {
@@ -530,25 +564,31 @@ body[data-mode="prod"] .dp-dark-header {
   font-size: 24px;
   line-height: 30px;
   font-weight: 900;
-  color: #FFF9EC;
-  letter-spacing: 0.5px;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.78), 0 0 22px rgba(242, 198, 114, 0.18);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7F0E4 62%, #DBC7A2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #FAF5EB;
+  letter-spacing: 0.8px;
+  text-shadow: none;
+  filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.88));
   display: flex;
   align-items: baseline;
-  gap: 6px;
+  gap: 7px;
 }
 
 .dp-hero-year {
   font-family: var(--font-din);
   font-weight: 700;
-  font-size: 26px;
-  background: linear-gradient(180deg, #FFF5D6 0%, #F3C66F 52%, #C48A30 100%);
+  font-size: 27px;
+  letter-spacing: 0.6px;
+  background: linear-gradient(168deg, #FFFDF9 0%, #F6E3B8 26%, #C59950 50%, #FBECC9 74%, #9B702E 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  color: #F2C672;
+  color: #EAD09D;
   text-shadow: none;
-  filter: drop-shadow(0 2px 8px rgba(232, 185, 98, 0.32));
+  filter: none;
 }
 
 .dp-hero-meta {
@@ -559,11 +599,11 @@ body[data-mode="prod"] .dp-dark-header {
   gap: 8px;
   font-size: 12px;
   line-height: 16px;
-  color: var(--dp-dark-txt6);
+  color: #B6AEA0;
 }
 
 .dp-hero-meta b {
-  color: #FCE4AC;
+  color: #F5E2B8;
   font-weight: 700;
   font-size: 13.5px;
 }
@@ -579,13 +619,13 @@ body[data-mode="prod"] .dp-dark-header {
 
 .dp-live-dot {
   display: inline-block;
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 100px;
-  background: #F4CA74;
-  margin-right: 5px;
+  background: #EAD09D;
+  margin-right: 6px;
   vertical-align: middle;
-  box-shadow: 0 0 0 3px rgba(242, 198, 114, 0.25);
+  box-shadow: 0 0 0 2.5px rgba(234, 208, 157, 0.20);
 }
 
 .dp-user-bind-chip {
@@ -609,18 +649,18 @@ body[data-mode="prod"] .dp-dark-header {
 }
 
 .dp-user-bind-chip.is-bound {
-  background: rgba(242, 198, 114, 0.18);
-  border: 1px solid rgba(242, 198, 114, 0.58);
-  color: #FCE4AC;
+  background: rgba(234, 208, 157, 0.16);
+  border: 0.5px solid rgba(234, 208, 157, 0.52);
+  color: #F5E2B8;
 }
 
 .dp-user-bind-chip.is-unlogged {
-  background: rgba(255, 213, 141, 0.14);
-  border: 1px solid rgba(255, 213, 141, 0.52);
-  color: #FFD58D;
+  background: rgba(234, 208, 157, 0.12);
+  border: 0.5px solid rgba(234, 208, 157, 0.44);
+  color: #F5E2B8;
 }
 
-/* ==================== 4. 一级顶部单排黑金分割线框导航 ==================== */
+/* ==================== 4. 一级顶部单排黑曜玻璃分割线框导航（透出底层丝绸光泽） ==================== */
 .dp-top-tabs {
   position: sticky;
   top: 0;
@@ -629,9 +669,9 @@ body[data-mode="prod"] .dp-dark-header {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0;
   padding: 10px 12px 6px;
-  background: rgba(11, 13, 18, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(8, 9, 12, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .dp-top-tab {
@@ -641,7 +681,7 @@ body[data-mode="prod"] .dp-dark-header {
   justify-content: center;
   gap: 6px;
   height: 42px;
-  background: linear-gradient(180deg, #1B202C 0%, #131720 100%);
+  background: rgba(18, 20, 26, 0.68);
   border-top: 1px solid var(--dp-line3);
   border-bottom: 1px solid var(--dp-line3);
   font-size: 14.5px;
@@ -670,20 +710,19 @@ body[data-mode="prod"] .dp-dark-header {
 }
 
 .dp-top-tab:active {
-  background: #10131B;
+  background: rgba(12, 13, 18, 0.82);
 }
 
 .dp-top-tab.active {
-  background: linear-gradient(180deg, rgba(242, 198, 114, 0.23) 0%, rgba(242, 198, 114, 0.08) 100%);
-  color: #FCE5B0;
+  background: linear-gradient(180deg, rgba(234, 208, 157, 0.20) 0%, rgba(234, 208, 157, 0.06) 100%);
+  color: #F7E7C4;
   font-weight: 700;
-  box-shadow: inset 0 -2.5px 0 #F2C672, inset 0 1px 0 rgba(255, 240, 200, 0.16);
-  text-shadow: 0 0 12px rgba(242, 198, 114, 0.26);
+  box-shadow: inset 0 -2px 0 #DFBA76, inset 0 1px 0 rgba(255, 246, 224, 0.16);
 }
 
 .dp-top-tab.active .dp-top-tab-ico {
   opacity: 1;
-  color: #F2C672;
+  color: #EAD09D;
 }
 
 /* 规范 §4.1 未读/待提交角标红 #FA5151 */
@@ -799,8 +838,10 @@ body[data-mode="prod"] .dp-dark-header {
   height: 28px;
   padding: 0 11px;
   border-radius: 6px;
-  background: linear-gradient(180deg, #191E2A 0%, #131720 100%);
-  border: 1px solid rgba(235, 190, 106, 0.20);
+  background: rgba(16, 18, 24, 0.66);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 0.5px solid rgba(234, 208, 157, 0.22);
   color: var(--dp-color4);
   font-size: 13px;
   font-weight: 500;
@@ -812,11 +853,11 @@ body[data-mode="prod"] .dp-dark-header {
 }
 
 .dp-chip.active {
-  background: linear-gradient(135deg, rgba(242, 198, 114, 0.24) 0%, rgba(197, 140, 50, 0.12) 100%);
-  border-color: rgba(242, 198, 114, 0.62);
-  color: #FCE4AC;
+  background: linear-gradient(135deg, rgba(234, 208, 157, 0.22) 0%, rgba(180, 133, 60, 0.10) 100%);
+  border-color: rgba(234, 208, 157, 0.58);
+  color: #F7E7C4;
   font-weight: 600;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.30);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 246, 224, 0.12);
 }
 
 .dp-quota-text {
@@ -838,15 +879,14 @@ body[data-mode="prod"] .dp-dark-header {
   gap: 10px;
 }
 
-/* 投票主场典藏黑金球星卡：下部嵌刻典藏流金细暗纹；仅点击图片区域 (.dp-pcard-stage) 预览/保存大图；点击其余区域打开全年数据及荣誉 */
+/* 投票主场半透黑曜玻璃球星卡（自然透出底层 3D 黑金丝绸光泽；仅点击图片区域预览大图，其余区域打开全年数据及荣誉） */
 .dp-player-card {
-  background-image:
-    var(--dp-gold-pattern-card),
-    radial-gradient(90% 55% at 50% 100%, rgba(242, 198, 114, 0.08) 0%, transparent 75%),
-    linear-gradient(175deg, rgba(28, 33, 46, 0.94) 0%, rgba(19, 23, 34, 0.94) 58%, rgba(14, 17, 25, 0.96) 100%);
-  background-size: 140px 140px, 100% 100%, 100% 100%;
+  background:
+    linear-gradient(175deg, rgba(24, 26, 33, 0.78) 0%, rgba(14, 16, 21, 0.85) 58%, rgba(10, 11, 15, 0.89) 100%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   border-radius: 10px;
-  border: 1px solid rgba(235, 190, 106, 0.28);
+  border: 0.5px solid rgba(234, 208, 157, 0.26);
   box-shadow: var(--dp-shadow-card);
   overflow: hidden;
   display: flex;
@@ -1548,7 +1588,7 @@ html[data-theme="dark"] .dp-team-crest.is-nation {
   box-shadow: none;
 }
 
-/* ==================== 8. 底部黑金悬浮选票提交栏 (.dp-ballot-bar 镌刻金色暗纹底) ==================== */
+/* ==================== 8. 底部黑曜磨砂悬浮选票提交栏 (.dp-ballot-bar) ==================== */
 .dp-ballot-bar {
   position: fixed;
   left: 50%;
@@ -1556,15 +1596,11 @@ html[data-theme="dark"] .dp-team-crest.is-nation {
   bottom: 0;
   width: 100%;
   max-width: 480px;
-  background-image:
-    var(--dp-gold-pattern-card),
-    radial-gradient(85% 120% at 50% 100%, rgba(242, 198, 114, 0.13) 0%, transparent 74%),
-    linear-gradient(180deg, rgba(20, 23, 32, 0.94) 0%, rgba(13, 15, 22, 0.96) 100%);
-  background-size: 140px 140px, 100% 100%, 100% 100%;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-top: 1px solid rgba(242, 198, 114, 0.34);
-  box-shadow: var(--dp-shadow-bar), inset 0 1px 0 rgba(255, 240, 200, 0.10);
+  background: linear-gradient(180deg, rgba(17, 19, 25, 0.84) 0%, rgba(10, 11, 15, 0.92) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 0.5px solid rgba(234, 208, 157, 0.32);
+  box-shadow: var(--dp-shadow-bar), inset 0 1px 0 rgba(255, 246, 224, 0.09);
   padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
   z-index: 50;
 }
@@ -1693,13 +1729,15 @@ html[data-theme="dark"] .dp-team-crest.is-nation {
   margin-bottom: 14px;
 }
 
-/* 四大排行榜单排黑金分割线框 */
+/* 四大排行榜单排黑曜玻璃分割线框 */
 .dp-segmented {
   display: flex;
   align-items: stretch;
   width: 100%;
-  background: linear-gradient(180deg, #191E2A 0%, #121620 100%);
-  border: 1px solid var(--dp-line3);
+  background: rgba(16, 18, 24, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 0.5px solid var(--dp-line3);
   border-radius: 8px;
   overflow: hidden;
   padding: 0;
@@ -1778,11 +1816,10 @@ html[data-theme="dark"] .dp-team-crest.is-nation {
 
 .dp-pod-card {
   min-width: 0;
-  background-image:
-    var(--dp-gold-pattern-card),
-    linear-gradient(180deg, rgba(26, 31, 44, 0.94) 0%, rgba(18, 22, 31, 0.95) 100%);
-  background-size: 140px 140px, 100% 100%;
-  border: 1px solid var(--dp-line3);
+  background: linear-gradient(180deg, rgba(23, 26, 34, 0.78) 0%, rgba(13, 15, 20, 0.86) 100%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 0.5px solid var(--dp-line3);
   border-radius: 10px;
   padding: 10px 7px;
   display: flex;
@@ -1795,41 +1832,35 @@ html[data-theme="dark"] .dp-team-crest.is-nation {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-/* 冠军台 NO.1（最高：236px · 皇冠流金王座 + 金色暗纹） */
+/* 冠军台 NO.1（最高：236px · 皇冠香槟金王座） */
 .dp-pod-card.place-1 {
   min-height: 236px;
   padding: 15px 5px 14px;
-  border: 1.5px solid #F3C873;
-  background-image:
-    var(--dp-gold-pattern-card),
-    radial-gradient(95% 62% at 50% 0%, rgba(245, 201, 112, 0.28) 0%, rgba(245, 201, 112, 0.05) 58%, transparent 100%),
-    linear-gradient(180deg, rgba(34, 28, 19, 0.95) 0%, rgba(20, 24, 34, 0.95) 56%, rgba(16, 19, 27, 0.96) 100%);
-  background-size: 140px 140px, 100% 100%, 100% 100%;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.54), 0 0 18px rgba(242, 198, 114, 0.18), inset 0 1px 0 rgba(255, 244, 212, 0.28);
+  border: 1px solid rgba(238, 210, 154, 0.78);
+  background:
+    radial-gradient(95% 62% at 50% 0%, rgba(238, 210, 154, 0.22) 0%, rgba(238, 210, 154, 0.04) 58%, transparent 100%),
+    linear-gradient(180deg, rgba(30, 26, 19, 0.82) 0%, rgba(15, 17, 23, 0.86) 56%, rgba(11, 13, 18, 0.90) 100%);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.56), 0 0 18px rgba(234, 208, 157, 0.14), inset 0 1px 0 rgba(255, 246, 224, 0.26);
 }
 
-/* 亚军台 NO.2（次高：204px · 铂金星银 + 细暗纹） */
+/* 亚军台 NO.2（次高：204px · 铂金星银） */
 .dp-pod-card.place-2 {
   min-height: 204px;
   padding: 12px 4px 12px;
-  border: 1px solid rgba(203, 213, 225, 0.46);
-  background-image:
-    var(--dp-gold-pattern-card),
-    radial-gradient(90% 58% at 50% 0%, rgba(203, 213, 225, 0.18) 0%, transparent 64%),
-    linear-gradient(180deg, rgba(28, 33, 45, 0.95) 0%, rgba(19, 23, 32, 0.95) 60%, rgba(16, 19, 27, 0.96) 100%);
-  background-size: 140px 140px, 100% 100%, 100% 100%;
+  border: 0.5px solid rgba(203, 213, 225, 0.44);
+  background:
+    radial-gradient(90% 58% at 50% 0%, rgba(203, 213, 225, 0.15) 0%, transparent 64%),
+    linear-gradient(180deg, rgba(24, 28, 37, 0.80) 0%, rgba(14, 16, 22, 0.86) 60%, rgba(11, 13, 18, 0.90) 100%);
 }
 
-/* 季军台 NO.3（第三级：174px · 暖古铜金 + 细暗纹） */
+/* 季军台 NO.3（第三级：174px · 暖古铜金） */
 .dp-pod-card.place-3 {
   min-height: 174px;
   padding: 10px 4px 10px;
-  border: 1px solid rgba(224, 159, 115, 0.46);
-  background-image:
-    var(--dp-gold-pattern-card),
-    radial-gradient(90% 58% at 50% 0%, rgba(224, 159, 115, 0.18) 0%, transparent 64%),
-    linear-gradient(180deg, rgba(33, 25, 22, 0.95) 0%, rgba(19, 23, 32, 0.95) 60%, rgba(16, 19, 27, 0.96) 100%);
-  background-size: 140px 140px, 100% 100%, 100% 100%;
+  border: 0.5px solid rgba(224, 159, 115, 0.44);
+  background:
+    radial-gradient(90% 58% at 50% 0%, rgba(224, 159, 115, 0.15) 0%, transparent 64%),
+    linear-gradient(180deg, rgba(28, 22, 20, 0.80) 0%, rgba(14, 16, 22, 0.86) 60%, rgba(11, 13, 18, 0.90) 100%);
 }
 
 .dp-pod-badge {
@@ -2576,12 +2607,11 @@ html[data-theme="dark"] .dp-pod-card.place-3 .dp-pod-badge {
 }
 
 .dp-st-item {
-  background-image:
-    var(--dp-gold-pattern-card),
-    linear-gradient(180deg, rgba(24, 29, 40, 0.93) 0%, rgba(18, 22, 31, 0.95) 100%);
-  background-size: 140px 140px, 100% 100%;
+  background: linear-gradient(180deg, rgba(21, 24, 32, 0.76) 0%, rgba(13, 15, 20, 0.85) 100%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   border-radius: 10px;
-  border: 1px solid var(--dp-line3);
+  border: 0.5px solid var(--dp-line3);
   box-shadow: var(--dp-shadow-card);
   overflow: hidden;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -3113,14 +3143,14 @@ html[data-theme="dark"] .dp-pod-card.place-3 .dp-pod-badge {
   color: var(--dp-color5);
 }
 
-/* ==================== 10. 实时榜单顶部：实时热评飘屏（黑金暗纹独立模块分隔） ==================== */
+/* ==================== 10. 实时榜单顶部：实时热评飘屏（半透黑曜玻璃模块） ==================== */
 .dp-danmaku-box {
-  background-image:
-    var(--dp-gold-pattern-card),
-    radial-gradient(90% 90% at 50% 0%, rgba(242, 198, 114, 0.12) 0%, transparent 70%),
-    linear-gradient(180deg, rgba(24, 28, 38, 0.94) 0%, rgba(16, 19, 27, 0.96) 100%);
-  background-size: 140px 140px, 100% 100%, 100% 100%;
-  border: 1px solid var(--dp-line3);
+  background:
+    radial-gradient(90% 90% at 50% 0%, rgba(234, 208, 157, 0.10) 0%, transparent 70%),
+    linear-gradient(180deg, rgba(20, 23, 31, 0.78) 0%, rgba(12, 14, 19, 0.86) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 0.5px solid var(--dp-line3);
   border-radius: 10px;
   padding: 10px 12px;
   color: #FFFFFF;
@@ -3266,17 +3296,16 @@ html[data-theme="dark"] .dp-pod-card.place-3 .dp-pod-badge {
   max-height: 94vh;
   max-height: 94dvh;
   overflow-y: auto;
-  background-image:
-    var(--dp-gold-pattern-card),
-    radial-gradient(110% 44% at 50% 0%, rgba(242, 198, 114, 0.13) 0%, transparent 72%),
-    radial-gradient(90% 38% at 50% 100%, rgba(242, 198, 114, 0.10) 0%, transparent 76%),
-    linear-gradient(180deg, #1A1F2C 0%, #11141D 100%);
-  background-size: 140px 140px, 100% 100%, 100% 100%, 100% 100%;
-  border: 1px solid rgba(242, 198, 114, 0.30);
+  background:
+    radial-gradient(110% 44% at 50% 0%, rgba(234, 208, 157, 0.11) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(23, 26, 35, 0.94) 0%, rgba(12, 14, 19, 0.97) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 0.5px solid rgba(234, 208, 157, 0.32);
   color: var(--dp-color2);
   border-radius: 14px;
   padding: 18px 18px 20px;
-  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 240, 200, 0.14);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 246, 224, 0.14);
 }
 
 .dp-modal-close {
@@ -8697,8 +8726,12 @@ window.MVP_DATA = {
     const brandSrc =
       (window.__MVP_FAST_IMGS && window.__MVP_FAST_IMGS.logo_white) ||
       resolveAssetUrl('./assets/brand/dqd-logo-white.png');
-    const [brandImg, ...loadedAssets] = await Promise.all([
+    const silkBgSrc = /^(localhost|127\.0\.0\.1|10\.|192\.168\.)/.test(window.location.hostname || '')
+      ? './assets/brand/black-gold-silk-sm.jpg'
+      : 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v7/black-gold-silk-sm.jpg';
+    const [brandImg, silkBgImg, ...loadedAssets] = await Promise.all([
       loadPosterImage(brandSrc),
+      loadPosterImage(silkBgSrc),
       ...targetPlayers.map((p) => loadPosterImage(getPlayerPhotoUrl(p))),
       ...targetPlayers.map((p) => loadPosterImage(clubCrestSrcFor(p)))
     ]);
@@ -8746,78 +8779,39 @@ window.MVP_DATA = {
     const W = canvas.width;
     const H = canvas.height;
 
-    // 1. 黑金荣耀盛典背景 + 全域与底部流金几何暗纹 + 顶部流金聚光 + 金属细边内框
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#14120E');
-    bg.addColorStop(0.45, '#101319');
-    bg.addColorStop(1, '#090B0E');
-    ctx.fillStyle = bg;
+    // 1. 黑金立体丝绸绸缎光影底衬 + 角落极细同心金弧线 + 金属细边内框
+    ctx.fillStyle = '#090A0D';
     ctx.fillRect(0, 0, W, H);
-
-    // 海报底衬金色暗纹（交错起伏流线细丝 + 多角度微光短丝 + 疏密散落金色微点，打破单向平行斜线）
-    ctx.save();
-    const btmGlow = ctx.createRadialGradient(W * 0.5, H, 16, W * 0.5, H, 300);
-    btmGlow.addColorStop(0, 'rgba(242, 198, 114, 0.14)');
-    btmGlow.addColorStop(1, 'rgba(242, 198, 114, 0)');
-    ctx.fillStyle = btmGlow;
-    ctx.fillRect(0, H - 320, W, 320);
-
-    // 多向交错柔和流线细丝
-    const silkWaves = [
-      { m: [0, 180], c: [W * 0.32, 120, W * 0.68, 250, W, 168], op: 0.065, dash: [] },
-      { m: [0, 460], c: [W * 0.38, 530, W * 0.65, 390, W, 476], op: 0.06, dash: [3, 9] },
-      { m: [0, 760], c: [W * 0.28, 690, W * 0.72, 830, W, 742], op: 0.075, dash: [] },
-      { m: [150, 0], c: [70, H * 0.34, 240, H * 0.68, 130, H], op: 0.055, dash: [2, 8] },
-      { m: [W - 140, 0], c: [W - 55, H * 0.38, W - 230, H * 0.66, W - 120, H], op: 0.055, dash: [] },
-      { m: [0, H - 54], c: [W * 0.26, H - 118, W * 0.64, H - 14, W, H - 82], op: 0.14, dash: [] },
-      { m: [0, H - 96], c: [W * 0.34, H - 34, W * 0.70, H - 152, W, H - 64], op: 0.11, dash: [3, 8] }
-    ];
-    silkWaves.forEach((w) => {
-      ctx.beginPath();
-      ctx.strokeStyle = `rgba(242, 198, 114, ${w.op})`;
-      ctx.lineWidth = 1;
-      ctx.setLineDash(w.dash);
-      ctx.moveTo(w.m[0], w.m[1]);
-      ctx.bezierCurveTo(w.c[0], w.c[1], w.c[2], w.c[3], w.c[4], w.c[5]);
-      ctx.stroke();
-    });
-    ctx.setLineDash([]);
-
-    // 多角度微光细金丝（角度各不相同）
-    const wisps = [
-      [54, 130, 108, 152], [610, 148, 646, 92], [86, 610, 112, 668],
-      [626, 560, 580, 594], [92, H - 72, 156, H - 48], [268, H - 36, 294, H - 96],
-      [448, H - 92, 504, H - 50], [618, H - 42, 640, H - 104]
-    ];
-    ctx.lineCap = 'round';
-    wisps.forEach((seg, idx) => {
-      ctx.beginPath();
-      ctx.strokeStyle = `rgba(246, 213, 142, ${(0.10 + (idx % 3) * 0.025).toFixed(3)})`;
-      ctx.lineWidth = 1.1;
-      ctx.moveTo(seg[0], seg[1]);
-      ctx.lineTo(seg[2], seg[3]);
-      ctx.stroke();
-    });
-
-    // 散落香槟金微粒点点（大小、明暗、疏密自然变化）
-    for (let i = 0; i < 64; i++) {
-      const px = ((i * 137 + 43) % (W - 40)) + 20;
-      const pyRatio = ((i * 73 + 19) % 100) / 100;
-      const py = i < 38 ? H - 22 - pyRatio * 235 : 40 + pyRatio * (H - 300);
-      const pr = 0.85 + ((i * 29) % 15) / 10;
-      const alpha = i < 38 ? 0.14 + ((i * 17) % 18) / 100 : 0.08 + ((i * 13) % 12) / 100;
-      ctx.beginPath();
-      ctx.fillStyle = `rgba(252, 228, 172, ${alpha.toFixed(2)})`;
-      ctx.arc(px, py, pr, 0, Math.PI * 2);
-      ctx.fill();
+    if (silkBgImg) {
+      ctx.save();
+      ctx.globalAlpha = 0.96;
+      ctx.drawImage(silkBgImg, 0, 0, W, H);
+      ctx.restore();
+    } else {
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#12100D');
+      bg.addColorStop(0.5, '#0B0C10');
+      bg.addColorStop(1, '#07080A');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
     }
+
+    // 左上角极细金属同心弧线（呼应邀请函级丝绸暗纹质感）
+    ctx.save();
+    [76, 94, 112, 130].forEach((r, idx) => {
+      ctx.beginPath();
+      ctx.strokeStyle = `rgba(234, 208, 157, ${(0.22 - idx * 0.035).toFixed(3)})`;
+      ctx.lineWidth = 1;
+      ctx.arc(16, 12, r, 0, Math.PI * 0.62);
+      ctx.stroke();
+    });
     ctx.restore();
 
-    const topGlow = ctx.createRadialGradient(W * 0.5, 95, 20, W * 0.5, 95, 360);
-    topGlow.addColorStop(0, 'rgba(236, 189, 101, 0.28)');
-    topGlow.addColorStop(1, 'rgba(236, 189, 101, 0)');
+    const topGlow = ctx.createRadialGradient(W * 0.5, 110, 20, W * 0.5, 110, 340);
+    topGlow.addColorStop(0, 'rgba(234, 204, 145, 0.14)');
+    topGlow.addColorStop(1, 'rgba(234, 204, 145, 0)');
     ctx.fillStyle = topGlow;
-    ctx.fillRect(0, 0, W, 440);
+    ctx.fillRect(0, 0, W, 380);
 
     ctx.strokeStyle = 'rgba(232, 185, 98, 0.36)';
     ctx.lineWidth = 2;

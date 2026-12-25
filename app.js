@@ -2846,8 +2846,12 @@
     const brandSrc =
       (window.__MVP_FAST_IMGS && window.__MVP_FAST_IMGS.logo_white) ||
       resolveAssetUrl('./assets/brand/dqd-logo-white.png');
-    const [brandImg, ...loadedAssets] = await Promise.all([
+    const silkBgSrc = /^(localhost|127\.0\.0\.1|10\.|192\.168\.)/.test(window.location.hostname || '')
+      ? './assets/brand/black-gold-silk-sm.jpg'
+      : 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v7/black-gold-silk-sm.jpg';
+    const [brandImg, silkBgImg, ...loadedAssets] = await Promise.all([
       loadPosterImage(brandSrc),
+      loadPosterImage(silkBgSrc),
       ...targetPlayers.map((p) => loadPosterImage(getPlayerPhotoUrl(p))),
       ...targetPlayers.map((p) => loadPosterImage(clubCrestSrcFor(p)))
     ]);
@@ -2895,78 +2899,39 @@
     const W = canvas.width;
     const H = canvas.height;
 
-    // 1. 黑金荣耀盛典背景 + 全域与底部流金几何暗纹 + 顶部流金聚光 + 金属细边内框
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#14120E');
-    bg.addColorStop(0.45, '#101319');
-    bg.addColorStop(1, '#090B0E');
-    ctx.fillStyle = bg;
+    // 1. 黑金立体丝绸绸缎光影底衬 + 角落极细同心金弧线 + 金属细边内框
+    ctx.fillStyle = '#090A0D';
     ctx.fillRect(0, 0, W, H);
-
-    // 海报底衬金色暗纹（交错起伏流线细丝 + 多角度微光短丝 + 疏密散落金色微点，打破单向平行斜线）
-    ctx.save();
-    const btmGlow = ctx.createRadialGradient(W * 0.5, H, 16, W * 0.5, H, 300);
-    btmGlow.addColorStop(0, 'rgba(242, 198, 114, 0.14)');
-    btmGlow.addColorStop(1, 'rgba(242, 198, 114, 0)');
-    ctx.fillStyle = btmGlow;
-    ctx.fillRect(0, H - 320, W, 320);
-
-    // 多向交错柔和流线细丝
-    const silkWaves = [
-      { m: [0, 180], c: [W * 0.32, 120, W * 0.68, 250, W, 168], op: 0.065, dash: [] },
-      { m: [0, 460], c: [W * 0.38, 530, W * 0.65, 390, W, 476], op: 0.06, dash: [3, 9] },
-      { m: [0, 760], c: [W * 0.28, 690, W * 0.72, 830, W, 742], op: 0.075, dash: [] },
-      { m: [150, 0], c: [70, H * 0.34, 240, H * 0.68, 130, H], op: 0.055, dash: [2, 8] },
-      { m: [W - 140, 0], c: [W - 55, H * 0.38, W - 230, H * 0.66, W - 120, H], op: 0.055, dash: [] },
-      { m: [0, H - 54], c: [W * 0.26, H - 118, W * 0.64, H - 14, W, H - 82], op: 0.14, dash: [] },
-      { m: [0, H - 96], c: [W * 0.34, H - 34, W * 0.70, H - 152, W, H - 64], op: 0.11, dash: [3, 8] }
-    ];
-    silkWaves.forEach((w) => {
-      ctx.beginPath();
-      ctx.strokeStyle = `rgba(242, 198, 114, ${w.op})`;
-      ctx.lineWidth = 1;
-      ctx.setLineDash(w.dash);
-      ctx.moveTo(w.m[0], w.m[1]);
-      ctx.bezierCurveTo(w.c[0], w.c[1], w.c[2], w.c[3], w.c[4], w.c[5]);
-      ctx.stroke();
-    });
-    ctx.setLineDash([]);
-
-    // 多角度微光细金丝（角度各不相同）
-    const wisps = [
-      [54, 130, 108, 152], [610, 148, 646, 92], [86, 610, 112, 668],
-      [626, 560, 580, 594], [92, H - 72, 156, H - 48], [268, H - 36, 294, H - 96],
-      [448, H - 92, 504, H - 50], [618, H - 42, 640, H - 104]
-    ];
-    ctx.lineCap = 'round';
-    wisps.forEach((seg, idx) => {
-      ctx.beginPath();
-      ctx.strokeStyle = `rgba(246, 213, 142, ${(0.10 + (idx % 3) * 0.025).toFixed(3)})`;
-      ctx.lineWidth = 1.1;
-      ctx.moveTo(seg[0], seg[1]);
-      ctx.lineTo(seg[2], seg[3]);
-      ctx.stroke();
-    });
-
-    // 散落香槟金微粒点点（大小、明暗、疏密自然变化）
-    for (let i = 0; i < 64; i++) {
-      const px = ((i * 137 + 43) % (W - 40)) + 20;
-      const pyRatio = ((i * 73 + 19) % 100) / 100;
-      const py = i < 38 ? H - 22 - pyRatio * 235 : 40 + pyRatio * (H - 300);
-      const pr = 0.85 + ((i * 29) % 15) / 10;
-      const alpha = i < 38 ? 0.14 + ((i * 17) % 18) / 100 : 0.08 + ((i * 13) % 12) / 100;
-      ctx.beginPath();
-      ctx.fillStyle = `rgba(252, 228, 172, ${alpha.toFixed(2)})`;
-      ctx.arc(px, py, pr, 0, Math.PI * 2);
-      ctx.fill();
+    if (silkBgImg) {
+      ctx.save();
+      ctx.globalAlpha = 0.96;
+      ctx.drawImage(silkBgImg, 0, 0, W, H);
+      ctx.restore();
+    } else {
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#12100D');
+      bg.addColorStop(0.5, '#0B0C10');
+      bg.addColorStop(1, '#07080A');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
     }
+
+    // 左上角极细金属同心弧线（呼应邀请函级丝绸暗纹质感）
+    ctx.save();
+    [76, 94, 112, 130].forEach((r, idx) => {
+      ctx.beginPath();
+      ctx.strokeStyle = `rgba(234, 208, 157, ${(0.22 - idx * 0.035).toFixed(3)})`;
+      ctx.lineWidth = 1;
+      ctx.arc(16, 12, r, 0, Math.PI * 0.62);
+      ctx.stroke();
+    });
     ctx.restore();
 
-    const topGlow = ctx.createRadialGradient(W * 0.5, 95, 20, W * 0.5, 95, 360);
-    topGlow.addColorStop(0, 'rgba(236, 189, 101, 0.28)');
-    topGlow.addColorStop(1, 'rgba(236, 189, 101, 0)');
+    const topGlow = ctx.createRadialGradient(W * 0.5, 110, 20, W * 0.5, 110, 340);
+    topGlow.addColorStop(0, 'rgba(234, 204, 145, 0.14)');
+    topGlow.addColorStop(1, 'rgba(234, 204, 145, 0)');
     ctx.fillStyle = topGlow;
-    ctx.fillRect(0, 0, W, 440);
+    ctx.fillRect(0, 0, W, 380);
 
     ctx.strokeStyle = 'rgba(232, 185, 98, 0.36)';
     ctx.lineWidth = 2;
