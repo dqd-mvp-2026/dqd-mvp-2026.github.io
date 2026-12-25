@@ -29,16 +29,16 @@ window.MVP_DATA = {
 
   // 🖼️ 点击球星卡弹窗查看与长按保存专用的 819×1024 超清大图（直走 Cloudflare CDN + 闲时静默预热，点开 0ms 秒出）
   playerHdPhotos: {
-    yamal: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v6/hd/yamal.jpg',
-    kane: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v6/hd/kane.jpg',
-    rodri: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v6/hd/rodri.jpg',
-    messi: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v6/hd/messi.jpg',
-    haaland: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v6/hd/haaland.jpg',
-    bellingham: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v6/hd/bellingham.jpg',
-    dembele: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v6/hd/dembele.jpg',
-    olise: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v6/hd/olise.jpg',
-    rice: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v6/hd/rice.jpg',
-    upamecano: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v6/hd/upamecano.jpg'
+    yamal: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v8/hd/yamal.jpg',
+    kane: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v8/hd/kane.jpg',
+    rodri: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v8/hd/rodri.jpg',
+    messi: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v8/hd/messi.jpg',
+    haaland: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v8/hd/haaland.jpg',
+    bellingham: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v8/hd/bellingham.jpg',
+    dembele: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v8/hd/dembele.jpg',
+    olise: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v8/hd/olise.jpg',
+    rice: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v8/hd/rice.jpg',
+    upamecano: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v8/hd/upamecano.jpg'
   },
 
   playerHdFallbackPhotos: {

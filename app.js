@@ -126,8 +126,8 @@
       return;
     }
     const isLocalHost = /^(localhost|127\.0\.0\.1|10\.|192\.168\.)/.test(window.location.hostname || '');
-    const primary = isLocalHost ? './assets/first-screen-imgs.js?v=7.7' : `${SUPA_CDN_PACK_BASE}/first-screen-imgs-v77.js`;
-    const fallback = './assets/first-screen-imgs.js?v=7.7';
+    const primary = isLocalHost ? './assets/first-screen-imgs.js?v=8.1' : `${SUPA_CDN_PACK_BASE}/first-screen-imgs-v81.js`;
+    const fallback = './assets/first-screen-imgs.js?v=8.1';
     loadScriptWithFallback(primary, fallback, () => {
       fastPackFailed = true;
       document.querySelectorAll('img[data-fallback-src]').forEach((img) => {
@@ -2916,26 +2916,11 @@
       ctx.fillRect(0, 0, W, H);
     }
 
-    // 左上角极细金属同心弧线（呼应邀请函级丝绸暗纹质感）
-    ctx.save();
-    [76, 94, 112, 130].forEach((r, idx) => {
-      ctx.beginPath();
-      ctx.strokeStyle = `rgba(234, 208, 157, ${(0.22 - idx * 0.035).toFixed(3)})`;
-      ctx.lineWidth = 1;
-      ctx.arc(16, 12, r, 0, Math.PI * 0.62);
-      ctx.stroke();
-    });
-    ctx.restore();
-
     const topGlow = ctx.createRadialGradient(W * 0.5, 110, 20, W * 0.5, 110, 340);
     topGlow.addColorStop(0, 'rgba(234, 204, 145, 0.14)');
     topGlow.addColorStop(1, 'rgba(234, 204, 145, 0)');
     ctx.fillStyle = topGlow;
     ctx.fillRect(0, 0, W, 380);
-
-    ctx.strokeStyle = 'rgba(232, 185, 98, 0.36)';
-    ctx.lineWidth = 2;
-    roundRectStroke(ctx, 26, 26, W - 52, H - 52, 16);
 
     // 2. 顶部官方懂球帝横版绿标白字组合 (遵循规范 §01 & §05)
     const logoH = 38;
@@ -2984,16 +2969,13 @@
         : `${boundNickPrefix}第 ${formatNumber(reviewerNo)} 位懂球帝年度评审官`;
     ctx.fillText(subHeaderText, W / 2, 194, W - 96);
 
-    // 3. 中央主舞台容器
+    // 3. 中央主舞台容器（无碎边线，半透黑曜衬底）
     const stageX = 52;
     const stageY = 222;
     const stageW = W - 104; // 616
     const stageH = 532;
-    ctx.fillStyle = '#171B23';
+    ctx.fillStyle = 'rgba(19, 22, 30, 0.78)';
     roundRectFill(ctx, stageX, stageY, stageW, stageH, 16);
-    ctx.strokeStyle = 'rgba(232, 185, 98, 0.46)';
-    ctx.lineWidth = 2;
-    roundRectStroke(ctx, stageX, stageY, stageW, stageH, 16);
 
     if (mode === 'invite') {
       // ========== 方式①：未投票通用邀请海报（5×2 全明星10张官方球星卡同框矩阵） ==========
@@ -3012,7 +2994,7 @@
         const row = Math.floor(idx / 5);
         const cx = startX + col * (cw + gapX);
         const cy = row === 0 ? 284 : 458;
-        drawClippedPosterImg(ctx, playerImgs[idx], cx, cy, cw, ch, 7, 'rgba(226, 178, 122, 0.72)', 1.5);
+        drawClippedPosterImg(ctx, playerImgs[idx], cx, cy, cw, ch, 7, null, 0);
 
         ctx.textAlign = 'center';
         ctx.fillStyle = '#E5E7EB';
@@ -3041,7 +3023,7 @@
 
       const pw = 164;
       const ph = 205;
-      drawClippedPosterImg(ctx, playerImgs[0], W / 2 - pw / 2, 248, pw, ph, 12, '#E2B27A', 2.5);
+      drawClippedPosterImg(ctx, playerImgs[0], W / 2 - pw / 2, 248, pw, ph, 12, null, 0);
 
       ctx.textAlign = 'center';
       ctx.fillStyle = '#FFFFFF';
@@ -3108,14 +3090,11 @@
       targetPlayers.forEach((p, idx) => {
         const cx = startX + idx * (cardW + gap);
         const centerX = cx + cardW / 2;
-        ctx.fillStyle = '#12151C';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
         roundRectFill(ctx, cx, cardY, cardW, cardH, 12);
-        ctx.strokeStyle = 'rgba(232, 185, 98, 0.34)';
-        ctx.lineWidth = 1.5;
-        roundRectStroke(ctx, cx, cardY, cardW, cardH, 12);
 
         // 选票序号胶囊
-        ctx.fillStyle = 'rgba(232, 185, 98, 0.16)';
+        ctx.fillStyle = 'rgba(232, 185, 98, 0.18)';
         roundRectFill(ctx, centerX - 44, cardY + 14, 88, 24, 12);
         ctx.fillStyle = '#F6D690';
         ctx.font = '600 13px "PingFang SC", sans-serif';
@@ -3124,7 +3103,7 @@
         // 4:5 官方球星卡
         const pw = 184;
         const ph = 230;
-        drawClippedPosterImg(ctx, playerImgs[idx], centerX - pw / 2, cardY + 50, pw, ph, 10, '#E2B27A', 2);
+        drawClippedPosterImg(ctx, playerImgs[idx], centerX - pw / 2, cardY + 50, pw, ph, 10, null, 0);
 
         ctx.fillStyle = '#FAF3E3';
         ctx.font = '600 25px "PingFang SC", sans-serif';
@@ -3167,14 +3146,11 @@
       targetPlayers.forEach((p, idx) => {
         const cx = startX + idx * (cardW + gap);
         const centerX = cx + cardW / 2;
-        ctx.fillStyle = '#12151C';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
         roundRectFill(ctx, cx, cardY, cardW, cardH, 12);
-        ctx.strokeStyle = 'rgba(232, 185, 98, 0.34)';
-        ctx.lineWidth = 1.5;
-        roundRectStroke(ctx, cx, cardY, cardW, cardH, 12);
 
         // 选票序号胶囊
-        ctx.fillStyle = 'rgba(232, 185, 98, 0.16)';
+        ctx.fillStyle = 'rgba(232, 185, 98, 0.18)';
         roundRectFill(ctx, centerX - 42, cardY + 13, 84, 23, 12);
         ctx.fillStyle = '#F6D690';
         ctx.font = '600 12.5px "PingFang SC", sans-serif';
@@ -3183,7 +3159,7 @@
         // 4:5 官方球星卡
         const pw = 152;
         const ph = 190;
-        drawClippedPosterImg(ctx, playerImgs[idx], centerX - pw / 2, cardY + 46, pw, ph, 8, '#E2B27A', 2);
+        drawClippedPosterImg(ctx, playerImgs[idx], centerX - pw / 2, cardY + 46, pw, ph, 8, null, 0);
 
         ctx.fillStyle = '#FAF3E3';
         ctx.font = '600 21px "PingFang SC", sans-serif';
@@ -3213,11 +3189,8 @@
     const footY = 828;
     const footW = W - 104; // 616
     const footH = 152;
-    ctx.fillStyle = '#171B23';
+    ctx.fillStyle = 'rgba(19, 22, 30, 0.78)';
     roundRectFill(ctx, footX, footY, footW, footH, 16);
-    ctx.strokeStyle = 'rgba(232, 185, 98, 0.28)';
-    ctx.lineWidth = 1.5;
-    roundRectStroke(ctx, footX, footY, footW, footH, 16);
 
     const qrSize = 104;
     const qrX = footX + footW - 22 - qrSize; // 542
