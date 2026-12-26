@@ -2,7 +2,7 @@
  * 2026赛季懂球帝足坛MVP评选 · 双模块分页交互引擎 (同时驱动 方案①顶部双栏导航版 & 方案②底部双栏TabBar版)
  * 核心结构：
  * 1. 仅保留【投票主场】与【实时榜单】两大核心模块；
- * 2. 【实时榜单】顶部内嵌文章评论区实时飘屏，直接抓取所绑定的懂球帝跳转文章 (article_id) 评论区内容；
+ * 2. 【实时榜单】领奖台下显示单行热评，直接抓取所绑定的懂球帝跳转文章 (article_id) 评论区内容；
  * 3. 内置懂球帝客户端 WebViewJavascriptBridge (getUserInfo + dongqiudi:///native/login) 真实端内鉴权适配；
  * 4. 每个懂球帝账号限投一次，每次最多投给三名球员；三维权重：球迷票数 50% + 官方评分 25% + D站球迷评分 25%。
  */
@@ -106,7 +106,7 @@
     if (rankAvaPackRequested) return;
     if (window.__MVP_FAST_IMGS && window.__MVP_FAST_IMGS['ava:yamal']) return;
     rankAvaPackRequested = true;
-    const isLocalHost = /^(localhost|127\.0\.0\.1|10\.|192\.168\.)/.test(window.location.hostname || '');
+    const isLocalHost = (window.location.protocol === 'file:' || !window.location.hostname || /^(localhost|127\.0\.0\.1|10\.|192\.168\.)/.test(window.location.hostname || ''));
     const primary = isLocalHost ? './assets/rank-avatars.js?v=6.0' : `${SUPA_CDN_PACK_BASE}/rank-avatars.js`;
     const fallback = './assets/rank-avatars.js?v=6.0';
     loadScriptWithFallback(primary, fallback, () => {
@@ -125,7 +125,7 @@
       setTimeout(hydrateFastPackImages, 0);
       return;
     }
-    const isLocalHost = /^(localhost|127\.0\.0\.1|10\.|192\.168\.)/.test(window.location.hostname || '');
+    const isLocalHost = (window.location.protocol === 'file:' || !window.location.hostname || /^(localhost|127\.0\.0\.1|10\.|192\.168\.)/.test(window.location.hostname || ''));
     const primary = isLocalHost ? './assets/first-screen-imgs.js?v=8.1' : `${SUPA_CDN_PACK_BASE}/first-screen-imgs-v81.js`;
     const fallback = './assets/first-screen-imgs.js?v=8.1';
     loadScriptWithFallback(primary, fallback, () => {
@@ -953,8 +953,9 @@
     return candidate.photoUrl || '';
   }
 
-  function getPlayerPhotoUrl(candidate) {
-    if (window.__MVP_FAST_IMGS && window.__MVP_FAST_IMGS[`card:${candidate.id}`]) {
+  function getPlayerPhotoUrl(candidate, forCanvas) {
+    const isLocal = (window.location.protocol === 'file:' || !window.location.hostname || /^(localhost|127\.0\.0\.1|10\.|192\.168\.)/.test(window.location.hostname || ''));
+    if ((!isLocal || (forCanvas && window.location.protocol === 'file:')) && window.__MVP_FAST_IMGS && window.__MVP_FAST_IMGS[`card:${candidate.id}`]) {
       return window.__MVP_FAST_IMGS[`card:${candidate.id}`];
     }
     return getPlayerRawPhotoUrl(candidate);
@@ -989,7 +990,7 @@
     const cand = DATA.candidates.find((item) => item.id === candidateId);
     if (!cand) return Promise.resolve('');
 
-    const isLocalHost = /^(localhost|127\.0\.0\.1|10\.|192\.168\.)/.test(window.location.hostname || '');
+    const isLocalHost = (window.location.protocol === 'file:' || !window.location.hostname || /^(localhost|127\.0\.0\.1|10\.|192\.168\.)/.test(window.location.hostname || ''));
     const primaryUrl = isLocalHost ? getPlayerHdFallbackPhotoUrl(cand) : getPlayerHdPhotoUrl(cand);
     const backupUrl = getPlayerHdFallbackPhotoUrl(cand);
     const tryUrls = primaryUrl === backupUrl ? [primaryUrl] : [primaryUrl, backupUrl];
@@ -1067,20 +1068,21 @@
     return hit.fastKey || hit.cdnUrl || hit.src ? hit : null;
   }
 
-  function getTeamLogoBestSrc(entry) {
+  function getTeamLogoBestSrc(entry, forCanvas) {
     if (!entry) return '';
-    if (entry.fastKey && window.__MVP_FAST_IMGS && window.__MVP_FAST_IMGS[entry.fastKey]) {
+    const isLocal = (window.location.protocol === 'file:' || !window.location.hostname || /^(localhost|127\.0\.0\.1|10\.|192\.168\.)/.test(window.location.hostname || ''));
+    if ((!isLocal || forCanvas || window.location.protocol === 'file:') && entry.fastKey && window.__MVP_FAST_IMGS && window.__MVP_FAST_IMGS[entry.fastKey]) {
       return window.__MVP_FAST_IMGS[entry.fastKey];
     }
     if (entry.src) return entry.src;
-    const isLocalHost = /^(localhost|127\.0\.0\.1|10\.|192\.168\.)/.test(window.location.hostname || '');
+    const isLocalHost = (window.location.protocol === 'file:' || !window.location.hostname || /^(localhost|127\.0\.0\.1|10\.|192\.168\.)/.test(window.location.hostname || ''));
     return (isLocalHost && entry.localUrl) || entry.cdnUrl || entry.localUrl || '';
   }
 
   function renderTeamLogosHTML(labelText, variant = 'sm') {
     const raw = String(labelText || '').trim();
     if (!raw) return '';
-    const isLocalHost = /^(localhost|127\.0\.0\.1|10\.|192\.168\.)/.test(window.location.hostname || '');
+    const isLocalHost = (window.location.protocol === 'file:' || !window.location.hostname || /^(localhost|127\.0\.0\.1|10\.|192\.168\.)/.test(window.location.hostname || ''));
     const groups = raw
       .split(/\s*\/\s*/)
       .map((g) => g.trim())
@@ -1387,6 +1389,7 @@
         }
         const btnEl = cardEl.querySelector('[data-vote-btn]');
         if (btnEl) {
+          btnEl.setAttribute('aria-pressed', String(inCart || alreadyVoted));
           if (btnEl.className !== btnCls) btnEl.className = btnCls;
           if (btnEl.textContent !== btnTxt) btnEl.textContent = btnTxt;
         }
@@ -1402,6 +1405,7 @@
         const photoUrl = getPlayerPhotoUrl(c);
         const hasPoster = isPosterPhotoUrl(photoUrl);
         const isLongName = c.name.length >= 7;
+        const [apps, performance] = getCleanPrimaryStat(c).split(' · ');
 
         return `
           <article
@@ -1429,12 +1433,12 @@
                 <div class="dp-pcard-name-line">
                   <h3 class="dp-pcard-name ${isLongName ? 'is-long-name' : ''}">${escapeHTML(c.name)}</h3>
                 </div>
-                ${hasPoster ? `<span class="dp-pcard-subclub"><span>${getPosShortCn(c.position)} ·</span>${renderTeamLogosHTML(c.club, 'sm')}</span>` : ''}
+                ${hasPoster ? `<span class="dp-pcard-subclub"><span>${getPosShortCn(c.position)}</span>${renderTeamLogosHTML(c.club, 'sm')}</span>` : ''}
               </div>
-              <div class="dp-pcard-stat">${escapeHTML(getCleanPrimaryStat(c))}</div>
-              <div class="dp-pcard-scores">
-                <span class="dp-score-tag">官方均分：<b class="din-num">${c.metrics.officialWeighted.toFixed(2)}</b></span>
-                <span class="dp-score-tag">D站球迷均分：<b class="din-num">${c.metrics.dqdTrimmed.toFixed(2)}</b></span>
+              <div class="dp-pcard-stat"><span>${escapeHTML(apps)}</span><span>${escapeHTML(performance)}</span></div>
+              <div class="dp-pcard-scores" title="官方均分与 D 站球迷均分">
+                <span class="dp-score-tag">官方 <b class="din-num">${c.metrics.officialWeighted.toFixed(2)}</b></span>
+                <span class="dp-score-tag">球迷 <b class="din-num">${c.metrics.dqdTrimmed.toFixed(2)}</b></span>
               </div>
               <button type="button" class="dp-honor-btn" data-honor-btn="${c.id}">
                 <span>全年数据及荣誉</span>
@@ -1444,13 +1448,12 @@
 
             <div class="dp-pcard-foot">
               <div class="dp-vote-count">
-                <span class="dp-vote-prefix">他已获得</span>
                 <div class="dp-vote-mainline">
                   <span class="dp-vote-num din-num">${formatNumber(c.metrics.votes)}</span>
                   <span class="dp-vote-unit">票</span>
                 </div>
               </div>
-              <button type="button" class="${btnCls}" data-vote-btn="${c.id}">${btnTxt}</button>
+              <button type="button" class="${btnCls}" data-vote-btn="${c.id}" aria-pressed="${inCart || alreadyVoted}">${btnTxt}</button>
             </div>
           </article>
         `;
@@ -1458,7 +1461,7 @@
       .join('');
   }
 
-  /* ==================== 渲染：模块2【四维总榜】(顶部跳转文章评论飘屏 + 40/25/25/10 四维排行) ==================== */
+  /* ==================== 渲染：模块2【四维总榜】(单行热评和四种榜单) ==================== */
   let lastRenderedDanmakuSig = '';
 
   function renderDanmaku() {
@@ -1478,37 +1481,17 @@
     lastRenderedDanmakuSig = dmSig;
     viewport.dataset.dmSig = dmSig;
 
-    // 确保每条轨道都有足够气泡循环无缝滚动
-    const padded = [...sourceList];
-    while (padded.length < 6) {
-      padded.push(...sourceList);
-    }
-
-    const tracks = [[], [], []];
-    padded.forEach((dm, idx) => {
-      tracks[idx % 3].push(dm);
-    });
-
-    const durations = ['27s', '33s', '24s'];
-    const delays = ['-3s', '-13s', '-8s'];
-
-    viewport.innerHTML = tracks
-      .map((list, tIdx) => {
-        const loopList = [...list, ...list];
-        const bubblesHTML = loopList
-          .map((dm) => {
-            const userHTML = dm.user ? `<span class="dm-user">@${escapeHTML(dm.user)}：</span>` : '';
-            const upHTML = dm.up > 0 ? `<span class="dm-up din-num">👍${formatNumber(dm.up)}</span>` : '';
-            return `
-              <div class="dm-bubble">
-                ${userHTML}<span>${escapeHTML(dm.text)}</span>${upHTML}
-              </div>
-            `;
-          })
-          .join('');
-        return `<div class="dm-track" style="--dm-dur:${durations[tIdx]}; animation-delay:${delays[tIdx]};">${bubblesHTML}</div>`;
-      })
-      .join('');
+    // 两组相同内容首尾相接，保持每条评论的滚动速度接近一致。
+    const comments = sourceList.map((dm) => {
+      const user = dm.user ? `<span class="dm-user">@${escapeHTML(dm.user)}</span>` : '';
+      const likes = dm.up > 0 ? `<span class="dm-up din-num">${formatNumber(dm.up)} 赞</span>` : '';
+      return `<div class="dm-bubble">${user}<span>${escapeHTML(dm.text)}</span>${likes}</div>`;
+    }).join('');
+    const duration = sourceList.reduce((seconds, dm) =>
+      seconds + Math.max(6, (String(dm.text).length + String(dm.user || '').length + 6) / 3), 0);
+    viewport.innerHTML = `<div class="dm-track" style="--dm-dur:${duration}s">
+      <div class="dm-set">${comments}</div><div class="dm-set" aria-hidden="true">${comments}</div>
+    </div>`;
   }
 
   function getSortedByCurrentTab() {
@@ -1531,8 +1514,8 @@
   function formatTabSubMeta(item) {
     const tab = state.leaderboardTab;
     if (tab === 'fan') return formatWanVotes(item.equivalentVotes.fan);
-    if (tab === 'official') return `均分${item.metrics.officialWeighted.toFixed(2)} · 折${formatWanVotes(item.equivalentVotes.official)}`;
-    if (tab === 'dqd') return `均分${item.metrics.dqdTrimmed.toFixed(2)} · 折${formatWanVotes(item.equivalentVotes.dqd)}`;
+    if (tab === 'official') return `均分${item.metrics.officialWeighted.toFixed(2)} 折${formatWanVotes(item.equivalentVotes.official)}`;
+    if (tab === 'dqd') return `均分${item.metrics.dqdTrimmed.toFixed(2)} 折${formatWanVotes(item.equivalentVotes.dqd)}`;
     return `折算 ${formatWanVotes(item.equivalentVotes.activeTotal)}`;
   }
 
@@ -1635,14 +1618,14 @@
     const split = candidate.annualSplit || { club: {}, nt: {} };
     const isNt = scopeKey === 'nt';
     const dataObj = (isNt ? split.nt : split.club) || {};
-    const strokeColor = isNt ? '#4AB3FF' : '#F2C672';
-    const fillColor = isNt ? 'rgba(74, 179, 255, 0.20)' : 'rgba(242, 198, 114, 0.22)';
+    const strokeColor = isNt ? '#4AB3FF' : 'var(--dp-color1)';
+    const fillColor = isNt ? 'rgba(74, 179, 255, 0.20)' : 'rgba(var(--dp-gold-rgb), 0.20)';
 
     const N = dims.length;
-    const cx = 172;
-    const cy = 122;
-    const maxR = 65;
-    const labelR = 80;
+    const cx = 175;
+    const cy = 134;
+    const maxR = 82;
+    const labelR = 96;
     const angles = dims.map((_, i) => -Math.PI / 2 + (2 * Math.PI * i) / N);
 
     const ringPolygon = (ratio) =>
@@ -1678,7 +1661,7 @@
         const cosA = Math.cos(a);
         const sinA = Math.sin(a);
         const lx = cx + labelR * cosA;
-        let ly = cy + labelR * sinA;
+        let ly = cy + labelR * sinA - 2;
         let anchor = 'middle';
         if (cosA > 0.24) anchor = 'start';
         else if (cosA < -0.24) anchor = 'end';
@@ -1688,9 +1671,9 @@
 
         const valStr = formatMetricVal(dataObj[d.key], d);
         return `
-          <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="10.5" fill="var(--dp-color2)" font-weight="600">
+          <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="13" fill="var(--dp-color2)" font-weight="600">
             <tspan x="${lx.toFixed(1)}" dy="0">${escapeHTML(d.short)}</tspan>
-            <tspan x="${lx.toFixed(1)}" dy="12.5" font-family="D-DIN Exp, sans-serif" font-size="10.5" fill="${strokeColor}" font-weight="700">${escapeHTML(valStr)}</tspan>
+            <tspan x="${lx.toFixed(1)}" dy="15" font-family="D-DIN Exp, sans-serif" font-size="13" fill="${strokeColor}" font-weight="700">${escapeHTML(valStr)}</tspan>
           </text>
         `;
       })
@@ -1698,7 +1681,7 @@
 
     const scopeCn = isNt ? '国家队' : '俱乐部';
     return `
-      <svg class="dp-hm-radar-svg" viewBox="0 0 344 238" aria-label="${escapeHTML(candidate.name)}2026${scopeCn}多维数据图">
+      <svg class="dp-hm-radar-svg" viewBox="0 0 350 269" aria-label="${escapeHTML(candidate.name)}2026${scopeCn}多维数据图">
         ${ringsSVG}
         ${axesSVG}
         <polygon points="${ptsStr}" fill="${fillColor}" stroke="${strokeColor}" stroke-width="2.2" />
@@ -1758,7 +1741,6 @@
     const sorted = getSortedByCurrentTab();
     const maxLeaderVal = getTabLeaderMax(sorted);
     const podiumEl = document.getElementById('podiumContainer');
-    const podiumExpandEl = document.getElementById('podiumExpandHost');
     const listEl = document.getElementById('rankListContainer');
     const legendEl = document.getElementById('stackedLegend');
 
@@ -1789,10 +1771,8 @@
               ${isVoted ? '<em class="dp-voted-mini">✓已投</em>' : ''}
             </div>
             <button type="button" class="dp-ava-cmp-btn is-pod" data-compare-ava="${item.id}" title="点击头像进行1v1数据PK" aria-label="点击头像进行1v1数据PK：${escapeHTML(item.name)}">
-              <i class="dp-ava-ripple" aria-hidden="true"></i>
               <div class="dp-pod-ava">${renderPlayerBust(item, 'pod')}</div>
             </button>
-            <span class="dp-pod-pk-tip" data-compare-ava="${item.id}">点击头像进行1v1数据PK</span>
             <div class="dp-pod-name">${escapeHTML(item.name)}</div>
             <div class="dp-pod-score din-num">${formatTabShare(item)}</div>
             <div class="dp-pod-sub din-num">${escapeHTML(formatTabSubMeta(item))}</div>
@@ -1800,10 +1780,6 @@
         `;
       })
       .join('');
-
-    if (podiumExpandEl) {
-      podiumExpandEl.innerHTML = '';
-    }
 
     listEl.innerHTML = sorted
       .slice(3)
@@ -1817,7 +1793,6 @@
               <div class="dp-st-row-main">
                 <div class="dp-st-rank din-num">${rankStr}</div>
                 <button type="button" class="dp-ava-cmp-btn is-list" data-compare-ava="${item.id}" title="点击头像进行1v1数据PK" aria-label="点击头像进行1v1数据PK：${escapeHTML(item.name)}">
-                  <i class="dp-ava-ripple" aria-hidden="true"></i>
                   <div class="dp-st-ava">${renderPlayerBust(item, 'list')}</div>
                 </button>
                 <div class="dp-st-mid">
@@ -1829,7 +1804,6 @@
                         <span class="dp-st-club">${renderTeamLogosHTML(item.club, 'sm')}</span>
                         ${renderDeltaHTML(item)}
                       </div>
-                      <span class="dp-st-pk-tip" data-compare-ava="${item.id}">点击头像进行1v1数据PK</span>
                     </div>
                     <div class="dp-st-pts-wrap">
                       <span class="dp-st-pts din-num">${formatTabShare(item)}</span>
@@ -1857,38 +1831,32 @@
       mapById[c.id] = c;
     });
 
-    const getSlotLabel = (player) => (player.id === 'kane' ? '哈里-凯恩' : player.name.split('-').pop());
-    const slotsHTML = [];
     const votedOnce = hasVotedOnce();
-    for (let i = 0; i < MAX_ACCOUNT_VOTES; i++) {
-      if (votedOnce) {
-        if (i < state.votedIds.length) {
-          const p = mapById[state.votedIds[i]];
-          slotsHTML.push(`
-            <div class="dp-slot voted" title="已投：${escapeHTML(p.name)}">
-              <span class="dp-slot-num din-num">✓#${p.number}</span>
-              <span class="dp-slot-nm">${escapeHTML(getSlotLabel(p))}</span>
-            </div>
-          `);
-        } else {
-          slotsHTML.push(`<div class="dp-slot"><span>—</span></div>`);
-        }
-      } else if (i < state.selectedCart.length) {
-        const p = mapById[state.selectedCart[i]];
-        slotsHTML.push(`
-          <button type="button" class="dp-slot filled" data-remove-id="${p.id}" title="移出">
-            <span class="dp-slot-rm">×</span>
-            <span class="dp-slot-num din-num">#${p.number}</span>
-            <span class="dp-slot-nm">${escapeHTML(getSlotLabel(p))}</span>
-          </button>
-        `);
-      } else {
-        slotsHTML.push(`<div class="dp-slot"><span>选票${i + 1}</span></div>`);
-      }
-    }
-    slotsEl.innerHTML = slotsHTML.join('');
-
     const isFinale = state.stage === 'finale';
+    const picks = votedOnce ? state.votedIds : state.selectedCart;
+    const note = document.getElementById('dockNote');
+    if (note) note.textContent = isFinale ? '投票已截止' : votedOnce
+      ? `已投给 ${picks.length} 名球员`
+      : `可选 1–${MAX_ACCOUNT_VOTES} 人 · 每个账号限投一次`;
+    const slotKey = [votedOnce, isFinale, ...picks].join(',');
+    if (slotKey !== slotsEl.dataset.slotKey) {
+      slotsEl.dataset.slotKey = slotKey;
+      slotsEl.innerHTML = Array.from({length: MAX_ACCOUNT_VOTES}, (_, i) => {
+        const player = mapById[picks[i]];
+        if (!player) {
+          return votedOnce || isFinale ? '' : '<span class="dp-slot empty" aria-hidden="true"></span>';
+        }
+        const name = escapeHTML(player.name);
+        const avatar = `<span class="dp-slot-avatar">${renderPlayerBust(player, 'list')}</span>`;
+        if (votedOnce || isFinale) {
+          return `<span class="dp-slot voted" title="${name}">${avatar}</span>`;
+        }
+        return `<button type="button" class="dp-slot filled" data-remove-id="${player.id}" aria-label="移除${name}" title="移除${name}">
+          ${avatar}<span class="dp-slot-rm" aria-hidden="true">×</span>
+        </button>`;
+      }).join('');
+    }
+
     submitBtn.classList.remove('poster-mode');
 
     if (isFinale) {
@@ -1907,7 +1875,7 @@
 
     if (state.selectedCart.length > 0) {
       submitBtn.disabled = false;
-      mainTxt.textContent = `确认投票 (${state.selectedCart.length}/${MAX_ACCOUNT_VOTES})`;
+      mainTxt.textContent = `确认投票 · ${state.selectedCart.length} 人`;
     } else {
       submitBtn.disabled = true;
       mainTxt.textContent = '请选择球员';
@@ -2133,13 +2101,14 @@
     }
     modalBody.innerHTML = html;
     modalBackdrop.classList.remove('hidden');
+    modalSheet.scrollTop = 0;
     document.body.style.overflow = 'hidden';
   }
 
   function closeModal() {
     modalBackdrop.classList.add('hidden');
     if (modalSheet) {
-      modalSheet.classList.remove('is-pure-image');
+      modalSheet.classList.remove('is-pure-image', 'is-compare');
     }
     modalBody.onclick = null;
     modalBody.innerHTML = '';
@@ -2282,16 +2251,16 @@
     const dataA = ((candA.annualSplit || {})[isNt ? 'nt' : 'club']) || {};
     const dataB = ((candB.annualSplit || {})[isNt ? 'nt' : 'club']) || {};
 
-    const colorA = '#F2C672';
-    const fillA = 'rgba(242, 198, 114, 0.22)';
+    const colorA = 'var(--dp-color1)';
+    const fillA = 'rgba(var(--dp-gold-rgb), 0.20)';
     const colorB = '#4AB3FF';
     const fillB = 'rgba(74, 179, 255, 0.20)';
 
     const N = dims.length;
     const cx = 184;
-    const cy = 126;
-    const maxR = 63;
-    const labelR = 79;
+    const cy = 138;
+    const maxR = 82;
+    const labelR = 96;
     const angles = dims.map((_, i) => -Math.PI / 2 + (2 * Math.PI * i) / N);
 
     const ringPolygon = (ratio) =>
@@ -2335,7 +2304,7 @@
         const cosA = Math.cos(a);
         const sinA = Math.sin(a);
         const lx = cx + labelR * cosA;
-        let ly = cy + labelR * sinA;
+        let ly = cy + labelR * sinA - 2;
         let anchor = 'middle';
         if (cosA > 0.24) anchor = 'start';
         else if (cosA < -0.24) anchor = 'end';
@@ -2346,9 +2315,9 @@
         const vAStr = formatMetricVal(dataA[d.key], d);
         const vBStr = formatMetricVal(dataB[d.key], d);
         return `
-          <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="10" fill="var(--dp-color2)" font-weight="600">
+          <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="13" fill="var(--dp-color2)" font-weight="600">
             <tspan x="${lx.toFixed(1)}" dy="0">${escapeHTML(d.short)}</tspan>
-            <tspan x="${lx.toFixed(1)}" dy="12" font-family="D-DIN Exp, sans-serif" font-size="10" font-weight="700">
+            <tspan x="${lx.toFixed(1)}" dy="15" font-family="D-DIN Exp, sans-serif" font-size="13" font-weight="700">
               <tspan fill="${colorA}">${escapeHTML(vAStr)}</tspan><tspan fill="var(--dp-color5)"> / </tspan><tspan fill="${colorB}">${escapeHTML(vBStr)}</tspan>
             </tspan>
           </text>
@@ -2357,7 +2326,7 @@
       .join('');
 
     return `
-      <svg class="dp-cmp-radar-svg" viewBox="0 0 368 250" aria-label="${escapeHTML(candA.name)}与${escapeHTML(candB.name)}1v1多维数据对比图">
+      <svg class="dp-cmp-radar-svg" viewBox="0 0 368 276" aria-label="${escapeHTML(candA.name)}与${escapeHTML(candB.name)}1v1多维数据对比图">
         ${ringsSVG}
         ${axesSVG}
         <polygon points="${ptsB}" fill="${fillB}" stroke="${colorB}" stroke-width="2" />
@@ -2408,133 +2377,88 @@
 
   function open1v1CompareModal(primaryId, initialOpponentId = null) {
     ensureRankAvatarsPackLoaded();
-    const allList =
-      (state.standings && Array.isArray(state.standings.candidates) && state.standings.candidates) ||
-      DATA.candidates;
-    const candA = allList.find((c) => c.id === primaryId) || DATA.candidates.find((c) => c.id === primaryId);
-    if (!candA) return;
+    const players = DATA.candidates.map(raw => state.standings.candidates.find(p => p.id === raw.id) || raw);
+    const first = players.find(p => p.id === primaryId);
+    if (!first) return;
+    const pair = [first, players.find(p => p.id === initialOpponentId && p !== first)];
+    let editing = pair[1] ? null : 1;
+    let scope = 'club';
 
-    let opponentId = initialOpponentId && initialOpponentId !== candA.id ? initialOpponentId : null;
-    let cmpScope = 'club';
-
-    const getShortCmpName = (p) =>
-      p.id === 'kane' ? '哈里-凯恩' : p.name.includes('-') ? p.name.split('-').pop() : p.name;
-
-    const getScopeTeamLabel = (cand, sc) => {
-      if (sc === 'nt') return cand.nation;
-      const ah = cand.annualHonors || {};
-      return (((ah.teamLabel || '').split('/')[0] || '').trim() || cand.club);
-    };
-
-    function renderCompareView() {
-      const candB = opponentId
-        ? allList.find((c) => c.id === opponentId) || DATA.candidates.find((c) => c.id === opponentId)
-        : null;
-      const otherNine = DATA.candidates
-        .filter((raw) => raw.id !== candA.id)
-        .map((raw) => allList.find((c) => c.id === raw.id) || raw);
-
-      const rightFighterHTML = candB
-        ? `
-          <div class="dp-cmp-fighter is-right">
-            <div class="dp-cmp-f-ava">${renderPlayerBust(candB, 'pod')}</div>
-            <div class="dp-cmp-f-name">${escapeHTML(candB.name)}</div>
-            <div class="dp-cmp-f-meta"><span>${getPosShortCn(candB.position)} ·</span>${renderTeamLogosHTML(getScopeTeamLabel(candB, cmpScope), 'sm')}</div>
-          </div>
-        `
-        : `
-          <div class="dp-cmp-fighter is-right is-empty">
-            <div class="dp-cmp-f-ava">+</div>
-            <div class="dp-cmp-f-name">选择对比球员</div>
-            <div class="dp-cmp-f-meta">点击下方头像选择 1 人</div>
-          </div>
-        `;
-
-      const pickerHTML = otherNine
-        .map((p) => {
-          const isSel = candB && candB.id === p.id;
-          return `
-            <button type="button" class="dp-cmp-pick-item ${isSel ? 'is-selected' : ''}" data-pick-opponent="${p.id}">
-              <div class="dp-cmp-pick-ava">${renderPlayerBust(p, 'list')}</div>
-              <span class="dp-cmp-pick-nm">${escapeHTML(getShortCmpName(p))}</span>
-            </button>
-          `;
-        })
-        .join('');
-
-      const chartAndStatsHTML = candB
-        ? `
-          <div class="dp-cmp-scope-tabs" role="tablist">
-            <button type="button" class="dp-cmp-scope-tab ${cmpScope === 'club' ? 'active' : ''}" data-cmp-scope="club">俱乐部数据</button>
-            <button type="button" class="dp-cmp-scope-tab ${cmpScope === 'nt' ? 'active' : ''}" data-cmp-scope="nt">国家队数据</button>
-          </div>
-
-          <div class="dp-hm-radar-box" style="flex-direction:column;">
-            <div class="dp-cmp-legend-row">
-              <span class="dp-cmp-lg-item"><i class="dp-cmp-lg-swatch left"></i><span>${escapeHTML(getShortCmpName(candA))}</span>${renderTeamLogosHTML(getScopeTeamLabel(candA, cmpScope), 'sm')}</span>
-              <span class="dp-cmp-lg-item"><i class="dp-cmp-lg-swatch right"></i><span>${escapeHTML(getShortCmpName(candB))}</span>${renderTeamLogosHTML(getScopeTeamLabel(candB, cmpScope), 'sm')}</span>
-            </div>
-            ${build1v1CompareRadarSVG(candA, candB, cmpScope)}
-          </div>
-
-          ${render1v1StatBarsHTML(candA, candB, cmpScope)}
-        `
-        : `
-          <div class="dp-cmp-empty-guide">
-            请从上方点选 1 名候选球员，生成 1v1 全年数据多维对比图
-          </div>
-        `;
-
-      modalBody.innerHTML = `
-        <div class="dp-cmp-head-title">
-          <span>全年数据多维图对比</span>
-          <span class="dp-cmp-rule-pill">仅限 1v1</span>
-        </div>
-
-        <div class="dp-cmp-vs-stage">
-          <div class="dp-cmp-fighter is-left">
-            <div class="dp-cmp-f-ava">${renderPlayerBust(candA, 'pod')}</div>
-            <div class="dp-cmp-f-name">${escapeHTML(candA.name)}</div>
-            <div class="dp-cmp-f-meta"><span>${getPosShortCn(candA.position)} ·</span>${renderTeamLogosHTML(getScopeTeamLabel(candA, cmpScope), 'sm')}</div>
-          </div>
-          <div class="dp-cmp-vs-emblem din-num">1v1</div>
-          ${rightFighterHTML}
-        </div>
-
-        <div class="dp-cmp-picker-box">
-          <div class="dp-cmp-picker-lbl">
-            <span>${candB ? '点击头像可切换对比球员' : '选择 1 名对比球员'}</span>
-          </div>
-          <div class="dp-cmp-picker-grid">
-            ${pickerHTML}
-          </div>
-        </div>
-
-        ${chartAndStatsHTML}
-      `;
+    function fighter(p, side) {
+      const cls = side === 0 ? 'is-left' : 'is-right';
+      if (!p) {
+        return `<div class="dp-cmp-fighter ${cls} is-empty">
+          <div class="dp-cmp-f-ava">+</div>
+          <span class="dp-cmp-f-name">选择对手</span>
+        </div>`;
+      }
+      const team = scope === 'nt' ? p.nation : ((p.annualHonors?.teamLabel || '').split('/')[0].trim() || p.club);
+      const active = editing === side;
+      const action = active ? '取消' : '换人';
+      return `<button type="button" class="dp-cmp-fighter ${cls}" data-change-side="${side}"
+          aria-expanded="${active}" aria-label="${escapeHTML(p.name)}，${action}">
+        <span class="dp-cmp-f-ava">${renderPlayerBust(p, 'pod')}</span>
+        <span class="dp-cmp-f-name">${escapeHTML(p.name)}</span>
+        <span class="dp-cmp-f-meta">${renderTeamLogosHTML(team, 'sm')}<span>${action}</span></span>
+      </button>`;
     }
 
-    openModal('<div id="cmpHostLoading"></div>');
-    renderCompareView();
+    function picker() {
+      const blocked = pair[1 - editing];
+      return `<div class="dp-cmp-picker-box">
+        <div class="dp-cmp-picker-lbl">${editing === 0 ? '选择左侧球员' : '选择右侧球员'}</div>
+        <div class="dp-cmp-picker-grid">${players.filter(p => p !== blocked).map(p => `
+          <button type="button" class="dp-cmp-pick-item ${p === pair[editing] ? 'is-selected' : ''}"
+            data-pick-opponent="${p.id}" aria-label="${escapeHTML(p.name)}" aria-pressed="${p === pair[editing]}">
+            <span class="dp-cmp-pick-ava">${renderPlayerBust(p, 'list')}</span>
+            <span class="dp-cmp-pick-nm">${escapeHTML(p.name.split('-').pop())}</span>
+          </button>`).join('')}
+        </div>
+      </div>`;
+    }
 
-    modalBody.onclick = (ev) => {
-      const pickBtn = ev.target.closest('[data-pick-opponent]');
-      if (pickBtn && pickBtn.dataset.pickOpponent) {
-        const nextId = pickBtn.dataset.pickOpponent;
-        if (nextId !== candA.id && nextId !== opponentId) {
-          opponentId = nextId;
-          renderCompareView();
-        }
+    function chart() {
+      const [left, right] = pair;
+      return `<div class="dp-cmp-scope-tabs">
+        <button type="button" class="dp-cmp-scope-tab ${scope === 'club' ? 'active' : ''}" aria-pressed="${scope === 'club'}" data-cmp-scope="club">俱乐部数据</button>
+        <button type="button" class="dp-cmp-scope-tab ${scope === 'nt' ? 'active' : ''}" aria-pressed="${scope === 'nt'}" data-cmp-scope="nt">国家队数据</button>
+      </div>
+      <div class="dp-hm-radar-box">${build1v1CompareRadarSVG(left, right, scope)}</div>
+      ${render1v1StatBarsHTML(left, right, scope)}`;
+    }
+
+    function renderCompareView() {
+      modalBody.innerHTML = `<div class="dp-cmp-head-title">球员 PK</div>
+        <div class="dp-cmp-vs-stage">
+          ${fighter(pair[0], 0)}
+          <span class="dp-cmp-vs-emblem din-num">VS</span>
+          ${fighter(pair[1], 1)}
+        </div>
+        ${editing === null ? chart() : picker()}`;
+      modalSheet.scrollTop = 0;
+    }
+
+    openModal('');
+    modalSheet.classList.add('is-compare');
+    renderCompareView();
+    modalBody.onclick = ev => {
+      const button = ev.target.closest('button');
+      if (!button) return;
+      const { changeSide, pickOpponent, cmpScope } = button.dataset;
+      if (changeSide !== undefined) {
+        const side = Number(changeSide);
+        editing = editing === side ? (pair[1] ? null : 1) : side;
+      } else if (pickOpponent && editing !== null) {
+        const picked = players.find(p => p.id === pickOpponent && p !== pair[1 - editing]);
+        if (!picked) return;
+        pair[editing] = picked;
+        editing = pair[1] ? null : 1;
+      } else if (cmpScope && cmpScope !== scope) {
+        scope = cmpScope;
+      } else {
         return;
       }
-      const scopeBtn = ev.target.closest('[data-cmp-scope]');
-      if (scopeBtn && scopeBtn.dataset.cmpScope) {
-        const nextScope = scopeBtn.dataset.cmpScope;
-        if (nextScope !== cmpScope) {
-          cmpScope = nextScope;
-          renderCompareView();
-        }
-      }
+      renderCompareView();
     };
   }
 
@@ -2659,27 +2583,12 @@
     return p;
   }
 
-  function drawClippedPosterImg(ctx, img, x, y, w, h, r, borderHex = '#E2B27A', borderWidth = 2) {
+  function drawPosterCard(ctx, img, x, y, w, h) {
     ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
     ctx.fillStyle = '#1D2328';
-    ctx.fill();
-    if (img) {
-      ctx.clip();
-      ctx.drawImage(img, x, y, w, h);
-    }
+    ctx.fillRect(x, y, w, h);
+    if (img) ctx.drawImage(img, x, y, w, h);
     ctx.restore();
-    if (borderHex && borderWidth > 0) {
-      ctx.strokeStyle = borderHex;
-      ctx.lineWidth = borderWidth;
-      roundRectStroke(ctx, x, y, w, h, r);
-    }
   }
 
   async function openPosterModal(candidateIds, explicitMode) {
@@ -2841,18 +2750,21 @@
 
     const clubCrestSrcFor = (p) => {
       const entry = resolveTeamLogoEntry(p.club);
-      return getTeamLogoBestSrc(entry);
+      return getTeamLogoBestSrc(entry, true);
     };
     const brandSrc =
       (window.__MVP_FAST_IMGS && window.__MVP_FAST_IMGS.logo_white) ||
       resolveAssetUrl('./assets/brand/dqd-logo-white.png');
-    const silkBgSrc = /^(localhost|127\.0\.0\.1|10\.|192\.168\.)/.test(window.location.hostname || '')
+    const isLocalEnv = (window.location.protocol === 'file:' || !window.location.hostname || /^(localhost|127\.0\.0\.1|10\.|192\.168\.)/.test(window.location.hostname || ''));
+    const silkBgSrc = (window.location.protocol === 'file:' && window.__MVP_FAST_IMGS && window.__MVP_FAST_IMGS.silk_poster)
+      ? window.__MVP_FAST_IMGS.silk_poster
+      : isLocalEnv
       ? './assets/brand/black-gold-silk-sm.jpg'
-      : 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v7/black-gold-silk-sm-v80.jpg';
+      : 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/black-gold-silk-sm-v90.jpg';
     const [brandImg, silkBgImg, ...loadedAssets] = await Promise.all([
       loadPosterImage(brandSrc),
       loadPosterImage(silkBgSrc),
-      ...targetPlayers.map((p) => loadPosterImage(getPlayerPhotoUrl(p))),
+      ...targetPlayers.map((p) => loadPosterImage(getPlayerPhotoUrl(p, true))),
       ...targetPlayers.map((p) => loadPosterImage(clubCrestSrcFor(p)))
     ]);
     const playerImgs = loadedAssets.slice(0, targetPlayers.length);
@@ -2899,7 +2811,11 @@
     const W = canvas.width;
     const H = canvas.height;
 
-    // 1. 黑金立体丝绸绸缎光影底衬 + 角落极细同心金弧线 + 金属细边内框
+    // Canvas 颜色取自同一套界面色板。
+    const palette = getComputedStyle(document.documentElement);
+    const accent = palette.getPropertyValue('--dp-color1').trim() || '#E7AD52';
+    const accentRGB = palette.getPropertyValue('--dp-gold-rgb').trim() || '231, 173, 82';
+    const accentLight = accent;
     ctx.fillStyle = '#090A0D';
     ctx.fillRect(0, 0, W, H);
     if (silkBgImg) {
@@ -2917,8 +2833,8 @@
     }
 
     const topGlow = ctx.createRadialGradient(W * 0.5, 110, 20, W * 0.5, 110, 340);
-    topGlow.addColorStop(0, 'rgba(234, 204, 145, 0.14)');
-    topGlow.addColorStop(1, 'rgba(234, 204, 145, 0)');
+    topGlow.addColorStop(0, `rgba(${accentRGB}, 0.14)`);
+    topGlow.addColorStop(1, `rgba(${accentRGB}, 0)`);
     ctx.fillStyle = topGlow;
     ctx.fillRect(0, 0, W, 380);
 
@@ -2949,16 +2865,16 @@
     const titleStartX = (W - (yearW + titleGap + titleW)) / 2;
 
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#F3C773';
+    ctx.fillStyle = accent;
     ctx.font = '700 50px "D-DIN Exp", sans-serif';
     ctx.fillText(yearStr, titleStartX, 156);
-    ctx.fillStyle = '#FAF3E3';
+    ctx.fillStyle = '#F7F7F7';
     ctx.font = '800 46px "Source Han Sans SC", "PingFang SC", sans-serif';
     ctx.fillText(titleStr, titleStartX + yearW + titleGap, 156);
 
     // 副标题（根据模式区分，已绑定懂球帝昵称时直接展示专属 @昵称）
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#FFD58D';
+    ctx.fillStyle = accentLight;
     ctx.font = '500 20px "PingFang SC", sans-serif';
     const boundNickPrefix = state.dqdUser && state.dqdUser.username ? `@${state.dqdUser.username} · ` : '';
     const subHeaderText =
@@ -2975,7 +2891,7 @@
     const stageW = W - 104; // 616
     const stageH = 532;
     ctx.fillStyle = 'rgba(19, 22, 30, 0.78)';
-    roundRectFill(ctx, stageX, stageY, stageW, stageH, 16);
+    ctx.fillRect(stageX, stageY, stageW, stageH);
 
     if (mode === 'invite') {
       // ========== 方式①：未投票通用邀请海报（5×2 全明星10张官方球星卡同框矩阵） ==========
@@ -2994,7 +2910,7 @@
         const row = Math.floor(idx / 5);
         const cx = startX + col * (cw + gapX);
         const cy = row === 0 ? 284 : 458;
-        drawClippedPosterImg(ctx, playerImgs[idx], cx, cy, cw, ch, 7, null, 0);
+        drawPosterCard(ctx, playerImgs[idx], cx, cy, cw, ch);
 
         ctx.textAlign = 'center';
         ctx.fillStyle = '#E5E7EB';
@@ -3002,13 +2918,13 @@
         ctx.fillText(p.name, cx + cw / 2, cy + ch + 22, cw + 4);
       });
 
-      ctx.fillStyle = 'rgba(232, 185, 98, 0.14)';
-      roundRectFill(ctx, startX, 662, cw * 5 + gapX * 4, 46, 10);
-      ctx.fillStyle = '#F6D58E';
+      ctx.fillStyle = `rgba(${accentRGB}, 0.14)`;
+      ctx.fillRect(startX, 662, cw * 5 + gapX * 4, 46);
+      ctx.fillStyle = accent;
       ctx.font = '500 17px "PingFang SC", sans-serif';
       ctx.fillText('每个账号限投一次（最多3名球员）· 球迷票占 50% 核心权重', W / 2, 691);
 
-      ctx.fillStyle = '#FFD58D';
+      ctx.fillStyle = accentLight;
       ctx.font = '600 20px "PingFang SC", sans-serif';
       ctx.fillText('✦ 上懂球帝参与投票，解锁你的专属年度评审官海报 ✦', W / 2, 794);
     } else if (targetPlayers.length === 1) {
@@ -3023,7 +2939,7 @@
 
       const pw = 164;
       const ph = 205;
-      drawClippedPosterImg(ctx, playerImgs[0], W / 2 - pw / 2, 248, pw, ph, 12, null, 0);
+      drawPosterCard(ctx, playerImgs[0], W / 2 - pw / 2, 248, pw, ph);
 
       ctx.textAlign = 'center';
       ctx.fillStyle = '#FFFFFF';
@@ -3044,9 +2960,9 @@
         21
       );
 
-      ctx.fillStyle = 'rgba(226, 178, 122, 0.14)';
-      roundRectFill(ctx, 96, 554, W - 192, 42, 10);
-      ctx.fillStyle = '#FFD58D';
+      ctx.fillStyle = `rgba(${accentRGB}, 0.14)`;
+      ctx.fillRect(96, 554, W - 192, 42);
+      ctx.fillStyle = accentLight;
       ctx.font = '500 18.5px "PingFang SC", sans-serif';
       ctx.fillText(primary.tag, W / 2, 581, W - 216);
 
@@ -3057,7 +2973,7 @@
       ];
       cols.forEach((col, i) => {
         const x = 164 + i * 196;
-        ctx.fillStyle = i === 0 ? '#F4CA76' : '#FAF3E3';
+        ctx.fillStyle = i === 0 ? accent : '#F7F7F7';
         ctx.font = '700 34px "D-DIN Exp", sans-serif';
         ctx.fillText(col.val, x, 662);
         ctx.fillStyle = '#A69F91';
@@ -3065,7 +2981,7 @@
         ctx.fillText(col.lbl, x, 692);
       });
 
-      ctx.fillStyle = '#F5CF7E';
+      ctx.fillStyle = accent;
       ctx.font = '600 21px "PingFang SC", sans-serif';
       ctx.fillText(
         isFinale
@@ -3077,7 +2993,7 @@
     } else if (targetPlayers.length === 2) {
       // ========== 方式B (2票)：双星官方球星卡并排同框 ==========
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#FFD58D';
+      ctx.fillStyle = accentLight;
       ctx.font = '600 19px "PingFang SC", sans-serif';
       ctx.fillText('我的 2026 年度MVP双星选票', W / 2, 260);
 
@@ -3091,21 +3007,21 @@
         const cx = startX + idx * (cardW + gap);
         const centerX = cx + cardW / 2;
         ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
-        roundRectFill(ctx, cx, cardY, cardW, cardH, 12);
+        ctx.fillRect(cx, cardY, cardW, cardH);
 
         // 选票序号胶囊
-        ctx.fillStyle = 'rgba(232, 185, 98, 0.18)';
-        roundRectFill(ctx, centerX - 44, cardY + 14, 88, 24, 12);
-        ctx.fillStyle = '#F6D690';
+        ctx.fillStyle = `rgba(${accentRGB}, 0.18)`;
+        ctx.fillRect(centerX - 44, cardY + 14, 88, 24);
+        ctx.fillStyle = accent;
         ctx.font = '600 13px "PingFang SC", sans-serif';
         ctx.fillText(`✓ 选票 ${idx + 1}`, centerX, cardY + 31);
 
         // 4:5 官方球星卡
         const pw = 184;
         const ph = 230;
-        drawClippedPosterImg(ctx, playerImgs[idx], centerX - pw / 2, cardY + 50, pw, ph, 10, null, 0);
+        drawPosterCard(ctx, playerImgs[idx], centerX - pw / 2, cardY + 50, pw, ph);
 
-        ctx.fillStyle = '#FAF3E3';
+        ctx.fillStyle = '#F7F7F7';
         ctx.font = '600 25px "PingFang SC", sans-serif';
         ctx.fillText(p.name, centerX, cardY + 314, cardW - 20);
 
@@ -3113,7 +3029,7 @@
         ctx.font = '400 15px "PingFang SC", sans-serif';
         drawPosAndClubCrest(ctx, getPosShortCn(p.position), clubImgs[idx], p.club, '', centerX, cardY + 340, 15, 17);
 
-        ctx.fillStyle = '#F4CA76';
+        ctx.fillStyle = accent;
         ctx.font = '700 23px "D-DIN Exp", sans-serif';
         ctx.fillText(formatWanVotes(p.metrics.votes), centerX, cardY + 378);
 
@@ -3127,13 +3043,13 @@
         );
       });
 
-      ctx.fillStyle = '#F5CF7E';
+      ctx.fillStyle = accent;
       ctx.font = '600 21px "PingFang SC", sans-serif';
       ctx.fillText(`✓ 我的选票：${targetPlayers.map((p) => p.name).join(' · ')}`, W / 2, 794, W - 104);
     } else {
       // ========== 方式B (3票)：三张官方球星卡同框并排 ==========
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#FFD58D';
+      ctx.fillStyle = accentLight;
       ctx.font = '600 19px "PingFang SC", sans-serif';
       ctx.fillText('我的 2026 年度MVP三张选票', W / 2, 260);
 
@@ -3147,21 +3063,21 @@
         const cx = startX + idx * (cardW + gap);
         const centerX = cx + cardW / 2;
         ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
-        roundRectFill(ctx, cx, cardY, cardW, cardH, 12);
+        ctx.fillRect(cx, cardY, cardW, cardH);
 
         // 选票序号胶囊
-        ctx.fillStyle = 'rgba(232, 185, 98, 0.18)';
-        roundRectFill(ctx, centerX - 42, cardY + 13, 84, 23, 12);
-        ctx.fillStyle = '#F6D690';
+        ctx.fillStyle = `rgba(${accentRGB}, 0.18)`;
+        ctx.fillRect(centerX - 42, cardY + 13, 84, 23);
+        ctx.fillStyle = accent;
         ctx.font = '600 12.5px "PingFang SC", sans-serif';
         ctx.fillText(`✓ 选票 ${idx + 1}`, centerX, cardY + 29);
 
         // 4:5 官方球星卡
         const pw = 152;
         const ph = 190;
-        drawClippedPosterImg(ctx, playerImgs[idx], centerX - pw / 2, cardY + 46, pw, ph, 8, null, 0);
+        drawPosterCard(ctx, playerImgs[idx], centerX - pw / 2, cardY + 46, pw, ph);
 
-        ctx.fillStyle = '#FAF3E3';
+        ctx.fillStyle = '#F7F7F7';
         ctx.font = '600 21px "PingFang SC", sans-serif';
         ctx.fillText(p.name, centerX, cardY + 272, cardW - 16);
 
@@ -3169,7 +3085,7 @@
         ctx.font = '400 14px "PingFang SC", sans-serif';
         drawPosAndClubCrest(ctx, getPosShortCn(p.position), clubImgs[idx], p.club, '', centerX, cardY + 298, 14, 16);
 
-        ctx.fillStyle = '#F4CA76';
+        ctx.fillStyle = accent;
         ctx.font = '700 22px "D-DIN Exp", sans-serif';
         ctx.fillText(formatWanVotes(p.metrics.votes), centerX, cardY + 342);
 
@@ -3179,7 +3095,7 @@
         ctx.fillText(`D站球迷均分 ${p.metrics.dqdTrimmed.toFixed(2)}`, centerX, cardY + 404);
       });
 
-      ctx.fillStyle = '#F5CF7E';
+      ctx.fillStyle = accent;
       ctx.font = '600 20px "PingFang SC", sans-serif';
       ctx.fillText(`✓ 我的选票：${targetPlayers.map((p) => p.name).join(' · ')}`, W / 2, 794, W - 104);
     }
@@ -3190,7 +3106,7 @@
     const footW = W - 104; // 616
     const footH = 152;
     ctx.fillStyle = 'rgba(19, 22, 30, 0.78)';
-    roundRectFill(ctx, footX, footY, footW, footH, 16);
+    ctx.fillRect(footX, footY, footW, footH);
 
     const qrSize = 104;
     const qrX = footX + footW - 22 - qrSize; // 542
@@ -3198,18 +3114,18 @@
     const maxLeftTextW = qrX - (footX + 26) - 18; // 446px 安全宽度
 
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#FAF3E3';
+    ctx.fillStyle = '#F7F7F7';
     ctx.font = '600 22px "PingFang SC", sans-serif';
     ctx.fillText('上懂球帝 APP · 投出你的年度MVP', footX + 26, footY + 52, maxLeftTextW);
     ctx.fillStyle = '#A69F91';
     ctx.font = '400 15.5px "PingFang SC", sans-serif';
     ctx.fillText('球迷票50% · 官方均分25% · D站球迷均分25%', footX + 26, footY + 88, maxLeftTextW);
-    ctx.fillStyle = '#F3C773';
+    ctx.fillStyle = accent;
     ctx.font = '500 16.5px "PingFang SC", sans-serif';
     ctx.fillText('每个懂球帝账号限投一次 · 每次最多投给三名球员', footX + 26, footY + 118, maxLeftTextW);
 
     ctx.fillStyle = '#FFFFFF';
-    roundRectFill(ctx, qrX, qrY, qrSize, qrSize, 8);
+    ctx.fillRect(qrX, qrY, qrSize, qrSize);
     const qrTargetUrl =
       (state.dynamicConfig && state.dynamicConfig.posterQrUrl && state.dynamicConfig.posterQrUrl.trim()) ||
       buildCleanVotingShareUrl();
@@ -3229,28 +3145,6 @@
         }
       }
     }
-  }
-
-  function roundRectFill(ctx, x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
-    ctx.fill();
-  }
-
-  function roundRectStroke(ctx, x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
-    ctx.stroke();
   }
 
   /* ==================== 顶部评选阶段徽记刷新 ==================== */
@@ -3453,6 +3347,12 @@
       renderLeaderboard();
     });
 
+    const btnCompareEl = document.getElementById('btnCompare');
+    if (btnCompareEl) btnCompareEl.addEventListener('click', () => {
+      const [leader, runnerUp] = getSortedByCurrentTab();
+      if (leader && runnerUp) open1v1CompareModal(leader.id, runnerUp.id);
+    });
+
     document.getElementById('pageRank').addEventListener('click', (e) => {
       const avaBtn = e.target.closest('[data-compare-ava]');
       if (avaBtn && avaBtn.dataset.compareAva) {
@@ -3525,6 +3425,11 @@
     }
 
     async function fetchTrackBlobUrl(index) {
+      if (window.location.protocol === 'file:') {
+        const l0 = getPlaylist();
+        const it0 = l0.length ? l0[((index % l0.length) + l0.length) % l0.length] : null;
+        return (it0 && (it0.src || it0.fallbackSrc)) || '';
+      }
       const list = getPlaylist();
       if (!list.length) return '';
       const normIdx = ((index % list.length) + list.length) % list.length;
