@@ -2794,10 +2794,11 @@ html[data-theme="dark"] .dp-team-crest.is-nation {
   max-height: calc(94vh - 156px);
   max-height: calc(94dvh - 156px);
   height: auto;
-  aspect-ratio: 720 / 880;
+  aspect-ratio: 720 / 960;
   object-fit: contain;
   border-radius: 0;
-  border: 0.5px solid var(--dp-line3);
+  border: none;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.46);
   -webkit-touch-callout: default;
   user-select: auto;
 }
