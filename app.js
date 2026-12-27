@@ -2607,23 +2607,17 @@
 
     const modalTitle =
       mode === 'invite'
-        ? '2026年度MVP全民评选邀请海报'
+        ? '分享海报'
         : isFinale
-        ? '2026年度MVP荣耀加冕海报'
-        : `我的2026年度MVP选票海报（已选${allPicked.length}人）`;
-
-    const modalSub =
-      mode === 'invite'
-        ? '尚未投票展示全明星邀请海报，完成投票后自动生成你的专属选票海报'
-        : '长按海报可直接存至相册，或点击下方按钮分享投票链接';
+        ? '年度MVP荣耀海报'
+        : '我的年度MVP选票海报';
 
     const btnText = '分享投票链接';
 
     openModal(`
-      <h3 class="modal-title">${escapeHTML(modalTitle)}</h3>
-      <p class="modal-subtitle">${escapeHTML(modalSub)}</p>
+      <h3 class="modal-title" style="margin-bottom:12px;">${escapeHTML(modalTitle)}</h3>
       <div class="poster-preview-wrap">
-        <canvas id="mvpPosterCanvas" class="poster-canvas" width="720" height="1040"></canvas>
+        <canvas id="mvpPosterCanvas" class="poster-canvas" width="720" height="880"></canvas>
         <img id="mvpPosterImg" class="poster-canvas hidden" alt="2026年度MVP分享海报" />
         <button type="button" class="modal-primary-btn" id="btnDownloadPoster">${escapeHTML(btnText)}</button>
       </div>
@@ -2817,7 +2811,14 @@
     if (silkBgImg) {
       ctx.save();
       ctx.globalAlpha = 0.96;
-      ctx.drawImage(silkBgImg, 0, 0, W, H);
+      const iw = silkBgImg.naturalWidth || W;
+      const ih = silkBgImg.naturalHeight || H;
+      const scale = Math.max(W / iw, H / ih);
+      const sw = W / scale;
+      const sh = H / scale;
+      const sx = (iw - sw) / 2;
+      const sy = (ih - sh) / 2;
+      ctx.drawImage(silkBgImg, sx, sy, sw, sh, 0, 0, W, H);
       ctx.restore();
     } else {
       const bg = ctx.createLinearGradient(0, 0, 0, H);
@@ -2832,293 +2833,138 @@
     topGlow.addColorStop(0, `rgba(${accentRGB}, 0.14)`);
     topGlow.addColorStop(1, `rgba(${accentRGB}, 0)`);
     ctx.fillStyle = topGlow;
-    ctx.fillRect(0, 0, W, 380);
+    ctx.fillRect(0, 0, W, 360);
 
-    // 2. 顶部官方懂球帝横版绿标白字组合 (遵循规范 §01 & §05)
-    const logoH = 38;
-    const logoW = Math.round(logoH * (423 / 108)); // 149px
-    const logoX = 172;
-    const logoY = 56;
+    // 2. 顶部居中：懂球帝官方绿标白字组合 + 下方大字号「2026 足坛年度MVP」
+    const logoH = 54;
+    const logoW = Math.round(logoH * (423 / 108)); // 212px
+    const logoX = Math.round((W - logoW) / 2);
+    const logoY = 44;
     if (brandImg) {
       ctx.drawImage(brandImg, logoX, logoY, logoW, logoH);
     }
-    const sepX = logoX + logoW + 19; // 0.5H
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.40)';
-    ctx.fillRect(sepX, logoY + 4, 1.5, Math.round(logoH * 0.8)); // 0.8H
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '700 22px "Source Han Sans SC", "PingFang SC", sans-serif';
-    ctx.fillText('2026年度评选', sepX + 19, logoY + 27);
 
-    // 主标题（2026 用 D-DIN Exp Bold 品牌绿，足坛年度MVP 用重黑体白字）
     const yearStr = '2026';
     const titleStr = '足坛年度MVP';
-    ctx.font = '700 50px "D-DIN Exp", sans-serif';
+    ctx.font = '700 68px "D-DIN Exp", sans-serif';
     const yearW = ctx.measureText(yearStr).width;
-    ctx.font = '800 46px "Source Han Sans SC", "PingFang SC", sans-serif';
+    ctx.font = '800 62px "Source Han Sans SC", "PingFang SC", sans-serif';
     const titleW = ctx.measureText(titleStr).width;
-    const titleGap = 12;
+    const titleGap = 16;
     const titleStartX = (W - (yearW + titleGap + titleW)) / 2;
 
     ctx.textAlign = 'left';
     ctx.fillStyle = accent;
-    ctx.font = '700 50px "D-DIN Exp", sans-serif';
-    ctx.fillText(yearStr, titleStartX, 156);
+    ctx.font = '700 68px "D-DIN Exp", sans-serif';
+    ctx.fillText(yearStr, titleStartX, 172);
     ctx.fillStyle = '#F7F7F7';
-    ctx.font = '800 46px "Source Han Sans SC", "PingFang SC", sans-serif';
-    ctx.fillText(titleStr, titleStartX + yearW + titleGap, 156);
+    ctx.font = '800 62px "Source Han Sans SC", "PingFang SC", sans-serif';
+    ctx.fillText(titleStr, titleStartX + yearW + titleGap, 172);
 
-    // 副标题（根据模式区分，已绑定懂球帝昵称时直接展示专属 @昵称）
-    ctx.textAlign = 'center';
-    ctx.fillStyle = accentLight;
-    ctx.font = '500 20px "PingFang SC", sans-serif';
-    const boundNickPrefix = state.dqdUser && state.dqdUser.username ? `@${state.dqdUser.username} · ` : '';
-    const subHeaderText =
-      mode === 'invite'
-        ? `10大候选巨星巅峰竞逐 · 已有 ${formatNumber(state.participantCount)} 人参与`
-        : isFinale
-        ? '三维投票比例模型最终加冕'
-        : `${boundNickPrefix}第 ${formatNumber(reviewerNo)} 位懂球帝年度评审官`;
-    ctx.fillText(subHeaderText, W / 2, 194, W - 96);
-
-    // 3. 中央主舞台容器（无碎边线，半透黑曜衬底）
-    const stageX = 52;
-    const stageY = 222;
-    const stageW = W - 104; // 616
-    const stageH = 532;
-    ctx.fillStyle = 'rgba(19, 22, 30, 0.78)';
+    // 3. 中央主舞台容器（去除全部冗余文案，仅呈现球星卡与姓名）
+    const stageX = 36;
+    const stageY = 206;
+    const stageW = W - 72; // 648
+    const stageH = 424;
+    ctx.fillStyle = 'rgba(19, 22, 30, 0.76)';
     ctx.fillRect(stageX, stageY, stageW, stageH);
 
     if (mode === 'invite') {
-      // ========== 方式①：未投票通用邀请海报（5×2 全明星10张官方球星卡同框矩阵） ==========
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '600 20px "PingFang SC", sans-serif';
-      ctx.fillText('2026赛季 10 大候选巨星全明星阵容', W / 2, 258);
-
-      const cw = 102;
-      const ch = 127.5; // 4:5 官方比例
-      const gapX = 13;
-      const startX = (W - (cw * 5 + gapX * 4)) / 2; // 79
+      // ========== 未投票通用邀请海报（5×2 全明星10张无边框原图球星卡） ==========
+      const cw = 114;
+      const ch = 142.5; // 4:5 官方比例
+      const gapX = 10;
+      const startX = (W - (cw * 5 + gapX * 4)) / 2; // 55
 
       targetPlayers.forEach((p, idx) => {
         const col = idx % 5;
         const row = Math.floor(idx / 5);
         const cx = startX + col * (cw + gapX);
-        const cy = row === 0 ? 284 : 458;
+        const cy = row === 0 ? 232 : 430;
         drawPosterCard(ctx, playerImgs[idx], cx, cy, cw, ch);
 
         ctx.textAlign = 'center';
-        ctx.fillStyle = '#E5E7EB';
-        ctx.font = '500 14.5px "PingFang SC", sans-serif';
-        ctx.fillText(p.name, cx + cw / 2, cy + ch + 22, cw + 4);
+        ctx.fillStyle = '#F2EFE9';
+        ctx.font = '600 16px "PingFang SC", sans-serif';
+        ctx.fillText(p.name, cx + cw / 2, cy + ch + 25, cw + 4);
       });
-
-      ctx.fillStyle = `rgba(${accentRGB}, 0.14)`;
-      ctx.fillRect(startX, 662, cw * 5 + gapX * 4, 46);
-      ctx.fillStyle = accent;
-      ctx.font = '500 17px "PingFang SC", sans-serif';
-      ctx.fillText('每个账号限投一次（最多3名球员）· 球迷票占 50% 核心权重', W / 2, 691);
-
-      ctx.fillStyle = accentLight;
-      ctx.font = '600 20px "PingFang SC", sans-serif';
-      ctx.fillText('✦ 上懂球帝参与投票，解锁你的专属年度评审官海报 ✦', W / 2, 794);
     } else if (targetPlayers.length === 1) {
-      // ========== 方式B (1票) / 开奖日单人主卡 ==========
+      // ========== 已投 1 票 / 开奖日单人主卡 ==========
       const primary = targetPlayers[0];
       const tone = getClubTone(primary);
-      const clubSpot = ctx.createRadialGradient(W / 2, 352, 10, W / 2, 352, 195);
+      const clubSpot = ctx.createRadialGradient(W / 2, 368, 12, W / 2, 368, 220);
       clubSpot.addColorStop(0, tone + '55');
       clubSpot.addColorStop(1, 'transparent');
       ctx.fillStyle = clubSpot;
-      ctx.fillRect(stageX + 2, stageY + 2, stageW - 4, 260);
+      ctx.fillRect(stageX + 2, stageY + 2, stageW - 4, stageH - 4);
 
-      const pw = 164;
-      const ph = 205;
-      drawPosterCard(ctx, playerImgs[0], W / 2 - pw / 2, 248, pw, ph);
+      const pw = 236;
+      const ph = 295;
+      drawPosterCard(ctx, playerImgs[0], W / 2 - pw / 2, 234, pw, ph);
 
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '600 42px "PingFang SC", sans-serif';
-      ctx.fillText(primary.name, W / 2, 498);
-
-      ctx.fillStyle = '#929CAD';
-      ctx.font = '500 19px "PingFang SC", sans-serif';
-      drawPosAndClubCrest(
-        ctx,
-        getPosShortCn(primary.position),
-        clubImgs[0],
-        primary.club,
-        `（2026全周期${primary.seasonStats.apps}场）`,
-        W / 2,
-        532,
-        19,
-        21
-      );
-
-      ctx.fillStyle = `rgba(${accentRGB}, 0.14)`;
-      ctx.fillRect(96, 554, W - 192, 42);
-      ctx.fillStyle = accentLight;
-      ctx.font = '500 18.5px "PingFang SC", sans-serif';
-      ctx.fillText(primary.tag, W / 2, 581, W - 216);
-
-      const cols = [
-        { lbl: '已获选票', val: formatWanVotes(primary.metrics.votes) },
-        { lbl: '官方均分', val: primary.metrics.officialWeighted.toFixed(2) },
-        { lbl: 'D站球迷均分', val: primary.metrics.dqdTrimmed.toFixed(2) }
-      ];
-      cols.forEach((col, i) => {
-        const x = 164 + i * 196;
-        ctx.fillStyle = i === 0 ? accent : '#F7F7F7';
-        ctx.font = '700 34px "D-DIN Exp", sans-serif';
-        ctx.fillText(col.val, x, 662);
-        ctx.fillStyle = '#A69F91';
-        ctx.font = '400 17.5px "PingFang SC", sans-serif';
-        ctx.fillText(col.lbl, x, 692);
-      });
-
-      ctx.fillStyle = accent;
-      ctx.font = '600 21px "PingFang SC", sans-serif';
-      ctx.fillText(
-        isFinale
-          ? `👑 ${primary.name} · 2026赛季足坛年度MVP`
-          : `✓ 我的年度MVP选票：${primary.name}`,
-        W / 2,
-        794
-      );
+      ctx.fillStyle = '#F7F7F7';
+      ctx.font = '700 40px "Source Han Sans SC", "PingFang SC", sans-serif';
+      ctx.fillText(primary.name, W / 2, 586, stageW - 48);
     } else if (targetPlayers.length === 2) {
-      // ========== 方式B (2票)：双星官方球星卡并排同框 ==========
-      ctx.textAlign = 'center';
-      ctx.fillStyle = accentLight;
-      ctx.font = '600 19px "PingFang SC", sans-serif';
-      ctx.fillText('我的 2026 年度MVP双星选票', W / 2, 260);
-
-      const cardW = 266;
-      const cardH = 450;
-      const gap = 24;
-      const startX = (W - (cardW * 2 + gap)) / 2; // 82
-      const cardY = 280;
+      // ========== 已投 2 票：双星球星卡并排 ==========
+      const pw = 224;
+      const ph = 280;
+      const gap = 36;
+      const startX = (W - (pw * 2 + gap)) / 2;
+      const cardY = 244;
 
       targetPlayers.forEach((p, idx) => {
-        const cx = startX + idx * (cardW + gap);
-        const centerX = cx + cardW / 2;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
-        ctx.fillRect(cx, cardY, cardW, cardH);
+        const cx = startX + idx * (pw + gap);
+        const centerX = cx + pw / 2;
+        drawPosterCard(ctx, playerImgs[idx], cx, cardY, pw, ph);
 
-        // 选票序号胶囊
-        ctx.fillStyle = `rgba(${accentRGB}, 0.18)`;
-        ctx.fillRect(centerX - 44, cardY + 14, 88, 24);
-        ctx.fillStyle = accent;
-        ctx.font = '600 13px "PingFang SC", sans-serif';
-        ctx.fillText(`✓ 选票 ${idx + 1}`, centerX, cardY + 31);
-
-        // 4:5 官方球星卡
-        const pw = 184;
-        const ph = 230;
-        drawPosterCard(ctx, playerImgs[idx], centerX - pw / 2, cardY + 50, pw, ph);
-
+        ctx.textAlign = 'center';
         ctx.fillStyle = '#F7F7F7';
-        ctx.font = '600 25px "PingFang SC", sans-serif';
-        ctx.fillText(p.name, centerX, cardY + 314, cardW - 20);
-
-        ctx.fillStyle = '#A69F91';
-        ctx.font = '400 15px "PingFang SC", sans-serif';
-        drawPosAndClubCrest(ctx, getPosShortCn(p.position), clubImgs[idx], p.club, '', centerX, cardY + 340, 15, 17);
-
-        ctx.fillStyle = accent;
-        ctx.font = '700 23px "D-DIN Exp", sans-serif';
-        ctx.fillText(formatWanVotes(p.metrics.votes), centerX, cardY + 378);
-
-        ctx.fillStyle = '#D5CFC2';
-        ctx.font = '400 14px "PingFang SC", sans-serif';
-        ctx.fillText(
-          `官方均分 ${p.metrics.officialWeighted.toFixed(2)} · D站 ${p.metrics.dqdTrimmed.toFixed(2)}`,
-          centerX,
-          cardY + 408,
-          cardW - 18
-        );
+        ctx.font = '700 32px "Source Han Sans SC", "PingFang SC", sans-serif';
+        ctx.fillText(p.name, centerX, cardY + ph + 54, pw + 16);
       });
-
-      ctx.fillStyle = accent;
-      ctx.font = '600 21px "PingFang SC", sans-serif';
-      ctx.fillText(`✓ 我的选票：${targetPlayers.map((p) => p.name).join(' · ')}`, W / 2, 794, W - 104);
     } else {
-      // ========== 方式B (3票)：三张官方球星卡同框并排 ==========
-      ctx.textAlign = 'center';
-      ctx.fillStyle = accentLight;
-      ctx.font = '600 19px "PingFang SC", sans-serif';
-      ctx.fillText('我的 2026 年度MVP三张选票', W / 2, 260);
-
-      const cardW = 182;
-      const cardH = 450;
-      const gap = 13;
-      const startX = (W - (cardW * 3 + gap * 2)) / 2; // 74
-      const cardY = 280;
+      // ========== 已投 3 票：三星球星卡并排 ==========
+      const pw = 184;
+      const ph = 230;
+      const gap = 20;
+      const startX = (W - (pw * 3 + gap * 2)) / 2;
+      const cardY = 266;
 
       targetPlayers.forEach((p, idx) => {
-        const cx = startX + idx * (cardW + gap);
-        const centerX = cx + cardW / 2;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
-        ctx.fillRect(cx, cardY, cardW, cardH);
+        const cx = startX + idx * (pw + gap);
+        const centerX = cx + pw / 2;
+        drawPosterCard(ctx, playerImgs[idx], cx, cardY, pw, ph);
 
-        // 选票序号胶囊
-        ctx.fillStyle = `rgba(${accentRGB}, 0.18)`;
-        ctx.fillRect(centerX - 42, cardY + 13, 84, 23);
-        ctx.fillStyle = accent;
-        ctx.font = '600 12.5px "PingFang SC", sans-serif';
-        ctx.fillText(`✓ 选票 ${idx + 1}`, centerX, cardY + 29);
-
-        // 4:5 官方球星卡
-        const pw = 152;
-        const ph = 190;
-        drawPosterCard(ctx, playerImgs[idx], centerX - pw / 2, cardY + 46, pw, ph);
-
+        ctx.textAlign = 'center';
         ctx.fillStyle = '#F7F7F7';
-        ctx.font = '600 21px "PingFang SC", sans-serif';
-        ctx.fillText(p.name, centerX, cardY + 272, cardW - 16);
-
-        ctx.fillStyle = '#A69F91';
-        ctx.font = '400 14px "PingFang SC", sans-serif';
-        drawPosAndClubCrest(ctx, getPosShortCn(p.position), clubImgs[idx], p.club, '', centerX, cardY + 298, 14, 16);
-
-        ctx.fillStyle = accent;
-        ctx.font = '700 22px "D-DIN Exp", sans-serif';
-        ctx.fillText(formatWanVotes(p.metrics.votes), centerX, cardY + 342);
-
-        ctx.fillStyle = '#D5CFC2';
-        ctx.font = '400 13.5px "PingFang SC", sans-serif';
-        ctx.fillText(`官方均分 ${p.metrics.officialWeighted.toFixed(2)}`, centerX, cardY + 378);
-        ctx.fillText(`D站球迷均分 ${p.metrics.dqdTrimmed.toFixed(2)}`, centerX, cardY + 404);
+        ctx.font = '700 26px "Source Han Sans SC", "PingFang SC", sans-serif';
+        ctx.fillText(p.name, centerX, cardY + ph + 52, pw + 12);
       });
-
-      ctx.fillStyle = accent;
-      ctx.font = '600 20px "PingFang SC", sans-serif';
-      ctx.fillText(`✓ 我的选票：${targetPlayers.map((p) => p.name).join(' · ')}`, W / 2, 794, W - 104);
     }
 
-    // 4. 底部扫码引导区（留足右侧二维码 24px 安全间距，彻底杜绝文字与二维码重叠）
-    const footX = 52;
-    const footY = 828;
-    const footW = W - 104; // 616
-    const footH = 152;
+    // 4. 底部扫码引导区：仅保留大字号「上懂球帝，投出你的年度MVP」与二维码
+    const footX = 36;
+    const footY = 654;
+    const footW = W - 72; // 648
+    const footH = 176;
     ctx.fillStyle = 'rgba(19, 22, 30, 0.78)';
     ctx.fillRect(footX, footY, footW, footH);
 
-    const qrSize = 104;
-    const qrX = footX + footW - 22 - qrSize; // 542
-    const qrY = footY + 24; // 852
-    const maxLeftTextW = qrX - (footX + 26) - 18; // 446px 安全宽度
+    const qrSize = 124;
+    const qrX = footX + footW - 26 - qrSize; // 534
+    const qrY = footY + Math.round((footH - qrSize) / 2); // 680
+    const textX = footX + 26; // 62
+    const maxLeftTextW = qrX - textX - 24; // 448px
 
+    ctx.save();
     ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
     ctx.fillStyle = '#F7F7F7';
-    ctx.font = '600 22px "PingFang SC", sans-serif';
-    ctx.fillText('上懂球帝 APP · 投出你的年度MVP', footX + 26, footY + 52, maxLeftTextW);
-    ctx.fillStyle = '#A69F91';
-    ctx.font = '400 15.5px "PingFang SC", sans-serif';
-    ctx.fillText('球迷票50% · 官方均分25% · D站球迷均分25%', footX + 26, footY + 88, maxLeftTextW);
-    ctx.fillStyle = accent;
-    ctx.font = '500 16.5px "PingFang SC", sans-serif';
-    ctx.fillText('每个懂球帝账号限投一次 · 每次最多投给三名球员', footX + 26, footY + 118, maxLeftTextW);
+    ctx.font = '700 33px "Source Han Sans SC", "PingFang SC", sans-serif';
+    ctx.fillText('上懂球帝，投出你的年度MVP', textX, footY + footH / 2 + 2, maxLeftTextW);
+    ctx.restore();
 
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(qrX, qrY, qrSize, qrSize);
