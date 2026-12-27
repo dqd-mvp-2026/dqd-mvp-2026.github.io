@@ -2794,7 +2794,7 @@ html[data-theme="dark"] .dp-team-crest.is-nation {
   max-height: calc(94vh - 156px);
   max-height: calc(94dvh - 156px);
   height: auto;
-  aspect-ratio: 720 / 960;
+  aspect-ratio: 720 / 1050;
   object-fit: contain;
   border-radius: 0;
   border: none;

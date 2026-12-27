@@ -2617,7 +2617,7 @@
     openModal(`
       <h3 class="modal-title" style="margin-bottom:12px;">${escapeHTML(modalTitle)}</h3>
       <div class="poster-preview-wrap">
-        <canvas id="mvpPosterCanvas" class="poster-canvas" width="720" height="960"></canvas>
+        <canvas id="mvpPosterCanvas" class="poster-canvas" width="720" height="1050"></canvas>
         <img id="mvpPosterImg" class="poster-canvas hidden" alt="2026年度MVP分享海报" />
         <button type="button" class="modal-primary-btn" id="btnDownloadPoster">${escapeHTML(btnText)}</button>
       </div>
@@ -2751,7 +2751,7 @@
       ? window.__MVP_FAST_IMGS.poster_vertical
       : isLocalEnv
       ? './assets/brand/poster-10-vertical.png'
-      : 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/poster-10-vertical-v93.png';
+      : 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/poster-10-vertical-v94.png';
 
     let brandImg = null;
     let silkBgImg = null;
@@ -2831,13 +2831,13 @@
     ctx.fillStyle = topGlow;
     ctx.fillRect(0, 0, W, 360);
 
-    const centerGlow = ctx.createRadialGradient(W * 0.5, 475, 20, W * 0.5, 475, 320);
-    centerGlow.addColorStop(0, `rgba(${accentRGB}, 0.24)`);
+    const centerGlow = ctx.createRadialGradient(W * 0.5, 535, 20, W * 0.5, 535, 345);
+    centerGlow.addColorStop(0, `rgba(${accentRGB}, 0.22)`);
     centerGlow.addColorStop(1, `rgba(${accentRGB}, 0)`);
     ctx.fillStyle = centerGlow;
-    ctx.fillRect(0, 160, W, 640);
+    ctx.fillRect(0, 175, W, 720);
 
-    // 2. 顶部居中：懂球帝官方绿标白字组合 + 下方大字号「2026 足坛年度MVP」（白字斜体）
+    // 2. 顶部居中：懂球帝官方绿标白字组合 + 下方大字号正体「2026 足坛年度MVP」
     const logoH = 54;
     const logoW = Math.round(logoH * (423 / 108)); // 212px
     const logoX = Math.round((W - logoW) / 2);
@@ -2852,8 +2852,8 @@
     const yearW = ctx.measureText(yearStr).width;
     ctx.font = '800 62px "Source Han Sans SC", "PingFang SC", sans-serif';
     const titleW = ctx.measureText(titleStr).width;
-    const titleGap = 18;
-    const titleStartX = (W - (yearW + titleGap + titleW)) / 2 - 4;
+    const titleGap = 16;
+    const titleStartX = (W - (yearW + titleGap + titleW)) / 2;
 
     ctx.save();
     ctx.shadowColor = 'rgba(0, 0, 0, 0.50)';
@@ -2865,25 +2865,25 @@
     ctx.fillText(yearStr, titleStartX, 174);
     ctx.fillStyle = '#F7F7F7';
     ctx.font = '800 62px "Source Han Sans SC", "PingFang SC", sans-serif';
-    fillItalicText(ctx, titleStr, titleStartX + yearW + titleGap, 174);
+    ctx.fillText(titleStr, titleStartX + yearW + titleGap, 174);
     ctx.restore();
 
     // 3. 中央主视觉区（无任何黑框底衬，直接融入黑金丝绸底纹）
     if (mode === 'invite') {
-      // ========== 未投票通用邀请海报：顶图10位球星透明抠像竖版错落群像 ==========
+      // ========== 未投票通用邀请海报：顶图10位球星疏朗四层竖版错落群像 ==========
       if (verticalGroupImg) {
-        ctx.drawImage(verticalGroupImg, 0, 186, 720, 610);
+        ctx.drawImage(verticalGroupImg, 0, 192, 720, 710);
       }
     } else if (targetPlayers.length === 1) {
-      // ========== 已投 1 票 / 开奖日单人主卡（无黑框 + 斜体白字） ==========
+      // ========== 已投 1 票 / 开奖日单人主卡（无黑框） ==========
       const primary = targetPlayers[0];
-      const pw = 292;
-      const ph = 365;
+      const pw = 308;
+      const ph = 385;
       ctx.save();
       ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
       ctx.shadowBlur = 26;
       ctx.shadowOffsetY = 10;
-      drawPosterCard(ctx, playerImgs[0], W / 2 - pw / 2, 246, pw, ph);
+      drawPosterCard(ctx, playerImgs[0], W / 2 - pw / 2, 276, pw, ph);
       ctx.restore();
 
       ctx.save();
@@ -2893,18 +2893,18 @@
       ctx.textAlign = 'center';
       ctx.fillStyle = '#F7F7F7';
       ctx.font = '700 44px "Source Han Sans SC", "PingFang SC", sans-serif';
-      fillItalicText(ctx, primary.name, W / 2, 676, W - 96);
+      ctx.fillText(primary.name, W / 2, 726, W - 96);
       ctx.restore();
     } else if (targetPlayers.length === 2) {
-      // ========== 已投 2 票：双星球星卡错落并排（无黑框 + 斜体白字） ==========
-      const pw = 252;
-      const ph = 315;
-      const gap = 36;
+      // ========== 已投 2 票：双星球星卡错落并排（无黑框） ==========
+      const pw = 258;
+      const ph = 322.5;
+      const gap = 38;
       const startX = (W - (pw * 2 + gap)) / 2;
 
       targetPlayers.forEach((p, idx) => {
         const cx = startX + idx * (pw + gap);
-        const cy = idx === 0 ? 256 : 284;
+        const cy = idx === 0 ? 286 : 322;
         const centerX = cx + pw / 2;
         ctx.save();
         ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
@@ -2920,19 +2920,19 @@
         ctx.textAlign = 'center';
         ctx.fillStyle = '#F7F7F7';
         ctx.font = '700 34px "Source Han Sans SC", "PingFang SC", sans-serif';
-        fillItalicText(ctx, p.name, centerX, cy + ph + 54, pw + 20);
+        ctx.fillText(p.name, centerX, cy + ph + 54, pw + 20);
         ctx.restore();
       });
     } else {
-      // ========== 已投 3 票：三星球星卡错落并排（无黑框 + 斜体白字） ==========
-      const pw = 196;
-      const ph = 245;
-      const gap = 18;
+      // ========== 已投 3 票：三星球星卡错落并排（无黑框） ==========
+      const pw = 198;
+      const ph = 247.5;
+      const gap = 20;
       const startX = (W - (pw * 3 + gap * 2)) / 2;
 
       targetPlayers.forEach((p, idx) => {
         const cx = startX + idx * (pw + gap);
-        const cy = idx === 1 ? 268 : 302;
+        const cy = idx === 1 ? 300 : 342;
         const centerX = cx + pw / 2;
         ctx.save();
         ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
@@ -2948,22 +2948,22 @@
         ctx.textAlign = 'center';
         ctx.fillStyle = '#F7F7F7';
         ctx.font = '700 27px "Source Han Sans SC", "PingFang SC", sans-serif';
-        fillItalicText(ctx, p.name, centerX, cy + ph + 48, pw + 14);
+        ctx.fillText(p.name, centerX, cy + ph + 48, pw + 14);
         ctx.restore();
       });
     }
 
     // 4. 底部无框扫码引导区：柔和渐变暗角 + 斜体大白字「上懂球帝，投出你的年度MVP」+ 二维码
-    const bottomVignette = ctx.createLinearGradient(0, 745, 0, H);
+    const bottomVignette = ctx.createLinearGradient(0, 825, 0, H);
     bottomVignette.addColorStop(0, 'rgba(7, 8, 11, 0)');
     bottomVignette.addColorStop(0.45, 'rgba(7, 8, 11, 0.42)');
     bottomVignette.addColorStop(1, 'rgba(7, 8, 11, 0.68)');
     ctx.fillStyle = bottomVignette;
-    ctx.fillRect(0, 745, W, H - 745);
+    ctx.fillRect(0, 825, W, H - 825);
 
     const qrSize = 126;
     const qrX = W - 52 - qrSize; // 542
-    const qrY = 794;
+    const qrY = 878;
     const textX = 52;
     const maxLeftTextW = qrX - textX - 24; // 466px
 
