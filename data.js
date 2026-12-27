@@ -15,57 +15,57 @@ const __cdnUrl = (relPath) =>
 window.MVP_DATA = {
   // 📸 移动端首屏极速视网膜轻量卡面（360×450 @2x，单张仅 ~48KB，首屏10张秒开）
   playerPhotos: {
-    yamal: __cdnUrl('./assets/players_sm/yamal.jpg?v=5.6'),
-    kane: __cdnUrl('./assets/players_sm/kane.jpg?v=5.6'),
-    rodri: __cdnUrl('./assets/players_sm/rodri.jpg?v=5.6'),
-    messi: __cdnUrl('./assets/players_sm/messi.jpg?v=5.6'),
-    haaland: __cdnUrl('./assets/players_sm/haaland.jpg?v=5.6'),
-    bellingham: __cdnUrl('./assets/players_sm/bellingham.jpg?v=5.6'),
-    dembele: __cdnUrl('./assets/players_sm/dembele.jpg?v=5.6'),
-    olise: __cdnUrl('./assets/players_sm/olise.jpg?v=5.6'),
-    rice: __cdnUrl('./assets/players_sm/rice.jpg?v=5.6'),
-    upamecano: __cdnUrl('./assets/players_sm/upamecano.jpg?v=5.6')
+    yamal: __cdnUrl('./assets/players_sm/yamal.jpg?v=9.1'),
+    kane: __cdnUrl('./assets/players_sm/kane.jpg?v=9.1'),
+    rodri: __cdnUrl('./assets/players_sm/rodri.jpg?v=9.1'),
+    messi: __cdnUrl('./assets/players_sm/messi.jpg?v=9.1'),
+    haaland: __cdnUrl('./assets/players_sm/haaland.jpg?v=9.1'),
+    bellingham: __cdnUrl('./assets/players_sm/bellingham.jpg?v=9.1'),
+    dembele: __cdnUrl('./assets/players_sm/dembele.jpg?v=9.1'),
+    olise: __cdnUrl('./assets/players_sm/olise.jpg?v=9.1'),
+    rice: __cdnUrl('./assets/players_sm/rice.jpg?v=9.1'),
+    upamecano: __cdnUrl('./assets/players_sm/upamecano.jpg?v=9.1')
   },
 
-  // 🖼️ 点击球星卡弹窗查看与长按保存专用的 819×1024 超清大图（直走 Cloudflare CDN + 闲时静默预热，点开 0ms 秒出）
+  // 🖼️ 点击球星卡弹窗查看与长按保存专用的 1200×1500 无边框原图超清大图（直走 Cloudflare CDN + 闲时静默预热，点开 0ms 秒出）
   playerHdPhotos: {
-    yamal: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v8/hd/yamal.jpg',
-    kane: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v8/hd/kane.jpg',
-    rodri: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v8/hd/rodri.jpg',
-    messi: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v8/hd/messi.jpg',
-    haaland: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v8/hd/haaland.jpg',
-    bellingham: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v8/hd/bellingham.jpg',
-    dembele: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v8/hd/dembele.jpg',
-    olise: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v8/hd/olise.jpg',
-    rice: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v8/hd/rice.jpg',
-    upamecano: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v8/hd/upamecano.jpg'
+    yamal: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/hd/yamal.jpg',
+    kane: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/hd/kane.jpg',
+    rodri: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/hd/rodri.jpg',
+    messi: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/hd/messi.jpg',
+    haaland: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/hd/haaland.jpg',
+    bellingham: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/hd/bellingham.jpg',
+    dembele: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/hd/dembele.jpg',
+    olise: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/hd/olise.jpg',
+    rice: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/hd/rice.jpg',
+    upamecano: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/hd/upamecano.jpg'
   },
 
   playerHdFallbackPhotos: {
-    yamal: __cdnUrl('./assets/players_hd/yamal.jpg?v=6.1'),
-    kane: __cdnUrl('./assets/players_hd/kane.jpg?v=6.1'),
-    rodri: __cdnUrl('./assets/players_hd/rodri.jpg?v=6.1'),
-    messi: __cdnUrl('./assets/players_hd/messi.jpg?v=6.1'),
-    haaland: __cdnUrl('./assets/players_hd/haaland.jpg?v=6.1'),
-    bellingham: __cdnUrl('./assets/players_hd/bellingham.jpg?v=6.1'),
-    dembele: __cdnUrl('./assets/players_hd/dembele.jpg?v=6.1'),
-    olise: __cdnUrl('./assets/players_hd/olise.jpg?v=6.1'),
-    rice: __cdnUrl('./assets/players_hd/rice.jpg?v=6.1'),
-    upamecano: __cdnUrl('./assets/players_hd/upamecano.jpg?v=6.1')
+    yamal: __cdnUrl('./assets/players_hd/yamal.jpg?v=9.1'),
+    kane: __cdnUrl('./assets/players_hd/kane.jpg?v=9.1'),
+    rodri: __cdnUrl('./assets/players_hd/rodri.jpg?v=9.1'),
+    messi: __cdnUrl('./assets/players_hd/messi.jpg?v=9.1'),
+    haaland: __cdnUrl('./assets/players_hd/haaland.jpg?v=9.1'),
+    bellingham: __cdnUrl('./assets/players_hd/bellingham.jpg?v=9.1'),
+    dembele: __cdnUrl('./assets/players_hd/dembele.jpg?v=9.1'),
+    olise: __cdnUrl('./assets/players_hd/olise.jpg?v=9.1'),
+    rice: __cdnUrl('./assets/players_hd/rice.jpg?v=9.1'),
+    upamecano: __cdnUrl('./assets/players_hd/upamecano.jpg?v=9.1')
   },
 
-  // 圆形小头像无Logo轻量图（220×275 @3x，单张仅 ~22KB，专供排行榜圆形面部特写裁切）
+  // 圆形头像 260×260 视网膜 1:1 预裁切高清特写（零 CSS 放大失真）
   playerCleanPhotos: {
-    yamal: __cdnUrl('./assets/players_orig_sm/yamal.jpg?v=5.6'),
-    kane: __cdnUrl('./assets/players_orig_sm/kane.jpg?v=5.6'),
-    rodri: __cdnUrl('./assets/players_orig_sm/rodri.jpg?v=5.6'),
-    messi: __cdnUrl('./assets/players_orig_sm/messi.jpg?v=5.6'),
-    haaland: __cdnUrl('./assets/players_orig_sm/haaland.jpg?v=5.6'),
-    bellingham: __cdnUrl('./assets/players_orig_sm/bellingham.jpg?v=5.6'),
-    dembele: __cdnUrl('./assets/players_orig_sm/dembele.jpg?v=5.6'),
-    olise: __cdnUrl('./assets/players_orig_sm/olise.jpg?v=5.6'),
-    rice: __cdnUrl('./assets/players_orig_sm/rice.jpg?v=5.6'),
-    upamecano: __cdnUrl('./assets/players_orig_sm/upamecano.jpg?v=5.6')
+    yamal: __cdnUrl('./assets/players_orig_sm/yamal.jpg?v=9.1'),
+    kane: __cdnUrl('./assets/players_orig_sm/kane.jpg?v=9.1'),
+    rodri: __cdnUrl('./assets/players_orig_sm/rodri.jpg?v=9.1'),
+    messi: __cdnUrl('./assets/players_orig_sm/messi.jpg?v=9.1'),
+    haaland: __cdnUrl('./assets/players_orig_sm/haaland.jpg?v=9.1'),
+    bellingham: __cdnUrl('./assets/players_orig_sm/bellingham.jpg?v=9.1'),
+    dembele: __cdnUrl('./assets/players_orig_sm/dembele.jpg?v=9.1'),
+    olise: __cdnUrl('./assets/players_orig_sm/olise.jpg?v=9.1'),
+    rice: __cdnUrl('./assets/players_orig_sm/rice.jpg?v=9.1'),
+    upamecano: __cdnUrl('./assets/players_orig_sm/upamecano.jpg?v=9.1')
   },
 
   // 🛡️ 懂球帝官方接口提取的俱乐部与国家队高清队徽映射（随首屏单流图包并发下发，0 额外请求直出）

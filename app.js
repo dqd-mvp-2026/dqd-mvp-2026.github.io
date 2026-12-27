@@ -39,7 +39,7 @@
 
   // 单流极速首屏图包加载器（利用新加坡 Cloudflare CDN 320KB/s 单流吞吐一次性拉完首屏全部 12 张图，彻底规避 12 次独立慢启动握手）
   const TRANSPARENT_1PX = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-  const SUPA_CDN_PACK_BASE = 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v6';
+  const SUPA_CDN_PACK_BASE = 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9';
   let fastPackFailed = false;
   let rankAvaPackRequested = false;
 
@@ -107,8 +107,8 @@
     if (window.__MVP_FAST_IMGS && window.__MVP_FAST_IMGS['ava:yamal']) return;
     rankAvaPackRequested = true;
     const isLocalHost = (window.location.protocol === 'file:' || !window.location.hostname || /^(localhost|127\.0\.0\.1|10\.|192\.168\.)/.test(window.location.hostname || ''));
-    const primary = isLocalHost ? './assets/rank-avatars.js?v=6.0' : `${SUPA_CDN_PACK_BASE}/rank-avatars.js`;
-    const fallback = './assets/rank-avatars.js?v=6.0';
+    const primary = isLocalHost ? './assets/rank-avatars.js?v=9.1' : `${SUPA_CDN_PACK_BASE}/rank-avatars-v91.js`;
+    const fallback = './assets/rank-avatars.js?v=9.1';
     loadScriptWithFallback(primary, fallback, () => {
       document.querySelectorAll('img[data-fallback-src]').forEach((img) => {
         if (img.src === TRANSPARENT_1PX && img.dataset.fallbackSrc) {
@@ -126,8 +126,8 @@
       return;
     }
     const isLocalHost = (window.location.protocol === 'file:' || !window.location.hostname || /^(localhost|127\.0\.0\.1|10\.|192\.168\.)/.test(window.location.hostname || ''));
-    const primary = isLocalHost ? './assets/first-screen-imgs.js?v=8.1' : `${SUPA_CDN_PACK_BASE}/first-screen-imgs-v81.js`;
-    const fallback = './assets/first-screen-imgs.js?v=8.1';
+    const primary = isLocalHost ? './assets/first-screen-imgs.js?v=9.1' : `${SUPA_CDN_PACK_BASE}/first-screen-imgs-v91.js`;
+    const fallback = './assets/first-screen-imgs.js?v=9.1';
     loadScriptWithFallback(primary, fallback, () => {
       fastPackFailed = true;
       document.querySelectorAll('img[data-fallback-src]').forEach((img) => {
@@ -1129,12 +1129,8 @@
           (DATA.playerCleanPhotos && DATA.playerCleanPhotos[candidate.id]) || rawPhotoUrl;
         const fastAva = window.__MVP_FAST_IMGS && window.__MVP_FAST_IMGS[`ava:${candidate.id}`];
         const avaSrc = fastAva || (fastPackFailed ? rawCleanUrl : TRANSPARENT_1PX);
-        const focus = (DATA.playerAvatarFocus && DATA.playerAvatarFocus[candidate.id]) || {
-          pos: '50% 26%',
-          scale: 1.75
-        };
         ensureRankAvatarsPackLoaded();
-        return `<img src="${escapeHTML(avaSrc)}" data-fast-key="ava:${escapeHTML(candidate.id)}" data-fallback-src="${escapeHTML(rawCleanUrl)}" alt="${escapeHTML(candidate.name)}" class="pcard-real-img is-poster-art" style="object-position:${focus.pos};transform:scale(${focus.scale});transform-origin:${focus.pos};" decoding="async" />`;
+        return `<img src="${escapeHTML(avaSrc)}" data-fast-key="ava:${escapeHTML(candidate.id)}" data-fallback-src="${escapeHTML(rawCleanUrl)}" alt="${escapeHTML(candidate.name)}" class="pcard-real-img is-poster-art" style="object-position:center center;" decoding="async" />`;
       }
       const fastCard = window.__MVP_FAST_IMGS && window.__MVP_FAST_IMGS[`card:${candidate.id}`];
       const cardSrc = fastCard || (fastPackFailed ? rawPhotoUrl : TRANSPARENT_1PX);
