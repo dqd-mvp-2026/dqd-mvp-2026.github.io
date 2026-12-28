@@ -68,6 +68,33 @@ window.MVP_DATA = {
     upamecano: __cdnUrl('./assets/players_orig_sm/upamecano.jpg?v=9.1')
   },
 
+  // 👑 年度最佳球员结算盛典与加冕海报专用 520×600 高清透明半身抠像
+  playerCutouts: {
+    yamal: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/cutouts/yamal.png',
+    kane: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/cutouts/kane.png',
+    rodri: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/cutouts/rodri.png',
+    messi: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/cutouts/messi.png',
+    haaland: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/cutouts/haaland.png',
+    bellingham: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/cutouts/bellingham.png',
+    dembele: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/cutouts/dembele.png',
+    olise: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/cutouts/olise.png',
+    rice: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/cutouts/rice.png',
+    upamecano: 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/cutouts/upamecano.png'
+  },
+
+  playerCutoutFallbacks: {
+    yamal: __cdnUrl('./assets/cutouts/yamal.png?v=9.8'),
+    kane: __cdnUrl('./assets/cutouts/kane.png?v=9.8'),
+    rodri: __cdnUrl('./assets/cutouts/rodri.png?v=9.8'),
+    messi: __cdnUrl('./assets/cutouts/messi.png?v=9.8'),
+    haaland: __cdnUrl('./assets/cutouts/haaland.png?v=9.8'),
+    bellingham: __cdnUrl('./assets/cutouts/bellingham.png?v=9.8'),
+    dembele: __cdnUrl('./assets/cutouts/dembele.png?v=9.8'),
+    olise: __cdnUrl('./assets/cutouts/olise.png?v=9.8'),
+    rice: __cdnUrl('./assets/cutouts/rice.png?v=9.8'),
+    upamecano: __cdnUrl('./assets/cutouts/upamecano.png?v=9.8')
+  },
+
   // 🛡️ 懂球帝官方接口提取的俱乐部与国家队高清队徽映射（随首屏单流图包并发下发，0 额外请求直出）
   teamLogos: {
       "巴塞罗那": {

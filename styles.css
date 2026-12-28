@@ -2514,7 +2514,7 @@ html[data-theme="dark"] .dp-team-crest.is-nation {
   background: var(--dp-alert-dim);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
-  z-index: 100;
+  z-index: 130;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2846,6 +2846,10 @@ html[data-theme="dark"] .dp-team-crest.is-nation {
   user-select: auto;
 }
 
+.poster-canvas.is-coronation {
+  aspect-ratio: 720 / 1040;
+}
+
 .pcard-hd-preview-img {
   width: 100%;
   max-width: 308px;
@@ -2922,6 +2926,568 @@ html[data-theme="dark"] .dp-team-crest.is-nation {
   max-width: 310px;
   text-align: center;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+/* ==================== 13. 年度最佳球员（MVP）全屏加冕结算画面 & 常驻重开入口 ==================== */
+.dp-finale-reopen-bar {
+  margin: 0 12px 10px;
+  padding: 10px 12px;
+  background:
+    linear-gradient(90deg, rgba(var(--dp-gold-rgb), 0.22) 0%, rgba(25, 22, 16, 0.88) 60%, rgba(var(--dp-gold-rgb), 0.14) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.dp-finale-reopen-bar:active {
+  opacity: 0.90;
+}
+
+.dp-frb-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dp-frb-ava {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--dp-color1);
+  overflow: hidden;
+  background: #1B1D24;
+  flex-shrink: 0;
+}
+
+.dp-frb-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dp-frb-kicker {
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 600;
+  color: var(--dp-color1);
+  letter-spacing: 0.3px;
+}
+
+.dp-frb-title {
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 700;
+  color: #FAFAFB;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dp-frb-title .din-num {
+  color: var(--dp-gold-bright);
+  margin-left: 5px;
+}
+
+.dp-frb-btn {
+  height: 30px;
+  padding: 0 11px;
+  background: var(--dp-color1);
+  color: var(--dp-gold-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  border: none;
+  border-radius: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+#countdownTimer.is-clickable {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dp-finale-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background-color: #090A0E;
+  background-image:
+    radial-gradient(95% 42% at 50% 14%, rgba(var(--dp-gold-rgb), 0.26) 0%, rgba(var(--dp-gold-rgb), 0.05) 56%, transparent 80%),
+    linear-gradient(180deg, rgba(9, 10, 14, 0.42) 0%, rgba(9, 10, 14, 0.78) 52%, rgba(8, 9, 12, 0.95) 100%),
+    url("https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/black-gold-silk-scroll-v90.jpg");
+  background-size: 100% auto, 100% 100%, cover;
+  background-position: top center, top center, center top;
+  animation: dpFinaleFadeIn 0.26s ease-out;
+}
+
+@keyframes dpFinaleFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dp-finale-shell {
+  width: 100%;
+  max-width: 460px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: max(14px, env(safe-area-inset-top, 0px)) 16px max(22px, env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+}
+
+.dp-finale-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.dp-finale-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.dp-finale-lock-tag {
+  height: 20px;
+  padding: 0 7px;
+  background: rgba(var(--dp-gold-rgb), 0.18);
+  color: var(--dp-gold-bright);
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  letter-spacing: 0.4px;
+}
+
+.dp-finale-close {
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.10);
+  color: #EAEAEA;
+  border: none;
+  border-radius: 0;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dp-finale-close:active {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.dp-finale-hero {
+  position: relative;
+  text-align: center;
+  padding-top: 2px;
+  margin-bottom: 14px;
+}
+
+.dp-finale-crown-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--dp-color1);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.dp-finale-headline {
+  margin-top: 4px;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  background: linear-gradient(180deg, #FFF7E0 0%, #E7AD52 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dp-finale-stage {
+  position: relative;
+  height: 242px;
+  margin-top: 4px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.dp-finale-halo {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 280px;
+  height: 280px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(var(--dp-gold-rgb), 0.34) 0%, rgba(var(--dp-gold-rgb), 0.08) 52%, transparent 74%);
+  pointer-events: none;
+}
+
+.dp-finale-laurel-svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 246px;
+  height: 246px;
+  transform: translate(-50%, -48%);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.dp-finale-num-wm {
+  position: absolute;
+  right: 12%;
+  top: 10px;
+  font-size: 108px;
+  line-height: 1;
+  font-weight: 700;
+  color: rgba(var(--dp-gold-rgb), 0.13);
+  pointer-events: none;
+  user-select: none;
+}
+
+.dp-finale-cutout {
+  position: relative;
+  z-index: 2;
+  height: 238px;
+  width: auto;
+  max-width: 86%;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+  filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.65));
+}
+
+.dp-finale-identity {
+  position: relative;
+  z-index: 3;
+  margin-top: -8px;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.dp-finale-name-row {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dp-finale-winner-name {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 800;
+  color: #FAFAFB;
+}
+
+.dp-finale-winner-num {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--dp-color1);
+}
+
+.dp-finale-winner-team {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #D5CFC2;
+}
+
+.dp-finale-kpi-strip {
+  width: 100%;
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.dp-finale-kpi-cell {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.dp-finale-kpi-val {
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--dp-gold-bright);
+}
+
+.dp-finale-kpi-lbl {
+  font-size: 11px;
+  line-height: 14px;
+  color: #A8A49C;
+}
+
+.dp-finale-card {
+  background: rgba(19, 22, 30, 0.78);
+  padding: 13px 14px;
+  margin-bottom: 10px;
+}
+
+.dp-finale-score-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 11px;
+  margin-bottom: 11px;
+  background-image: linear-gradient(90deg, rgba(var(--dp-gold-rgb), 0.25), rgba(255, 255, 255, 0.05));
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: bottom left;
+}
+
+.dp-finale-score-title {
+  font-size: 14px;
+  line-height: 19px;
+  font-weight: 700;
+  color: #FAFAFB;
+}
+
+.dp-finale-score-sub {
+  margin-top: 3px;
+  font-size: 11.5px;
+  line-height: 15px;
+  color: #A8A49C;
+}
+
+.dp-finale-total-pct {
+  font-size: 32px;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--dp-color1);
+  flex-shrink: 0;
+}
+
+.dp-finale-dim-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dp-finale-dim-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 17px;
+  margin-bottom: 5px;
+}
+
+.dp-finale-dim-name {
+  color: #EAE6DD;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dp-finale-dim-w {
+  padding: 1px 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: rgba(var(--dp-gold-rgb), 0.16);
+  color: var(--dp-color1);
+}
+
+.dp-finale-dim-val {
+  color: #CFCAC0;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.dp-finale-dim-val b {
+  color: #FAFAFB;
+  font-weight: 700;
+}
+
+.dp-finale-dim-contrib {
+  color: var(--dp-gold-bright);
+  font-weight: 700;
+  margin-left: 6px;
+}
+
+.dp-finale-bar-track {
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.dp-finale-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #B8802B 0%, #E7AD52 60%, #F8DF8A 100%);
+}
+
+.dp-finale-podium-foot {
+  margin-top: 11px;
+  padding-top: 9px;
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03));
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: top left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #A8A49C;
+}
+
+.dp-finale-podium-foot b {
+  color: #E5E1D8;
+  font-weight: 600;
+}
+
+.dp-finale-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.dp-finale-sec-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #FAFAFB;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dp-finale-more-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 12px;
+  color: var(--dp-color1);
+  font-weight: 600;
+}
+
+.dp-finale-trophy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.dp-finale-honor-item {
+  min-height: 42px;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.045);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dp-finale-honor-item.has-cup {
+  background: linear-gradient(90deg, rgba(var(--dp-gold-rgb), 0.18) 0%, rgba(var(--dp-gold-rgb), 0.05) 100%);
+}
+
+.dp-finale-honor-txt {
+  font-size: 12.5px;
+  line-height: 16px;
+  font-weight: 600;
+  color: #F2EFE9;
+  text-align: left;
+  min-width: 0;
+}
+
+.dp-finale-honor-item.has-cup .dp-finale-honor-txt {
+  color: var(--dp-gold-bright);
+}
+
+.dp-finale-cup-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+.dp-finale-actions {
+  margin-top: auto;
+  padding-top: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 10px;
+}
+
+.dp-finale-btn-ghost {
+  height: 44px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #F2EFE9;
+  border: none;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dp-finale-btn-ghost:active {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.dp-finale-btn-gold {
+  height: 44px;
+  background: var(--dp-color1);
+  color: var(--dp-gold-ink);
+  border: none;
+  border-radius: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.dp-finale-btn-gold:active {
+  opacity: 0.90;
+}
+
+@media (max-width: 360px) {
+  .dp-finale-trophy-grid {
+    grid-template-columns: 1fr;
+  }
+  .dp-finale-winner-name {
+    font-size: 24px;
+  }
+  .dp-finale-total-pct {
+    font-size: 28px;
+  }
 }
 
 /* 窄屏下保留长姓名和完整数据 */

@@ -259,10 +259,26 @@
   const systemPrefersDark =
     typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches;
 
+  const __INIT_QUERY__ = (() => {
+    try {
+      return new URLSearchParams(window.location.search || '');
+    } catch (_) {
+      return new URLSearchParams();
+    }
+  })();
+  const IS_FINALE_PREVIEW =
+    __INIT_QUERY__.get('finale') === '1' ||
+    __INIT_QUERY__.get('stage') === 'finale' ||
+    __INIT_QUERY__.get('settlement') === '1';
+  const PREVIEW_WINNER_ID =
+    IS_FINALE_PREVIEW && __INIT_QUERY__.get('winner')
+      ? __INIT_QUERY__.get('winner').trim().toLowerCase()
+      : '';
+
   const state = {
     theme: 'dark',
     activePage: initialPage,
-    stage: IS_PROD_VIEW ? 'voting' : saved.stage || 'voting',
+    stage: IS_FINALE_PREVIEW ? 'finale' : IS_PROD_VIEW ? 'voting' : saved.stage || 'voting',
     env: IS_IN_DQD_APP ? 'app_guest' : 'app_logged', // 'app_logged' | 'app_guest' | 'wechat'
     dqdAuth: {
       inApp: IS_IN_DQD_APP,
@@ -329,7 +345,7 @@
         STORAGE_KEY,
         JSON.stringify({
           theme: state.theme,
-          stage: state.stage,
+          stage: IS_FINALE_PREVIEW ? saved.stage || 'voting' : state.stage,
           votesById: state.votesById,
           participantCount: state.participantCount,
           myReviewerNo: state.myReviewerNo,
@@ -535,6 +551,7 @@
     try {
       const u = new URL(window.location.href);
       u.pathname = u.pathname.replace(/\/(index|bottom-nav)\.html$/, '/mvp.html');
+      ['finale', 'stage', 'settlement', 'winner', 'picks', '_cb'].forEach((k) => u.searchParams.delete(k));
       u.hash = '';
       shareUrl = u.toString();
     } catch (_) {}
@@ -599,7 +616,7 @@
       if (typeof parsed.participantCount === 'number') {
         state.participantCount = parsed.participantCount;
       }
-      if (typeof parsed.votingClosed === 'boolean') {
+      if (typeof parsed.votingClosed === 'boolean' && !IS_FINALE_PREVIEW) {
         state.stage = parsed.votingClosed ? 'finale' : 'voting';
       }
       if (parsed.dynamicConfig) {
@@ -618,8 +635,13 @@
         : state.votesById;
     const nextParticipants =
       typeof data.participantCount === 'number' ? data.participantCount : state.participantCount;
-    const nextStage =
-      typeof data.votingClosed === 'boolean' ? (data.votingClosed ? 'finale' : 'voting') : state.stage;
+    const nextStage = IS_FINALE_PREVIEW
+      ? 'finale'
+      : typeof data.votingClosed === 'boolean'
+      ? data.votingClosed
+        ? 'finale'
+        : 'voting'
+      : state.stage;
     const nextVotedIds = Array.isArray(data.votedIds) ? data.votedIds : state.votedIds;
     const nextReviewerNo = 'myReviewerNo' in data ? data.myReviewerNo : state.myReviewerNo;
 
@@ -652,6 +674,10 @@
     persistState();
     renderAll();
     updateCountdown();
+    if (state.stage === 'finale') {
+      maybeAutoOpenFinaleOverlay();
+      refreshOpenFinaleOverlayIfAny();
+    }
   }
 
   async function syncVoteStateFromServer() {
@@ -1858,7 +1884,7 @@
     if (isFinale) {
       submitBtn.disabled = false;
       submitBtn.classList.add('poster-mode');
-      mainTxt.textContent = '查看MVP加冕海报';
+      mainTxt.textContent = '查看最佳球员结算';
       return;
     }
 
@@ -1882,6 +1908,7 @@
     applyTheme();
     recomputeStandings();
     renderHeaderAndBadges();
+    renderFinaleReopenBanner();
     renderCandidateGrid();
     renderDanmaku();
     if (state.activePage === 'rank') {
@@ -1889,6 +1916,7 @@
     }
     renderFloatingDock();
     switchPage(state.activePage, false);
+    refreshOpenFinaleOverlayIfAny();
   }
 
   /* ==================== 投票与分享动作 ==================== */
@@ -1928,6 +1956,10 @@
   }
 
   function handleBallotSubmitClick() {
+    if (state.stage === 'finale') {
+      openFinaleSettlementOverlay();
+      return;
+    }
     if (hasVotedOnce()) {
       openPosterModal([], 'invite');
       return;
@@ -2095,7 +2127,8 @@
     }
     modalBody.onclick = null;
     modalBody.innerHTML = '';
-    document.body.style.overflow = '';
+    const finEl = document.getElementById('finaleOverlay');
+    document.body.style.overflow = finEl && !finEl.classList.contains('hidden') ? 'hidden' : '';
   }
 
   function openPlayerHonorsModal(candidateId) {
@@ -2977,24 +3010,714 @@
     }
   }
 
+  /* ==================== 2026 足坛年度最佳球员（MVP）全屏加冕结算画面 & 加冕海报 ==================== */
+  let finaleAutoOpenedOnce = false;
+  let lastRenderedFinaleSig = '';
+
+  function getFinaleTopThree() {
+    const list = (state.standings && state.standings.candidates) || [];
+    if (!list.length) return { winner: null, runnerUp: null, third: null };
+    if (PREVIEW_WINNER_ID) {
+      const custom = list.find((c) => c.id === PREVIEW_WINNER_ID);
+      if (custom) {
+        const rest = list.filter((c) => c.id !== custom.id);
+        return { winner: custom, runnerUp: rest[0] || null, third: rest[1] || null };
+      }
+    }
+    return { winner: list[0] || null, runnerUp: list[1] || null, third: list[2] || null };
+  }
+
+  function getPlayerCutoutSrc(candidate, forCanvas = false) {
+    if (!candidate) return '';
+    if (window.location.protocol === 'file:' && window.__MVP_FAST_IMGS && window.__MVP_FAST_IMGS[`cutout:${candidate.id}`]) {
+      return window.__MVP_FAST_IMGS[`cutout:${candidate.id}`];
+    }
+    const isLocalEnv =
+      window.location.protocol === 'file:' ||
+      !window.location.hostname ||
+      /^(localhost|127\.0\.0\.1|10\.|192\.168\.)/.test(window.location.hostname || '');
+    const localUrl =
+      (DATA.playerCutoutFallbacks && DATA.playerCutoutFallbacks[candidate.id]) ||
+      `./assets/cutouts/${candidate.id}.png?v=9.8`;
+    const cdnUrl = DATA.playerCutouts && DATA.playerCutouts[candidate.id];
+    if (isLocalEnv) return localUrl;
+    return cdnUrl || localUrl;
+  }
+
+  function getPlayerCutoutFallbackSrc(candidate) {
+    if (!candidate) return '';
+    return (
+      (DATA.playerCutoutFallbacks && DATA.playerCutoutFallbacks[candidate.id]) ||
+      `./assets/cutouts/${candidate.id}.png?v=9.8`
+    );
+  }
+
+  function renderFinaleReopenBanner() {
+    const navEl = document.getElementById('pageNavTabs');
+    if (!navEl) return;
+    let barEl = document.getElementById('finaleReopenBar');
+
+    if (state.stage !== 'finale') {
+      if (barEl) barEl.classList.add('hidden');
+      return;
+    }
+
+    const { winner } = getFinaleTopThree();
+    if (!winner) return;
+
+    if (!barEl) {
+      barEl = document.createElement('div');
+      barEl.id = 'finaleReopenBar';
+      barEl.className = 'dp-finale-reopen-bar';
+      barEl.setAttribute('role', 'button');
+      barEl.setAttribute('tabindex', '0');
+      navEl.insertAdjacentElement('afterend', barEl);
+      barEl.addEventListener('click', () => openFinaleSettlementOverlay());
+      barEl.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          openFinaleSettlementOverlay();
+        }
+      });
+    }
+
+    const sig = `${winner.id}:${winner.activeDisplayScore.toFixed(2)}`;
+    if (barEl.dataset.sig !== sig) {
+      barEl.dataset.sig = sig;
+      barEl.innerHTML = `
+        <div class="dp-frb-left">
+          <div class="dp-frb-ava">${renderPlayerBust(winner, 'list')}</div>
+          <div class="dp-frb-meta">
+            <span class="dp-frb-kicker">👑 2026 足坛年度最佳球员 · 已定榜</span>
+            <span class="dp-frb-title">${escapeHTML(winner.name)}<b class="din-num">${winner.activeDisplayScore.toFixed(2)}%</b></span>
+          </div>
+        </div>
+        <span class="dp-frb-btn">结算画面 <span aria-hidden="true">›</span></span>
+      `;
+      hydrateFastPackImages();
+    }
+    barEl.classList.remove('hidden');
+  }
+
+  function buildFinaleOverlayHTML(winner, runnerUp, third) {
+    const ah = winner.annualHonors || {};
+    const ss = winner.seasonStats || {};
+    const teamLabel = ah.teamLabel || `${winner.club} / ${winner.nation}`;
+    const brandSrc =
+      (window.__MVP_FAST_IMGS && window.__MVP_FAST_IMGS.logo_white) ||
+      resolveAssetUrl('./assets/brand/dqd-logo-white.png');
+    const cutoutPrimary = getPlayerCutoutSrc(winner, false);
+    const cutoutFallback = getPlayerCutoutFallbackSrc(winner);
+
+    const isDf = winner.position === 'DF';
+    const clubSplit = (winner.annualSplit && winner.annualSplit.club) || {};
+    const kpis = [
+      { val: `${ss.apps || 0}场`, lbl: '全年出场' },
+      isDf
+        ? { val: `${(clubSplit.passAccuracy || 90).toFixed(1)}%`, lbl: '传球成功率' }
+        : { val: `${ss.goals != null ? ss.goals : 0}球`, lbl: '全年进球' },
+      isDf
+        ? { val: `${(clubSplit.clearancesPerGame || 2.8).toFixed(2)}`, lbl: '场均解围' }
+        : { val: `${ss.assists != null ? ss.assists : 0}助`, lbl: '全年助攻' },
+      { val: ss.extraValue || 'NO.1', lbl: ss.extraLabel || '综合排名' }
+    ];
+
+    const maxDimRef = Math.max(28, winner.sharesPct.fan, winner.sharesPct.official, winner.sharesPct.dqd);
+    const dims = [
+      {
+        name: '球迷票数',
+        weight: '50%',
+        metric: `${formatNumber(winner.metrics.votes)} 票`,
+        share: `${winner.sharesPct.fan.toFixed(1)}%`,
+        contrib: `+${winner.contributions.fanVote.toFixed(2)}%`,
+        pct: Math.min(100, Math.max(16, (winner.sharesPct.fan / maxDimRef) * 100))
+      },
+      {
+        name: '官方均分',
+        weight: '25%',
+        metric: `${winner.metrics.officialWeighted.toFixed(2)} 分`,
+        share: `${winner.sharesPct.official.toFixed(1)}%`,
+        contrib: `+${winner.contributions.officialRating.toFixed(2)}%`,
+        pct: Math.min(100, Math.max(16, (winner.sharesPct.official / maxDimRef) * 100))
+      },
+      {
+        name: 'D站球迷均分',
+        weight: '25%',
+        metric: `${winner.metrics.dqdTrimmed.toFixed(2)} 分`,
+        share: `${winner.sharesPct.dqd.toFixed(1)}%`,
+        contrib: `+${winner.contributions.dqdRating.toFixed(2)}%`,
+        pct: Math.min(100, Math.max(16, (winner.sharesPct.dqd / maxDimRef) * 100))
+      }
+    ];
+
+    const isChampItem = (t) => t.includes('冠军') && !t.includes('亚军');
+    const rawHonors = [
+      ...(ah.personal || []),
+      ...(ah.team || []).filter((t) => isChampItem(t)),
+      ...(ah.team || []).filter((t) => !isChampItem(t))
+    ];
+    const withTrophy = [];
+    const withoutTrophy = [];
+    rawHonors.forEach((item) => {
+      const cup = resolveHonorTrophyUrl(item);
+      if (cup) withTrophy.push({ title: item, cup });
+      else if (isChampItem(item) || (ah.personal || []).includes(item)) withoutTrophy.push({ title: item, cup: '' });
+    });
+    const displayHonors = [...withTrophy, ...withoutTrophy].slice(0, 8);
+
+    const honorsGridHTML = displayHonors
+      .map(
+        (h) => `
+          <div class="dp-finale-honor-item ${h.cup ? 'has-cup' : ''}">
+            <span class="dp-finale-honor-txt">${escapeHTML(h.title)}</span>
+            ${h.cup ? `<img src="${escapeHTML(h.cup)}" alt="${escapeHTML(h.title)}" class="dp-finale-cup-img" decoding="async" />` : ''}
+          </div>
+        `
+      )
+      .join('');
+
+    return `
+      <div class="dp-finale-shell">
+        <div class="dp-finale-topbar">
+          <div class="dp-finale-brand">
+            <img src="${escapeHTML(brandSrc)}" alt="懂球帝" class="dp-official-logo" width="86" height="22" />
+            <span class="dp-finale-lock-tag">最终结算定榜</span>
+          </div>
+          <button type="button" class="dp-finale-close" data-finale-close aria-label="关闭结算画面">✕</button>
+        </div>
+
+        <section class="dp-finale-hero">
+          <div class="dp-finale-crown-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3 18h18v2H3v-2zm0-2l2-9 5 4 2-6 2 6 5-4 2 9H3z"/>
+            </svg>
+            <span>DONGQIUDI 2026 ANNUAL MVP</span>
+          </div>
+          <h2 class="dp-finale-headline">2026 足坛年度最佳球员</h2>
+
+          <div class="dp-finale-stage">
+            <div class="dp-finale-halo" aria-hidden="true"></div>
+            <svg class="dp-finale-laurel-svg" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+              <circle cx="120" cy="120" r="102" stroke="#E7AD52" stroke-width="1" stroke-dasharray="4 5" />
+              <circle cx="120" cy="120" r="86" stroke="#E7AD52" stroke-width="0.7" opacity="0.65" />
+              <path d="M52 178 C30 142, 34 86, 72 52" stroke="#E7AD52" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M188 178 C210 142, 206 86, 168 52" stroke="#E7AD52" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span class="dp-finale-num-wm din-num" aria-hidden="true">#${winner.number}</span>
+            <img
+              src="${escapeHTML(cutoutPrimary)}"
+              onerror="this.onerror=null;this.src='${escapeHTML(cutoutFallback)}';"
+              alt="${escapeHTML(winner.name)}"
+              class="dp-finale-cutout"
+              fetchpriority="high"
+            />
+          </div>
+
+          <div class="dp-finale-identity">
+            <div class="dp-finale-name-row">
+              <h3 class="dp-finale-winner-name">${escapeHTML(winner.name)}</h3>
+              <span class="dp-finale-winner-num din-num">#${winner.number}</span>
+            </div>
+            <div class="dp-finale-winner-team">
+              <span>${escapeHTML(winner.positionLabel || getPosShortCn(winner.position))} ·</span>
+              ${renderTeamLogosHTML(teamLabel, 'md')}
+            </div>
+
+            <div class="dp-finale-kpi-strip">
+              ${kpis
+                .map(
+                  (k) => `
+                    <div class="dp-finale-kpi-cell">
+                      <strong class="dp-finale-kpi-val din-num">${escapeHTML(String(k.val))}</strong>
+                      <span class="dp-finale-kpi-lbl">${escapeHTML(k.lbl)}</span>
+                    </div>
+                  `
+                )
+                .join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="dp-finale-card" aria-label="最终综合得分与三维明细">
+          <div class="dp-finale-score-head">
+            <div>
+              <div class="dp-finale-score-title">最终综合得分 · 总榜第 1 名</div>
+              <div class="dp-finale-score-sub">累计 <span class="din-num">${formatNumber(state.participantCount)}</span> 人参与评选 · 数据已锁定</div>
+            </div>
+            <div class="dp-finale-total-pct din-num">${winner.activeDisplayScore.toFixed(2)}%</div>
+          </div>
+
+          <div class="dp-finale-dim-list">
+            ${dims
+              .map(
+                (d) => `
+                  <div class="dp-finale-dim-row">
+                    <div class="dp-finale-dim-top">
+                      <span class="dp-finale-dim-name">${escapeHTML(d.name)}<em class="dp-finale-dim-w din-num">${d.weight}</em></span>
+                      <span class="dp-finale-dim-val">
+                        <b class="din-num">${escapeHTML(d.metric)}</b>（占比 <span class="din-num">${d.share}</span>）
+                        <span class="dp-finale-dim-contrib din-num">${d.contrib}</span>
+                      </span>
+                    </div>
+                    <div class="dp-finale-bar-track">
+                      <div class="dp-finale-bar-fill" style="width:${d.pct.toFixed(1)}%;"></div>
+                    </div>
+                  </div>
+                `
+              )
+              .join('')}
+          </div>
+
+          ${
+            runnerUp && third
+              ? `<div class="dp-finale-podium-foot">
+                  <span>NO.2 <b>${escapeHTML(runnerUp.name)}</b> <span class="din-num">${runnerUp.activeDisplayScore.toFixed(2)}%</span></span>
+                  <span>NO.3 <b>${escapeHTML(third.name)}</b> <span class="din-num">${third.activeDisplayScore.toFixed(2)}%</span></span>
+                </div>`
+              : ''
+          }
+        </section>
+
+        <section class="dp-finale-card" aria-label="全年核心荣誉">
+          <div class="dp-finale-sec-head">
+            <div class="dp-finale-sec-title">
+              <i class="dp-hm-bar gold"></i>
+              <span>2026 全年核心荣誉 · ${escapeHTML(ah.teamTitle || '冠军荣耀')}</span>
+            </div>
+            <button type="button" class="dp-finale-more-btn" data-finale-open-honors="${escapeHTML(winner.id)}">完整数据 ›</button>
+          </div>
+          <div class="dp-finale-trophy-grid">
+            ${honorsGridHTML}
+          </div>
+        </section>
+
+        <div class="dp-finale-actions">
+          <button type="button" class="dp-finale-btn-ghost" data-finale-view-rank>查看完整榜单</button>
+          <button type="button" class="dp-finale-btn-gold" data-finale-save-poster>保存加冕海报</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function ensureFinaleOverlayEl() {
+    let el = document.getElementById('finaleOverlay');
+    if (el) return el;
+    el = document.createElement('div');
+    el.id = 'finaleOverlay';
+    el.className = 'dp-finale-overlay hidden';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.setAttribute('aria-label', '2026足坛年度最佳球员结算画面');
+    document.body.appendChild(el);
+
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('[data-finale-close]')) {
+        closeFinaleSettlementOverlay();
+        return;
+      }
+      const honorsBtn = e.target.closest('[data-finale-open-honors]');
+      if (honorsBtn) {
+        openPlayerHonorsModal(honorsBtn.dataset.finaleOpenHonors);
+        return;
+      }
+      if (e.target.closest('[data-finale-view-rank]')) {
+        closeFinaleSettlementOverlay();
+        state.leaderboardTab = 'overall';
+        renderLeaderboard();
+        switchPage('rank', true);
+        return;
+      }
+      if (e.target.closest('[data-finale-save-poster]')) {
+        const { winner } = getFinaleTopThree();
+        if (winner) openCoronationPosterModal(winner);
+      }
+    });
+    return el;
+  }
+
+  function refreshOpenFinaleOverlayIfAny() {
+    const el = document.getElementById('finaleOverlay');
+    if (!el || el.classList.contains('hidden')) return;
+    if (state.stage !== 'finale') {
+      closeFinaleSettlementOverlay();
+      return;
+    }
+    const { winner, runnerUp, third } = getFinaleTopThree();
+    if (!winner) return;
+    const sig = `${winner.id}:${winner.activeDisplayScore.toFixed(2)}:${winner.metrics.votes}:${state.participantCount}`;
+    if (sig === lastRenderedFinaleSig) return;
+    lastRenderedFinaleSig = sig;
+    const prevScroll = el.scrollTop;
+    el.innerHTML = buildFinaleOverlayHTML(winner, runnerUp, third);
+    el.scrollTop = prevScroll;
+    hydrateFastPackImages();
+  }
+
+  function openFinaleSettlementOverlay() {
+    const { winner, runnerUp, third } = getFinaleTopThree();
+    if (!winner) return;
+    finaleAutoOpenedOnce = true;
+    const el = ensureFinaleOverlayEl();
+    const sig = `${winner.id}:${winner.activeDisplayScore.toFixed(2)}:${winner.metrics.votes}:${state.participantCount}`;
+    if (sig !== lastRenderedFinaleSig || !el.innerHTML) {
+      lastRenderedFinaleSig = sig;
+      el.innerHTML = buildFinaleOverlayHTML(winner, runnerUp, third);
+    }
+    el.classList.remove('hidden');
+    el.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    hydrateFastPackImages();
+  }
+
+  function closeFinaleSettlementOverlay() {
+    const el = document.getElementById('finaleOverlay');
+    if (el) el.classList.add('hidden');
+    if (modalBackdrop.classList.contains('hidden')) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  function maybeAutoOpenFinaleOverlay() {
+    if (finaleAutoOpenedOnce || state.stage !== 'finale') return;
+    openFinaleSettlementOverlay();
+  }
+
+  async function drawCoronationPosterCanvas(canvas, winner) {
+    if (!canvas || !winner) return;
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready.catch(() => {});
+    }
+
+    const brandSrc =
+      (window.__MVP_FAST_IMGS && window.__MVP_FAST_IMGS.logo_white) ||
+      resolveAssetUrl('./assets/brand/dqd-logo-white.png');
+    const isLocalEnv =
+      window.location.protocol === 'file:' ||
+      !window.location.hostname ||
+      /^(localhost|127\.0\.0\.1|10\.|192\.168\.)/.test(window.location.hostname || '');
+    const silkBgSrc =
+      window.location.protocol === 'file:' && window.__MVP_FAST_IMGS && window.__MVP_FAST_IMGS.silk_poster
+        ? window.__MVP_FAST_IMGS.silk_poster
+        : isLocalEnv
+        ? './assets/brand/black-gold-silk-sm.jpg'
+        : 'https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/v9/black-gold-silk-sm-v90.jpg';
+    const cutoutPrimary = getPlayerCutoutSrc(winner, true);
+    const cutoutFallback = getPlayerCutoutFallbackSrc(winner);
+
+    let [brandImg, silkBgImg, cutoutImg] = await Promise.all([
+      loadPosterImage(brandSrc),
+      loadPosterImage(silkBgSrc),
+      loadPosterImage(cutoutPrimary)
+    ]);
+    if (!cutoutImg && cutoutFallback !== cutoutPrimary) {
+      cutoutImg = await loadPosterImage(cutoutFallback);
+    }
+    if (!canvas.isConnected) return;
+
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+    const palette = getComputedStyle(document.documentElement);
+    const accent = palette.getPropertyValue('--dp-color1').trim() || '#E7AD52';
+    const accentRGB = palette.getPropertyValue('--dp-gold-rgb').trim() || '231, 173, 82';
+
+    function fillItalicText(ctx2d, str, x, y, maxW) {
+      ctx2d.save();
+      ctx2d.translate(x, y);
+      ctx2d.transform(1, 0, -0.20, 1, 0, 0);
+      if (typeof maxW === 'number') ctx2d.fillText(str, 0, 0, maxW);
+      else ctx2d.fillText(str, 0, 0);
+      ctx2d.restore();
+    }
+
+    ctx.fillStyle = '#090A0D';
+    ctx.fillRect(0, 0, W, H);
+    if (silkBgImg) {
+      ctx.save();
+      ctx.globalAlpha = 0.98;
+      const iw = silkBgImg.naturalWidth || W;
+      const ih = silkBgImg.naturalHeight || H;
+      const scale = Math.max(W / iw, H / ih);
+      const sw = W / scale;
+      const sh = H / scale;
+      ctx.drawImage(silkBgImg, (iw - sw) / 2, (ih - sh) / 2, sw, sh, 0, 0, W, H);
+      ctx.restore();
+    }
+
+    const halo = ctx.createRadialGradient(W * 0.5, 435, 18, W * 0.5, 435, 310);
+    halo.addColorStop(0, `rgba(${accentRGB}, 0.30)`);
+    halo.addColorStop(0.55, `rgba(${accentRGB}, 0.08)`);
+    halo.addColorStop(1, `rgba(${accentRGB}, 0)`);
+    ctx.fillStyle = halo;
+    ctx.fillRect(0, 150, W, 620);
+
+    // 细金线加冕星环
+    ctx.save();
+    ctx.strokeStyle = `rgba(${accentRGB}, 0.24)`;
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([6, 8]);
+    ctx.beginPath();
+    ctx.arc(W / 2, 430, 195, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = `rgba(${accentRGB}, 0.14)`;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(W / 2, 430, 165, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    // 顶部居中官方 Logo + 正体主标题
+    const logoH = 50;
+    const logoW = Math.round(logoH * (423 / 108));
+    if (brandImg) {
+      ctx.drawImage(brandImg, Math.round((W - logoW) / 2), 40, logoW, logoH);
+    }
+
+    const yearStr = '2026';
+    const titleStr = '足坛年度MVP';
+    ctx.font = '700 64px "D-DIN Exp", sans-serif';
+    const yearW = ctx.measureText(yearStr).width;
+    ctx.font = '800 58px "Source Han Sans SC", "PingFang SC", sans-serif';
+    const titleW = ctx.measureText(titleStr).width;
+    const titleGap = 15;
+    const startX = (W - (yearW + titleGap + titleW)) / 2;
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.50)';
+    ctx.shadowBlur = 12;
+    ctx.shadowOffsetY = 3;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = accent;
+    ctx.font = '700 64px "D-DIN Exp", sans-serif';
+    ctx.fillText(yearStr, startX, 156);
+    ctx.fillStyle = '#F7F7F7';
+    ctx.font = '800 58px "Source Han Sans SC", "PingFang SC", sans-serif';
+    ctx.fillText(titleStr, startX + yearW + titleGap, 156);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = accent;
+    ctx.font = '700 22px "Source Han Sans SC", "PingFang SC", sans-serif';
+    ctx.fillText('✦ 年度最佳球员 · 最终结算加冕 ✦', W / 2, 198);
+    ctx.restore();
+
+    // 球衣号码暗纹 + 冠军透明半身像
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.fillStyle = `rgba(${accentRGB}, 0.13)`;
+    ctx.font = '700 164px "D-DIN Exp", sans-serif';
+    ctx.fillText(`#${winner.number}`, W / 2 + 115, 382);
+    ctx.restore();
+
+    if (cutoutImg) {
+      const cw = 384;
+      const ch = Math.round(cw * (600 / 520)); // 443
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.62)';
+      ctx.shadowBlur = 28;
+      ctx.shadowOffsetY = 10;
+      ctx.drawImage(cutoutImg, Math.round((W - cw) / 2), 210, cw, ch);
+      ctx.restore();
+    }
+
+    // 底部渐隐衬底（无黑框，柔和暗角突出加冕得分）
+    const bottomVig = ctx.createLinearGradient(0, 585, 0, H);
+    bottomVig.addColorStop(0, 'rgba(7, 8, 11, 0)');
+    bottomVig.addColorStop(0.28, 'rgba(7, 8, 11, 0.62)');
+    bottomVig.addColorStop(1, 'rgba(7, 8, 11, 0.88)');
+    ctx.fillStyle = bottomVig;
+    ctx.fillRect(0, 585, W, H - 585);
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+    ctx.shadowBlur = 12;
+    ctx.shadowOffsetY = 3;
+    ctx.textAlign = 'center';
+
+    ctx.fillStyle = '#FAFAFB';
+    ctx.font = '800 52px "Source Han Sans SC", "PingFang SC", sans-serif';
+    ctx.fillText(winner.name, W / 2, 686, W - 80);
+
+    ctx.fillStyle = '#F8DF8A';
+    ctx.font = '700 40px "D-DIN Exp", "PingFang SC", sans-serif';
+    ctx.fillText(`最终综合得分  ${winner.activeDisplayScore.toFixed(2)}%`, W / 2, 742);
+
+    ctx.fillStyle = '#DCD5C7';
+    ctx.font = '500 18.5px "PingFang SC", sans-serif';
+    ctx.fillText(
+      `球迷票 ${formatNumber(winner.metrics.votes)}票 (50%) · 官方均分 ${winner.metrics.officialWeighted.toFixed(2)} (25%) · D站均分 ${winner.metrics.dqdTrimmed.toFixed(2)} (25%)`,
+      W / 2,
+      784,
+      W - 72
+    );
+
+    const ah = winner.annualHonors || {};
+    const isChamp = (t) => t.includes('冠军') && !t.includes('亚军');
+    const topHonors = [...(ah.personal || []).slice(0, 2), ...(ah.team || []).filter(isChamp).slice(0, 2)].slice(0, 3);
+    if (topHonors.length) {
+      ctx.fillStyle = accent;
+      ctx.font = '600 19px "PingFang SC", sans-serif';
+      ctx.fillText(topHonors.join(' · '), W / 2, 822, W - 84);
+    }
+    ctx.restore();
+
+    // 底部斜体白字口号 + 二维码
+    const qrSize = 122;
+    const qrX = W - 52 - qrSize;
+    const qrY = 874;
+    const textX = 52;
+    const maxLeftTextW = qrX - textX - 24;
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+    ctx.shadowBlur = 12;
+    ctx.shadowOffsetY = 3;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#F7F7F7';
+    ctx.font = '700 33px "Source Han Sans SC", "PingFang SC", sans-serif';
+    fillItalicText(ctx, '上懂球帝，见证年度MVP加冕', textX, qrY + qrSize / 2 + 2, maxLeftTextW);
+    ctx.restore();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(qrX, qrY, qrSize, qrSize);
+    const qrTargetUrl =
+      (state.dynamicConfig && state.dynamicConfig.posterQrUrl && state.dynamicConfig.posterQrUrl.trim()) ||
+      buildCleanVotingShareUrl();
+    if (window.MVP_QR && typeof window.MVP_QR.encode === 'function') {
+      const qr = window.MVP_QR.encode(qrTargetUrl);
+      const quiet = 3;
+      const totalModules = qr.size + quiet * 2;
+      const cell = qrSize / totalModules;
+      ctx.fillStyle = '#0C1014';
+      for (let r = 0; r < qr.size; r++) {
+        for (let c = 0; c < qr.size; c++) {
+          if (qr.modules[r][c]) {
+            ctx.fillRect(
+              qrX + (c + quiet) * cell,
+              qrY + (r + quiet) * cell,
+              Math.ceil(cell * 100) / 100 + 0.08,
+              Math.ceil(cell * 100) / 100 + 0.08
+            );
+          }
+        }
+      }
+    }
+  }
+
+  async function openCoronationPosterModal(winner) {
+    if (!winner) return;
+    openModal(`
+      <h3 class="modal-title" style="margin-bottom:4px;">年度最佳球员加冕海报</h3>
+      <p class="modal-subtitle">长按海报可保存至手机相册，或点击下方按钮分享定榜链接</p>
+      <div class="poster-preview-wrap">
+        <canvas id="mvpCoronationCanvas" class="poster-canvas is-coronation" width="720" height="1040"></canvas>
+        <img id="mvpCoronationImg" class="poster-canvas is-coronation hidden" alt="${escapeHTML(winner.name)}2026年度MVP加冕海报" />
+        <button type="button" class="modal-primary-btn" id="btnShareCoronationLink">分享加冕结果链接</button>
+      </div>
+    `);
+
+    const canvas = document.getElementById('mvpCoronationCanvas');
+    const imgEl = document.getElementById('mvpCoronationImg');
+    await drawCoronationPosterCanvas(canvas, winner);
+
+    try {
+      if (canvas && canvas.isConnected) {
+        const url = canvas.toDataURL('image/png');
+        if (imgEl && url) {
+          imgEl.src = url;
+          imgEl.classList.remove('hidden');
+          canvas.classList.add('hidden');
+        }
+      }
+    } catch (_) {}
+
+    const shareBtn = document.getElementById('btnShareCoronationLink');
+    if (shareBtn) {
+      shareBtn.addEventListener('click', async () => {
+        const shareUrl = buildCleanVotingShareUrl();
+        const shareTitle = '2026赛季懂球帝足坛年度MVP揭晓';
+        const shareDesc = `${winner.name}以 ${winner.activeDisplayScore.toFixed(2)}% 综合得分加冕 2026 足坛年度最佳球员！`;
+        const copyPayload = `${shareTitle}｜${shareDesc} ${shareUrl}`;
+
+        if (
+          IS_IN_DQD_APP &&
+          window.WebViewJavascriptBridge &&
+          typeof window.WebViewJavascriptBridge.callHandler === 'function'
+        ) {
+          try {
+            const iconUrl = new URL(resolveAssetUrl('./assets/brand/dqd-icon.png'), shareUrl).toString();
+            window.WebViewJavascriptBridge.callHandler('share', {
+              title: shareTitle,
+              content: shareDesc,
+              url: shareUrl,
+              image_url: iconUrl
+            });
+            return;
+          } catch (_) {}
+        }
+
+        if (IS_MOBILE_TOUCH && typeof navigator.share === 'function') {
+          try {
+            await navigator.share({ title: shareTitle, text: shareDesc, url: shareUrl });
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+
+        let copied = false;
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(copyPayload);
+            copied = true;
+          } catch (_) {}
+        }
+        if (!copied) {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = copyPayload;
+            ta.setAttribute('readonly', 'readonly');
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            copied = document.execCommand('copy');
+            document.body.removeChild(ta);
+          } catch (_) {}
+        }
+        showToast(copied ? '加冕结果链接已复制，快去分享吧' : `请复制链接分享：${shareUrl}`);
+      });
+    }
+  }
+
   /* ==================== 顶部评选阶段徽记刷新 ==================== */
   function updateCountdown() {
     const timerEl = document.getElementById('countdownTimer');
     const divEl = document.getElementById('heroFinaleDivider');
     if (!timerEl) return;
 
+    if (!timerEl.dataset.finaleClickBound) {
+      timerEl.dataset.finaleClickBound = '1';
+      timerEl.addEventListener('click', () => {
+        if (state.stage === 'finale') openFinaleSettlementOverlay();
+      });
+    }
+
     if (state.stage === 'finale') {
-      const winner = state.standings ? state.standings.candidates[0] : null;
+      const { winner } = getFinaleTopThree();
       timerEl.textContent = winner
         ? `👑 ${winner.name} (${winner.activeDisplayScore.toFixed(2)}%) 加冕`
         : '👑 已揭晓';
       timerEl.classList.remove('hidden');
+      timerEl.classList.add('is-clickable');
       if (divEl) divEl.classList.remove('hidden');
       return;
     }
 
     timerEl.textContent = '';
     timerEl.classList.add('hidden');
+    timerEl.classList.remove('is-clickable');
     if (divEl) divEl.classList.add('hidden');
   }
 
@@ -3044,6 +3767,7 @@
     if (btnStageVoting) {
       btnStageVoting.addEventListener('click', () => {
         state.stage = 'voting';
+        closeFinaleSettlementOverlay();
         persistState();
         renderAll();
         updateCountdown();
@@ -3058,7 +3782,7 @@
         persistState();
         renderAll();
         updateCountdown();
-        showToast('已切换至：投票已截止（最终MVP结果加冕）');
+        openFinaleSettlementOverlay();
       });
     }
 
@@ -3488,8 +4212,18 @@
   updateCountdown();
 
   // 启动服务端真实票数同步（在 github.io 上先秒拉最新隧道地址规避 10 分钟静态缓存）+ 5秒高频实时轮询
+  const initialFinaleFallbackTimer = setTimeout(() => {
+    if (state.stage === 'finale') {
+      maybeAutoOpenFinaleOverlay();
+    }
+  }, 750);
   refreshLiveApiBaseFromRepo().finally(() => {
-    syncVoteStateFromServer();
+    syncVoteStateFromServer().finally(() => {
+      clearTimeout(initialFinaleFallbackTimer);
+      if (state.stage === 'finale') {
+        maybeAutoOpenFinaleOverlay();
+      }
+    });
   });
   setInterval(() => {
     if (!document.hidden) {
