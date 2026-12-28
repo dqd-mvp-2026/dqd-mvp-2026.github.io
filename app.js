@@ -2150,26 +2150,28 @@
         <button type="button" class="dp-hm-tab" data-hm-tab="honors" role="tab" aria-selected="false">全年荣誉</button>
       </div>
 
-      <div class="dp-hm-pane" data-hm-pane="club">
-        ${renderSingleScopeStatsHTML(c, 'club')}
-      </div>
-
-      <div class="dp-hm-pane hidden" data-hm-pane="nt">
-        ${renderSingleScopeStatsHTML(c, 'nt')}
-      </div>
-
-      <div class="dp-hm-pane hidden" data-hm-pane="honors">
-        <div class="dp-hm-sec">
-          <div class="dp-hm-sec-title"><i class="dp-hm-bar gold"></i><span>${escapeHTML(ah.teamTitle)}</span></div>
-          <div class="dp-hm-list">
-            ${renderHonorRows(sortedTeam, 'team')}
-          </div>
+      <div class="dp-hm-panes">
+        <div class="dp-hm-pane" data-hm-pane="club">
+          ${renderSingleScopeStatsHTML(c, 'club')}
         </div>
 
-        <div class="dp-hm-sec">
-          <div class="dp-hm-sec-title"><i class="dp-hm-bar green"></i><span>个人荣誉</span></div>
-          <div class="dp-hm-list">
-            ${renderHonorRows(ah.personal, 'personal')}
+        <div class="dp-hm-pane is-inactive" data-hm-pane="nt" aria-hidden="true">
+          ${renderSingleScopeStatsHTML(c, 'nt')}
+        </div>
+
+        <div class="dp-hm-pane is-inactive" data-hm-pane="honors" aria-hidden="true">
+          <div class="dp-hm-sec">
+            <div class="dp-hm-sec-title"><i class="dp-hm-bar gold"></i><span>${escapeHTML(ah.teamTitle)}</span></div>
+            <div class="dp-hm-list">
+              ${renderHonorRows(sortedTeam, 'team')}
+            </div>
+          </div>
+
+          <div class="dp-hm-sec">
+            <div class="dp-hm-sec-title"><i class="dp-hm-bar green"></i><span>个人荣誉</span></div>
+            <div class="dp-hm-list">
+              ${renderHonorRows(ah.personal, 'personal')}
+            </div>
           </div>
         </div>
       </div>
@@ -2187,7 +2189,12 @@
           b.setAttribute('aria-selected', active ? 'true' : 'false');
         });
         modalBody.querySelectorAll('[data-hm-pane]').forEach((pane) => {
-          pane.classList.toggle('hidden', pane.dataset.hmPane !== targetTab);
+          const isTarget = pane.dataset.hmPane === targetTab;
+          pane.classList.toggle('is-inactive', !isTarget);
+          pane.setAttribute('aria-hidden', isTarget ? 'false' : 'true');
+          if (isTarget && targetTab === 'honors') {
+            pane.scrollTop = 0;
+          }
         });
       });
     }
