@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>懂球帝2026年度十大新闻</title>
+  <link rel="preconnect" href="https://img1.qunliao.info" crossorigin />
+  <link rel="preconnect" href="https://hhbhszxclkmdzsgbjkma.supabase.co" crossorigin />
+  <link rel="icon" href="https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026/dqd-icon.png" />
+  <!-- build: dqd-2026-top10-news-v9.1-heat10k -->
+  <style>
+    @font-face {
+  font-family: "D-DIN Exp";
+  src: url("https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026/d-din-exp-1.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 白 · 黑 · 懂球帝绿 (#30B544) 一体化无白框杂志双模变量 */
+    .chronicle-root[data-dqd-theme="light"] {
+      --bg-outer: #E6ECE6;
+      --paper: #F7FAF7;
+      --ink: #111513;
+      --ink-2: #28312B;
+      --muted: #5C6861;
+      --green: #30B544;
+      --green-ink: #1B912D;
+      --mark-bg: rgba(48, 181, 68, 0.22);
+      --hairline: rgba(17, 21, 19, 0.11);
+      --surface-soft: rgba(17, 21, 19, 0.05);
+      --surface-2: #DCE5DD;
+      --rail-idle: rgba(17, 21, 19, 0.22);
+      --settled-opacity: 0.72;
+    }
+
+    .chronicle-root[data-dqd-theme="dark"] {
+      --bg-outer: #080A09;
+      --paper: #111513;
+      --ink: #F2F5F3;
+      --ink-2: #D4DDD7;
+      --muted: #8E9B93;
+      --green: #30B544;
+      --green-ink: #48DD5E;
+      --mark-bg: rgba(48, 181, 68, 0.30);
+      --hairline: rgba(242, 245, 243, 0.12);
+      --surface-soft: rgba(242, 245, 243, 0.08);
+      --surface-2: #252E29;
+      --rail-idle: rgba(242, 245, 243, 0.24);
+      --settled-opacity: 0.62;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", "Microsoft YaHei", -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .din {
+      font-family: "D-DIN Exp", "DIN Alternate", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.3px;
+    }
+
+    .chronicle-root {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-outer);
+      color: var(--ink);
+      transition: background 0.22s ease, color 0.22s ease;
+    }
+
+    /* ==================== 全屏纵向 Scroll-Snap 容器 ==================== */
+    .deck {
+      position: fixed;
+      inset: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .deck::-webkit-scrollbar { display: none; }
+
+    .sheet {
+      width: 100%;
+      height: 100%;
+      min-height: 585px;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: flex;
+      justify-content: center;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 472px;
+      height: 100%;
+      background: var(--paper);
+      padding: max(12px, env(safe-area-inset-top, 0px)) 18px calc(clamp(26px, 4.2vh, 38px) + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 36px rgba(0, 0, 0, 0.08);
+      transition: background 0.22s ease;
+    }
+
+    /*
+     * 正文页沉底高清大图层：
+     * 铺设于页面上半部 52% 开放视觉区，无任何白框或文字遮挡人脸，
+     * 底部通过柔和渐隐自然融入纯净纸面，使下半部文字无需任何白底框即可清晰阅读。
+     */
+    .settled-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.72) 0%,
+        rgba(0, 0, 0, 1) 14%,
+        rgba(0, 0, 0, 0.96) 52%,
+        rgba(0, 0, 0, 0.30) 78%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      mask-image: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.72) 0%,
+        rgba(0, 0, 0, 1) 14%,
+        rgba(0, 0, 0, 0.96) 52%,
+        rgba(0, 0, 0, 0.30) 78%,
+        rgba(0, 0, 0, 0) 100%
+      );
+    }
+
+    .settled-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: var(--settled-opacity);
+      filter: contrast(1.04) saturate(1.06);
+    }
+
+    .fg-stack {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* ==================== 右侧边缘悬浮页码刻度尺 (.rail) ==================== */
+    .rail {
+      position: fixed;
+      right: max(4px, calc(50% - 232px));
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 35;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 7px;
+      padding: 6px 2px;
+    }
+
+    @media (max-width: 500px) {
+      .rail { right: 3px; }
+    }
+
+    .rail-tick {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 3px 2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .rail-bar {
+      display: block;
+      width: 7px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--rail-idle);
+      transition: width 0.22s ease, background 0.22s ease, height 0.22s ease;
+    }
+
+    .rail-tick.active .rail-bar {
+      width: 16px;
+      height: 2.5px;
+      background: var(--green);
+    }
+
+    /* ==================== 顶部完全无框轻量品牌栏 ==================== */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .top-brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dqd-ico {
+      width: 21px;
+      height: 21px;
+      border-radius: 5px;
+      display: block;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .top-brand-txt {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: 0.2px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--surface-soft);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .icon-circle svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .icon-circle:hover {
+      background: var(--green);
+      color: #FFFFFF;
+    }
+
+    mark.hl {
+      background: linear-gradient(transparent 58%, var(--mark-bg) 58%);
+      color: inherit;
+      padding: 0 2px;
+    }
+
+    /* ==================== 封面页 (#cover)：十帧散落背景照片 + 屏幕正中大标题 ==================== */
+    .chronicle-root[data-dqd-theme="light"] #cover {
+      --cv-print-bg: #FFFFFF;
+      --cv-print-line: rgba(17, 21, 19, 0.07);
+      --cv-print-shadow: 0 8px 20px rgba(17, 21, 19, 0.12), 0 2px 5px rgba(17, 21, 19, 0.06);
+      --cv-mist: radial-gradient(ellipse 62% 18% at 50% 50%, rgba(247, 250, 247, 0.97) 36%, rgba(247, 250, 247, 0.78) 68%, rgba(247, 250, 247, 0) 100%);
+    }
+
+    .chronicle-root[data-dqd-theme="dark"] #cover {
+      --cv-print-bg: #222B26;
+      --cv-print-line: rgba(242, 245, 243, 0.11);
+      --cv-print-shadow: 0 10px 24px rgba(0, 0, 0, 0.46), 0 2px 6px rgba(0, 0, 0, 0.30);
+      --cv-mist: radial-gradient(ellipse 62% 18% at 50% 50%, rgba(17, 21, 19, 0.97) 36%, rgba(17, 21, 19, 0.78) 68%, rgba(17, 21, 19, 0) 100%);
+    }
+
+    #cover .wrap {
+      background: var(--paper);
+      padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    }
+
+    #cover .fg-stack {
+      position: relative;
+      z-index: 6;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    #cover .top-bar,
+    #cover .cv-hint {
+      pointer-events: auto;
+    }
+
+    /* 背景散落冲印照片层（仅作视觉背景，点击不做任何跳转） */
+    .cv-scatter-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .cv-print {
+      position: absolute;
+      background: var(--cv-print-bg);
+      border: 1px solid var(--cv-print-line);
+      border-radius: 4px;
+      padding: 5px 5px 14px 5px;
+      box-shadow: var(--cv-print-shadow);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .cv-print-img {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 1.5px;
+      background: var(--surface-2);
+    }
+
+    .cv-print-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .cv-print-no {
+      position: absolute;
+      left: 6px;
+      bottom: 2.5px;
+      font-size: 8.5px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      opacity: 0.72;
+    }
+
+    .cv-print.is-top3 .cv-print-no {
+      color: var(--green-ink);
+      opacity: 0.92;
+    }
+
+    /* 屏幕正中心大标题层 */
+    .cv-center-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      background: var(--cv-mist);
+      pointer-events: none;
+      user-select: none;
+      text-align: center;
+    }
+
+    .cv-center-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cv-h-title {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      line-height: 1.08;
+      color: var(--ink);
+    }
+
+    .cv-h-line1 {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: clamp(23px, 6.2vw, 28px);
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .cv-h-year {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(20px, 5.4vw, 24px);
+      font-weight: 900;
+      color: #FFFFFF;
+      background: var(--green);
+      padding: 1px 9px 1.5px;
+      border-radius: 5px;
+      line-height: 1.15;
+      letter-spacing: 0.8px;
+      transform: translateY(-0.5px);
+      white-space: nowrap;
+    }
+
+    .cv-h-line2 {
+      display: block;
+      font-size: clamp(33px, 8.8vw, 40px);
+      font-weight: 900;
+      letter-spacing: 1px;
+      line-height: 1.08;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .cv-center-sub {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .cv-center-sub .din {
+      color: var(--green-ink);
+      font-weight: 900;
+    }
+
+    .cv-sub-rule {
+      width: 18px;
+      height: 1px;
+      background: var(--hairline);
+      display: inline-block;
+    }
+
+    .cv-hint {
+      flex-shrink: 0;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      margin: 0;
+      padding: 0;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .bob-arrow {
+      display: inline-block;
+      animation: bob 1.5s ease-in-out infinite;
+      color: var(--green);
+      font-weight: 800;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(3px); }
+    }
+
+    /* ==================== 单篇新闻页 (#p01 ~ #p10)：上景下排 · 全页零白框 ==================== */
+    /* 上半屏纯净开放式大图景深留白区（已去除表面小图） */
+    .hero-stage {
+      flex: 1 1 0;
+      min-height: 146px;
+      width: 100%;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    /* 下半屏一体化无白框杂志排印区（整体适度上移，留出底部舒适呼吸区） */
+    .editorial-sheet {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(7px, 1.15vh, 11px);
+      padding-bottom: clamp(14px, 2.4vh, 24px);
+    }
+
+    /* 排名 + 发布日期（纯字体设计，零白框） */
+    .hero-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .rank-group {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .rank-no {
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--green);
+      letter-spacing: 0.4px;
+    }
+
+    .rank-total {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .date-inline {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .date-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .date-val {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    /* 标题整块可点击跳转原文（无白框，纯净直接排印） */
+    .hd-link {
+      display: block;
+      text-decoration: none;
+      color: var(--ink);
+      cursor: pointer;
+      -webkit-tap-highlight-color: rgba(48, 181, 68, 0.14);
+      transition: opacity 0.15s ease;
+    }
+
+    .hd-link:active {
+      opacity: 0.72;
+    }
+
+    .hd-title {
+      font-size: clamp(18.5px, 4.9vw, 21.5px);
+      font-weight: 900;
+      line-height: 1.38;
+      color: var(--ink);
+      display: inline;
+    }
+
+    .hd-origin-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      vertical-align: middle;
+      margin-left: 7px;
+      transform: translateY(-1.5px);
+      height: 21px;
+      padding: 0 7px;
+      border-radius: 4px;
+      background: var(--green);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* 热度值 · 评论 · 分享 三栏极简细线分栏（无白框！） */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 9px 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .stat-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+
+    .stat-col + .stat-col {
+      border-left: 1px solid var(--hairline);
+      padding-left: 14px;
+    }
+
+    .stat-num {
+      font-size: clamp(22px, 5.8vw, 26px);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .stat-col.is-primary .stat-num {
+      color: var(--green-ink);
+    }
+
+    .stat-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* 导语金句（仅左侧绿竖线，无白框） */
+    .knife-line {
+      border-left: 3px solid var(--green);
+      padding-left: 10px;
+      font-size: 13px;
+      line-height: 1.56;
+      color: var(--ink-2);
+      font-weight: 500;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* 热评区（细线分隔直排，无白框） */
+    .hot-plain {
+      padding-top: 8px;
+      border-top: 1px dashed var(--hairline);
+    }
+
+    .hot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .hot-user-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .hot-badge {
+      display: inline-flex;
+      align-items: center;
+      height: 19px;
+      padding: 0 6px;
+      border-radius: 4px;
+      background: var(--green);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .hot-author {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .hot-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .hot-jump {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green-ink);
+      text-decoration: none;
+    }
+
+    .hot-txt {
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: var(--ink);
+      font-weight: 700;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ==================== 封底页 (#ending)：十期索引目录 + 分享/重翻 ==================== */
+    #ending .wrap {
+      padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    }
+
+    #ending .fg-stack {
+      justify-content: flex-start;
+      gap: 0;
+    }
+
+    #ending .top-bar {
+      margin-bottom: 0;
+    }
+
+    .end-dir {
+      flex: 1 1 0;
+      min-height: 0;
+      margin-top: 20px;
+      margin-bottom: 20px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .end-sep {
+      width: 100%;
+      margin: 0;
+      height: 0;
+      border-top: 0.5px solid var(--hairline);
+      flex-shrink: 0;
+    }
+
+    .end-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0;
+      border-radius: 6px;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      text-align: left;
+      color: var(--ink);
+      width: 100%;
+      flex-shrink: 0;
+      transition: opacity 0.15s;
+    }
+    .end-row:hover { opacity: 0.76; }
+
+    .end-no {
+      width: 24px;
+      height: 21px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .end-row.is-top3 .end-no,
+    .end-row:nth-of-type(-n+3) .end-no {
+      background: var(--green);
+      color: #FFFFFF;
+    }
+
+    .end-close-block {
+      text-align: center;
+      padding: 0;
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    .end-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .end-btn-primary {
+      height: 38px;
+      padding: 0 22px;
+      border-radius: 7px;
+      background: var(--green);
+      color: #FFFFFF;
+      border: 0;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .end-btn-ghost {
+      height: 38px;
+      padding: 0 20px;
+      border-radius: 7px;
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 0;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(12px);
+      background: #111513;
+      color: #FFFFFF;
+      border-left: 3px solid #30B544;
+      border-radius: 6px;
+      padding: 9px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      width: max-content;
+      max-width: calc(100vw - 28px);
+      white-space: normal;
+      word-break: break-all;
+      line-height: 1.45;
+      text-align: left;
+    }
+    .toast.on {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="chronicle-root" id="rootApp" data-dqd-theme="light">
+    <!-- 右侧页码刻度条 -->
+    <nav class="rail" id="railNav" aria-label="页码导航"></nav>
+
+    <!-- 12 屏纵向吸附翻页主体 (封面 + NO.01~NO.10 + 封底) -->
+    <main class="deck" id="deckMain"></main>
+
+    <!-- 复制分享轻提示 -->
+    <div class="toast" id="toastBox">✓ 已复制链接</div>
+  </div>
+
+  <script>
+    const ASSETS = {"icon": "https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026/dqd-icon.png", "iconFb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/dqd-icon.png"};
+    const ARTICLE_IMGS = {"6610648": [{"src": "https://img1.qunliao.info/fastdfs8/M00/E6/3C/rBXRDGrsWumAdGO0AA0S2kprgfM365.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6610648_0_litpic.jpg", "w": 1600, "h": 1066}, {"src": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6610648_1_vid.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6610648_1_vid.jpg", "w": 1276, "h": 718}], "6268973": [{"src": "https://img1.qunliao.info/fastdfs8/M00/42/7E/rBXRDGqVmXSAc7WKAAgy8RtYKrs229.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6268973_0_body.jpg", "w": 1279, "h": 1600}, {"src": "https://img1.qunliao.info/fastdfs8/M00/42/A5/720x-/-/-/rBXRDGqVp0iAO_TWAAeRovZ29PU345.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6268973_1_body.jpg", "w": 1170, "h": 1463}], "6012103": [{"src": "https://img1.qunliao.info/fastdfs8/M00/7D/03/rBXRn2pNSVSARa6KAAWmLzYChv8922.png", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6012103_1_litpic.png", "w": 618, "h": 360}, {"src": "https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026/6012103_user_ziko.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6012103_user_ziko.jpg", "w": 1600, "h": 1066}], "6445971": [{"src": "https://img1.qunliao.info/fastdfs8/M00/A1/E3/rBXRn2rFQh6AeVhEAAhUKkC-r1s743.png", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6445971_1_pptpic.png", "w": 1025, "h": 512}, {"src": "https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026/6445971_user_cr7.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6445971_user_cr7.jpg", "w": 1103, "h": 1600}], "5605636": [{"src": "https://img1.qunliao.info/fastdfs8/M00/16/93/rBXRDGllonWADyHUAARafleRCXQ588.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/5605636_0_body.jpg", "w": 1000, "h": 1600}, {"src": "https://img1.qunliao.info/fastdfs8/M00/15/6A/rBXRn2llLEOAZ3amAASIaaf10cE912.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/5605636_1_litpic.jpg", "w": 1046, "h": 945}], "5592173": [{"src": "https://img1.qunliao.info/fastdfs7/M00/E6/13/rBUC6Glbq5uAG_aMAAZ0Q-DphwQ735.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/5592173_1_body.jpg", "w": 1000, "h": 1600}, {"src": "https://img1.qunliao.info/fastdfs7/M00/52/D6/rBUBsmlbjtWAWsruAAsZMe4Jh_g486.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/5592173_0_body.jpg", "w": 1600, "h": 1067}], "6420379": [{"src": "https://img1.qunliao.info/fastdfs8/M00/92/E4/rBXRn2q9WTOAG1nHAAyKLSG_3Ws283.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6420379_0_body.jpg", "w": 1600, "h": 1067}, {"src": "https://img1.qunliao.info/fastdfs8/M00/92/F1/rBXRn2q9X92AAF6UAAEf5pdjrEs960.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6420379_1_body.jpg", "w": 713, "h": 962}], "6141483": [{"src": "https://img1.qunliao.info/fastdfs8/M00/F1/A5/rBXRDGp3AqOAVRXAAAISuK6Z3Os719.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6141483_0_body.jpg", "w": 1200, "h": 630}, {"src": "https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026/6141483_user_jorge.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6141483_user_jorge.jpg", "w": 1111, "h": 1600}], "5878593": [{"src": "https://img1.qunliao.info/fastdfs8/M00/EE/B9/rBXRDGoXNqaAEiv8ABXPFl7gup8216.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/5878593_0_body.jpg", "w": 1200, "h": 1600}, {"src": "https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026/5878593_user_gordon.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/5878593_user_gordon.jpg", "w": 1600, "h": 1066}], "6276857": [{"src": "https://img1.qunliao.info/fastdfs8/M00/45/8D/rBXRn2qW9DqACwdaABXxH-u_fB8599.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6276857_0_body.jpg", "w": 1200, "h": 1600}, {"src": "https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026/6276857_user_enzo.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6276857_user_enzo.jpg", "w": 1066, "h": 1600}]};
+
+    const NEWS = [
+      {
+        no: 1,
+        key: "6610648",
+        date: "2026.11.05",
+        titleHtml: "C罗自宣退出葡萄牙国家队：<mark class='hl'>葡萄牙永远在我心中</mark>",
+        titlePlain: "C罗自宣退出葡萄牙国家队：葡萄牙永远在我心中",
+        bgIdx: 0,
+        bgPos: "48% 12%",
+        tileImgIdx: 0,
+        tilePos: "46% 18%",
+        knife: "“对葡萄牙人来说，归还我们所有人国家队7号球衣的日子到了。23年里我有幸穿上并捍卫它，今天，是时候把它交给未来了。”",
+        cmtUser: "我要当主包",
+        cmtUp: 17880,
+        cmtText: "你已是传奇",
+        heat: 7252,
+        cmt: 18714,
+        share: 51094
+      },
+      {
+        no: 2,
+        key: "6268973",
+        date: "2026.08.31",
+        titleHtml: "梅西：在决赛结束后我反复思考，<mark class='hl'>决定从阿根廷国家队退役</mark>",
+        titlePlain: "梅西：在决赛结束后我反复思考，决定从阿根廷国家队退役",
+        bgIdx: 0,
+        bgPos: "50% 12%",
+        tileImgIdx: 0,
+        tilePos: "50% 16%",
+        knife: "梅西晒出三页手写告别信：“我为这件蓝白战袍拼尽了全部。以后我就和你们一样，在场外做一名永远支持阿根廷的普通球迷。”",
+        cmtUser: "浅笑moonlight",
+        cmtUp: 11852,
+        cmtText: "唯有祝福，传奇落幕",
+        heat: 6790,
+        cmt: 12381,
+        share: 30779
+      },
+      {
+        no: 3,
+        key: "6012103",
+        date: "2026.07.08",
+        titleHtml: "埃及前锋齐科赛后哭泣：<mark class='hl'>冠军早就被内定了</mark>，祝贺阿根廷拿到世界杯",
+        titlePlain: "埃及前锋齐科赛后哭泣：冠军早就被内定了，祝贺阿根廷拿到世界杯",
+        bgIdx: 1,
+        bgPos: "43% 16%",
+        tileImgIdx: 0,
+        tilePos: "54% 22%",
+        knife: "世界杯淘汰赛埃及 2-3 遭阿根廷让二追三逆转，进球被吹的埃及前锋齐科在赛后混采区红着眼眶泣诉判罚不公，引爆世界杯最大舆论风波。",
+        cmtUser: "Farjon",
+        cmtUp: 15145,
+        cmtText: "阿根廷这个队最牛逼的一点是每次可判可不判的球，最终结果都会是有利于他",
+        heat: 6712,
+        cmt: 12004,
+        share: 10335
+      },
+      {
+        no: 4,
+        key: "6445971",
+        date: "2026.10.07",
+        titleHtml: "C罗长文回应退出训练：<mark class='hl'>主教练两度食言</mark>；向葡萄牙人民道歉",
+        titlePlain: "C罗长文回应退出训练：主教练两度食言；向葡萄牙人民道歉",
+        bgIdx: 1,
+        bgPos: "48% 8%",
+        tileImgIdx: 0,
+        tilePos: "45% 18%",
+        knife: "离营六天后凌晨，C罗通过葡媒发表长篇第一人称声明，披露世界杯后被挽留及主帅两度违背出场与解释承诺的始末，并向葡萄牙国民致歉。",
+        cmtUser: "威斯特法",
+        cmtUp: 7888,
+        cmtText: "读完了，罗的意思是他本来不想踢，教练硬要他踢半小时，热身准备都做了结果没让踢，事后公开解释又没按谈好的说",
+        heat: 6706,
+        cmt: 13163,
+        share: 12917
+      },
+      {
+        no: 5,
+        key: "5605636",
+        date: "2026.01.13",
+        titleHtml: "皇马官方：与阿隆索协商达成一致，<mark class='hl'>终止其主教练职务</mark>",
+        titlePlain: "皇马官方：与阿隆索协商达成一致，终止其主教练职务",
+        bgIdx: 1,
+        bgPos: "50% 24%",
+        tileImgIdx: 1,
+        tilePos: "50% 45%",
+        knife: "西超杯决赛 2-3 负于巴萨次日凌晨，皇马突发官方公告解雇哈维-阿隆索。少帅执教皇马 7 个月带队 34 场 24 胜 4 平 6 负就此止步。",
+        cmtUser: "勒沃库森传奇主帅埃里克滕哈赫",
+        cmtUp: 3704,
+        cmtText: "我可以出山吗",
+        heat: 6562,
+        cmt: 7710,
+        share: 19187
+      },
+      {
+        no: 6,
+        key: "5592173",
+        date: "2026.01.05",
+        titleHtml: "曼联官方：<mark class='hl'>阿莫林下课</mark>",
+        titlePlain: "曼联官方：阿莫林下课",
+        bgIdx: 1,
+        bgPos: "35% 14%",
+        tileImgIdx: 0,
+        tilePos: "50% 18%",
+        knife: "2026 开年第一声惊雷：曼联官方宣布主帅阿莫林离任，弗莱彻临时接手。阿莫林执教红魔 14 个月带队 63 场仅获 25 胜。",
+        cmtUser: "joelzimmerman",
+        cmtUp: 8026,
+        cmtText: "千古奇冤阿莫林",
+        heat: 6482,
+        cmt: 8951,
+        share: 20710
+      },
+      {
+        no: 7,
+        key: "6420379",
+        date: "2026.10.01",
+        titleHtml: "C罗：我决定离开训练营，<mark class='hl'>将适时向葡萄牙人民讲述我离开的真相</mark>",
+        titlePlain: "C罗：我决定离开训练营，将适时向葡萄牙人民讲述我离开的真相",
+        bgIdx: 0,
+        bgPos: "50% 14%",
+        tileImgIdx: 0,
+        tilePos: "52% 20%",
+        knife: "欧国联替补未登场后，C罗在赛前发布会结束当晚离开国家队训练营并深夜发文，拉开年底正式告别葡萄牙国家队的序幕。",
+        cmtUser: "E_z",
+        cmtUp: 6272,
+        cmtText: "说实话你这样闹就很不体面了，现在国家队踢踢替补怎么了，真的搞不懂了",
+        heat: 6478,
+        cmt: 6924,
+        share: 13284
+      },
+      {
+        no: 8,
+        key: "6141483",
+        date: "2026.08.08",
+        titleHtml: "阿媒：<mark class='hl'>梅西父亲豪尔赫-梅西</mark>于当地时间昨晚离世，享年68岁",
+        titlePlain: "阿媒：梅西父亲豪尔赫-梅西于当地时间昨晚离世，享年68岁",
+        bgIdx: 1,
+        bgPos: "56% 18%",
+        tileImgIdx: 0,
+        tilePos: "74% 20%",
+        knife: "从罗萨里奥求医少年到巴塞罗那与世界之巅，默默守护球王一生的父亲豪尔赫在故乡离世；评论区跨越阵营的致哀成为年度最温情一幕。",
+        cmtUser: "青青草原爆射王",
+        cmtUp: 4875,
+        cmtText: "R.I.P C罗球迷留",
+        heat: 6438,
+        cmt: 10968,
+        share: 10268
+      },
+      {
+        no: 9,
+        key: "5878593",
+        date: "2026.05.28",
+        titleHtml: "Here we go！罗马诺：<mark class='hl'>安东尼-戈登超8000万欧加盟巴萨</mark>",
+        titlePlain: "Here we go！罗马诺：安东尼-戈登超8000万欧加盟巴萨",
+        bgIdx: 1,
+        bgPos: "48% 12%",
+        tileImgIdx: 0,
+        tilePos: "50% 16%",
+        knife: "罗马诺深夜突发标志性 Here we go：纽卡斯尔联正式接受巴萨 7000 万欧固定加浮动报价，总价超 8000 万欧元打响夏窗头炮。",
+        cmtUser: "东直门老酋长",
+        cmtUp: 3062,
+        cmtText: "这个光速Here we go 让巴萨球迷看了心里戈登一下",
+        heat: 6287,
+        cmt: 5788,
+        share: 11273
+      },
+      {
+        no: 10,
+        key: "6276857",
+        date: "2026.09.01",
+        titleHtml: "Here we go！罗马诺：<mark class='hl'>恩佐加盟曼城</mark>，转会费超1.25亿英镑",
+        titlePlain: "Here we go！罗马诺：恩佐加盟曼城，转会费超1.25亿英镑",
+        bgIdx: 1,
+        bgPos: "48% 5%",
+        tileImgIdx: 0,
+        tilePos: "50% 16%",
+        knife: "夏窗关闭前夜压哨惊雷！切尔西在拒绝 1.2 亿镑报价后最终放行，曼城以超 1.25 亿英镑天价签下恩佐，诞生 2026 夏窗压哨标王。",
+        cmtUser: "队长DontShoot",
+        cmtUp: 2849,
+        cmtText: "至此经过漫长的两个赛季，我城的中场已经彻底重建完成！马帅你要且行且珍惜",
+        heat: 6174,
+        cmt: 5941,
+        share: 13522
+      }
+    ];
+
+    function fmtWan(n) {
+      return n >= 10000 ? (n / 10000).toFixed(n >= 1000000 ? 1 : 2) + "万" : n.toLocaleString();
+    }
+
+    function getImg(key, idx) {
+      const list = ARTICLE_IMGS[key] || [];
+      return (list[idx] && list[idx].src) || (list[0] && list[0].src) || "";
+    }
+
+    function getImgFb(key, idx) {
+      const list = ARTICLE_IMGS[key] || [];
+      return (list[idx] && list[idx].fb) || (list[0] && list[0].fb) || "";
+    }
+
+    // 字节跳动 IconPark 官方矢量图标 (list-two / moon / sun)
+    const ICON_DIR_SVG = `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 42C11.2091 42 13 40.2091 13 38C13 35.7909 11.2091 34 9 34C6.79086 34 5 35.7909 5 38C5 40.2091 6.79086 42 9 42Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M9 14C11.2091 14 13 12.2092 13 10C13 7.79086 11.2091 6 9 6C6.79086 6 5 7.79086 5 10C5 12.2092 6.79086 14 9 14Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M9 28C11.2091 28 13 26.2092 13 24C13 21.7908 11.2091 20 9 20C6.79086 20 5 21.7908 5 24C5 26.2092 6.79086 28 9 28Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M21 24H43" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 38H43" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 10H43" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const ICON_MOON_SVG = `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M28.0527 4.41085C22.5828 5.83695 18.5455 10.8106 18.5455 16.7273C18.5455 23.7564 24.2436 29.4545 31.2727 29.4545C37.1894 29.4545 42.1631 25.4172 43.5891 19.9473C43.8585 21.256 44 22.6115 44 24C44 35.0457 35.0457 44 24 44C12.9543 44 4 35.0457 4 24C4 12.9543 12.9543 4 24 4C25.3885 4 26.744 4.14149 28.0527 4.41085Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>`;
+    const ICON_SUN_SVG = `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9.15039 9.15088L11.3778 11.3783" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 24H6.15" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.15039 38.8495L11.3778 36.6221" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M38.8495 38.8495L36.6221 36.6221" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M44.9996 24H41.8496" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M38.8495 9.15088L36.6221 11.3783" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 3V6.15" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 36C30.6274 36 36 30.6274 36 24C36 17.3726 30.6274 12 24 12C17.3726 12 12 17.3726 12 24C12 30.6274 17.3726 36 24 36Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M24 45.0001V41.8501" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+    function toggleTheme() {
+      const root = document.getElementById("rootApp");
+      const next = root.getAttribute("data-dqd-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-dqd-theme", next);
+      document.querySelectorAll(".theme-ico").forEach(el => {
+        el.innerHTML = next === "light" ? ICON_MOON_SVG : ICON_SUN_SVG;
+      });
+    }
+
+    function scrollToSheet(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+
+    const ONLINE_SHARE_URL = "https://dqd-mvp-2026.github.io/top10-news-2026-v7/";
+
+    function getCleanShareUrl() {
+      const raw = String(window.location.href || "").split("#")[0];
+      if (/^https?:\/\//i.test(raw) && !/localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|192\.168\./i.test(raw)) {
+        return raw;
+      }
+      return ONLINE_SHARE_URL;
+    }
+
+    function copyTextSync(text) {
+      let ok = false;
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "readonly");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus({ preventScroll: true });
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        ok = Boolean(document.execCommand("copy"));
+        document.body.removeChild(ta);
+      } catch (_) {}
+      if (navigator.clipboard && window.isSecureContext) {
+        try { navigator.clipboard.writeText(text).catch(() => {}); } catch (_) {}
+      }
+      return ok;
+    }
+
+    function shareChronicle() {
+      const url = getCleanShareUrl();
+      copyTextSync(url);
+      const sub = document.getElementById("endShareSub");
+      if (sub) {
+        sub.innerHTML = `✓ 已复制链接：<span style="user-select:all;-webkit-user-select:all;text-decoration:underline;">${url}</span>`;
+        sub.style.color = "var(--green-ink)";
+        sub.style.fontWeight = "700";
+      }
+      const t = document.getElementById("toastBox");
+      t.textContent = `✓ 已复制链接：${url}`;
+      t.classList.add("on");
+      clearTimeout(window.__dqdToastTimer);
+      window.__dqdToastTimer = setTimeout(() => t.classList.remove("on"), 3600);
+    }
+
+    // 10 张背景散落冲印照片坐标与角度配置（纯展示背景，点击不做跳转）
+    const COVER_SCATTER_LAYOUT = {
+      1:  { cx: 21.5, cy: 18.5, w: 34.5, asp: "1.18", rot: -7.5, z: 3, pos: "48% 16%" },
+      2:  { cx: 79.5, cy: 18.2, w: 32.0, asp: "0.98", rot:  7.0, z: 2, pos: "50% 18%" },
+      3:  { cx: 21.5, cy: 81.2, w: 33.5, asp: "1.18", rot:  6.5, z: 3, pos: "54% 14%" },
+      4:  { cx: 33.0, cy: 33.5, w: 27.5, asp: "1.12", rot:  5.5, z: 2, pos: "28% 20%" },
+      5:  { cx: 52.0, cy: 15.8, w: 25.0, asp: "1.05", rot:  4.5, z: 1, pos: "50% 32%" },
+      6:  { cx: 73.5, cy: 34.0, w: 25.5, asp: "0.94", rot: -6.0, z: 4, pos: "50% 21%" },
+      7:  { cx: 27.0, cy: 66.5, w: 28.0, asp: "1.12", rot: -6.0, z: 2, pos: "52% 20%" },
+      8:  { cx: 70.5, cy: 66.0, w: 28.0, asp: "1.10", rot:  5.5, z: 2, pos: "84% 20%" },
+      9:  { cx: 50.5, cy: 83.0, w: 26.0, asp: "0.96", rot: -3.5, z: 1, pos: "50% 10%" },
+      10: { cx: 80.0, cy: 81.0, w: 29.5, asp: "0.96", rot: -7.0, z: 3, pos: "50% 8%"  }
+    };
+
+    function renderScatteredPhoto(n) {
+      const numStr = String(n.no).padStart(2, "0");
+      const topCls = n.no <= 3 ? "is-top3" : "";
+      const cfg = COVER_SCATTER_LAYOUT[n.no] || { cx: 50, cy: 50, w: 28, asp: "1", rot: 0, z: 1 };
+      const pos = cfg.pos || n.tilePos || "50% 20%";
+      return `
+        <div class="cv-print ${topCls}" style="left:${cfg.cx}%;top:${cfg.cy}%;width:${cfg.w}%;z-index:${cfg.z};transform:translate(-50%,-50%) rotate(${cfg.rot}deg);">
+          <div class="cv-print-img" style="aspect-ratio:${cfg.asp};">
+            <img style="object-position:${pos};" decoding="async" fetchpriority="high" src="${getImg(n.key, n.tileImgIdx || 0)}" onerror="this.onerror=null;this.src='${getImgFb(n.key, n.tileImgIdx || 0)}'" alt="" />
+          </div>
+          <span class="cv-print-no din">NO.${numStr}</span>
+        </div>
+      `;
+    }
+
+    function buildAllSheets() {
+      const ico = ASSETS.icon || "";
+      const sheetIds = ["cover", ...NEWS.map(n => "p" + String(n.no).padStart(2, "0")), "ending"];
+
+      // 右侧刻度尺 (12 个刻度：封面 + 10 期 + 封底)
+      document.getElementById("railNav").innerHTML = sheetIds.map((sid, i) => {
+        const lbl = i === 0 ? "封面" : i === 11 ? "目录" : "NO." + String(i).padStart(2, "0");
+        return `<button type="button" class="rail-tick ${i===0?'active':''}" data-target="${sid}" title="${lbl}" onclick="scrollToSheet('${sid}')"><span class="rail-bar"></span></button>`;
+      }).join("");
+
+      // 1. 封面屏：10张散落背景照片 + 屏幕正中大标题（点击图片不跳转）
+      const coverHtml = `
+        <section class="sheet" id="cover" aria-label="封面">
+          <div class="wrap">
+            <div class="cv-scatter-stage" aria-hidden="true">
+              ${NEWS.map(renderScatteredPhoto).join("")}
+            </div>
+
+            <div class="cv-center-stage">
+              <header class="cv-center-hero">
+                <h1 class="cv-h-title" aria-label="懂球帝2026年度十大新闻">
+                  <span class="cv-h-line1">
+                    <span>懂球帝</span>
+                    <span class="cv-h-year din">2026</span>
+                  </span>
+                  <span class="cv-h-line2">年度十大新闻</span>
+                </h1>
+                <div class="cv-center-sub" aria-hidden="true">
+                  <span class="cv-sub-rule"></span>
+                  <span class="din">TOP 10</span>
+                  <span>·</span>
+                  <span>年度典藏</span>
+                  <span class="cv-sub-rule"></span>
+                </div>
+              </header>
+            </div>
+
+            <div class="fg-stack">
+              <div class="top-bar">
+                <div class="top-brand">
+                  <img src="${ico}" onerror="this.onerror=null;this.src='${ASSETS.iconFb}'" alt="懂球帝" class="dqd-ico" />
+                  <span class="din top-brand-txt">2026.01 — 12</span>
+                </div>
+                <div class="top-actions">
+                  <button type="button" class="icon-circle" title="跳转目录" onclick="scrollToSheet('ending')">${ICON_DIR_SVG}</button>
+                  <button type="button" class="icon-circle theme-ico" title="切换日夜模式" onclick="toggleTheme()">${ICON_MOON_SVG}</button>
+                </div>
+              </div>
+
+              <div class="cv-hint" onclick="scrollToSheet('p01')">
+                <span>上滑逐篇翻阅</span>
+                <span class="bob-arrow">⌄</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+
+      // 2. 十篇新闻单屏特刊页 (#p01 ~ #p10)：上半屏纯净单幅高清沉底大图 + 下半屏无框一体杂志排印
+      const ua = navigator.userAgent || "";
+      const isDqdApp = /NewsApp/i.test(ua);
+      const isMobile = isDqdApp || /iPhone|iPad|iPod|Android|Mobile/i.test(ua);
+      const targetAttr = isMobile ? "" : ' target="_blank" rel="noopener"';
+      const getArticleHref = (id) => {
+        if (isDqdApp) return "dongqiudi:///news/" + id;
+        if (isMobile) return "https://n.dongqiudi.com/webapp/news.html/?articleId=" + id;
+        return "https://www.dongqiudi.com/article/" + id;
+      };
+
+      const issuesHtml = NEWS.map(n => {
+        const pid = "p" + String(n.no).padStart(2, "0");
+        const url = getArticleHref(n.key);
+        const settledSrc = getImg(n.key, n.bgIdx || 0);
+        return `
+          <section class="sheet" id="${pid}" aria-label="第 ${n.no} 篇">
+            <div class="wrap">
+              <!-- 上半屏沉底高清原图：已移除表面小图，完整展示大图人物并渐隐融入下半屏纸面 -->
+              <div class="settled-bg" aria-hidden="true">
+                <img style="object-position:${n.bgPos || '50% 15%'};" decoding="async" src="${settledSrc}" onerror="this.onerror=null;this.src='${getImgFb(n.key, n.bgIdx || 0)}'" alt="" />
+              </div>
+
+              <div class="fg-stack">
+                <div class="top-bar">
+                  <div class="top-brand">
+                    <img src="${ico}" onerror="this.onerror=null;this.src='${ASSETS.iconFb}'" alt="懂球帝" class="dqd-ico" />
+                    <span class="top-brand-txt">懂球帝2026年度十大新闻</span>
+                  </div>
+                  <div class="top-actions">
+                    <button type="button" class="icon-circle" title="总目录" onclick="scrollToSheet('ending')">${ICON_DIR_SVG}</button>
+                    <button type="button" class="icon-circle theme-ico" title="切换日夜" onclick="toggleTheme()">${ICON_MOON_SVG}</button>
+                  </div>
+                </div>
+
+                <!-- 上半屏开放式大图视觉留白区 -->
+                <div class="hero-stage" aria-hidden="true"></div>
+
+                <!-- 下半屏一体化无白框杂志排印区 -->
+                <div class="editorial-sheet">
+                  <div class="hero-meta">
+                    <div class="rank-group">
+                      <span class="rank-no din">NO.${String(n.no).padStart(2, "0")}</span>
+                      <span class="rank-total din">/ 10</span>
+                    </div>
+                    <div class="date-inline">
+                      <span class="date-lbl">发布</span>
+                      <span class="date-val din">${n.date}</span>
+                    </div>
+                  </div>
+
+                  <a class="hd-link" href="${url}"${targetAttr} aria-label="点击查看原文：${n.titlePlain}">
+                    <h2 class="hd-title">${n.titleHtml}</h2>
+                    <span class="hd-origin-pill">看原文 ›</span>
+                  </a>
+
+                  <div class="stats-strip" aria-label="文章核心数据">
+                    <div class="stat-col is-primary">
+                      <span class="stat-num din">${n.heat.toLocaleString()}</span>
+                      <span class="stat-lbl">热度值</span>
+                    </div>
+                    <div class="stat-col">
+                      <span class="stat-num din">${n.cmt.toLocaleString()}</span>
+                      <span class="stat-lbl">评论</span>
+                    </div>
+                    <div class="stat-col">
+                      <span class="stat-num din">${n.share.toLocaleString()}</span>
+                      <span class="stat-lbl">分享</span>
+                    </div>
+                  </div>
+
+                  <p class="knife-line">${n.knife}</p>
+
+                  <div class="hot-plain">
+                    <div class="hot-top">
+                      <div class="hot-user-row">
+                        <span class="hot-badge">热评</span>
+                        <span class="hot-author">@${n.cmtUser}</span>
+                      </div>
+                      <div class="hot-right">
+                        <span class="din">👍 ${n.cmtUp.toLocaleString()}</span>
+                        <a class="hot-jump" href="${url}"${targetAttr}>去评论区 ›</a>
+                      </div>
+                    </div>
+                    <div class="hot-txt">${n.cmtText}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      // 3. 封底总目录页 (#ending)
+      const endingHtml = `
+        <section class="sheet" id="ending" aria-label="封底目录">
+          <div class="wrap">
+            <div class="fg-stack">
+              <div class="top-bar">
+                <div class="top-brand">
+                  <img src="${ico}" onerror="this.onerror=null;this.src='${ASSETS.iconFb}'" alt="懂球帝" class="dqd-ico" />
+                  <span class="top-brand-txt">懂球帝2026年度十大新闻</span>
+                </div>
+                <div class="top-actions">
+                  <button type="button" class="icon-circle theme-ico" title="切换日夜" onclick="toggleTheme()">${ICON_MOON_SVG}</button>
+                </div>
+              </div>
+
+              <div class="end-dir">
+                ${NEWS.map(n => `
+                  <button type="button" class="end-row ${n.no <= 3 ? 'is-top3' : ''}" onclick="scrollToSheet('p${String(n.no).padStart(2,'0')}')">
+                    <span class="end-no din">${String(n.no).padStart(2, "0")}</span>
+                    <span style="flex:1;font-size:16px;font-weight:600;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${n.titlePlain}</span>
+                    <span class="din" style="font-size:12.5px;font-weight:700;color:var(--muted);flex-shrink:0;">${n.date}</span>
+                  </button>
+                `).join('<div class="end-sep" aria-hidden="true"></div>')}
+              </div>
+
+              <div class="end-close-block">
+                <div style="font-size:21px;font-weight:900;line-height:1.28;">2026 终章落定 · <span style="color:var(--green);">2027 绿茵继续</span></div>
+                <div id="endShareSub" style="font-size:12px;color:var(--muted);margin-top:4px;word-break:break-all;">感谢与懂球帝一起见证世界足坛</div>
+                <div class="end-actions">
+                  <button type="button" class="end-btn-ghost" onclick="scrollToSheet('cover')">从头再翻</button>
+                  <button type="button" class="end-btn-primary" onclick="shareChronicle()">分享给球友</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+
+      const deck = document.getElementById("deckMain");
+      deck.innerHTML = coverHtml + issuesHtml + endingHtml;
+
+      // IntersectionObserver 联动右侧刻度条高亮
+      const ticks = Array.from(document.querySelectorAll(".rail-tick"));
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(ent => {
+          if (ent.isIntersecting) {
+            const id = ent.target.id;
+            ticks.forEach(t => t.classList.toggle("active", t.dataset.target === id));
+          }
+        });
+      }, { root: deck, threshold: 0.55 });
+
+      sheetIds.forEach(id => {
+        const sec = document.getElementById(id);
+        if (sec) io.observe(sec);
+      });
+    }
+
+    window.addEventListener("keydown", e => {
+      const deck = document.getElementById("deckMain");
+      const h = deck.clientHeight;
+      if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
+        e.preventDefault();
+        deck.scrollBy({ top: h, behavior: "smooth" });
+      } else if (e.key === "ArrowUp" || e.key === "PageUp") {
+        e.preventDefault();
+        deck.scrollBy({ top: -h, behavior: "smooth" });
+      }
+    });
+
+    buildAllSheets();
+  </script>
+</body>
+</html>
