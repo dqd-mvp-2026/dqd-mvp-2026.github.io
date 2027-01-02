@@ -28,6 +28,7 @@
     .chronicle-root[data-dqd-theme="light"] {
       --bg-outer: #E6ECE6;
       --paper: #F7FAF7;
+      --paper-rgb: 247, 250, 247;
       --ink: #111513;
       --ink-2: #28312B;
       --muted: #5C6861;
@@ -44,6 +45,7 @@
     .chronicle-root[data-dqd-theme="dark"] {
       --bg-outer: #080A09;
       --paper: #111513;
+      --paper-rgb: 17, 21, 19;
       --ink: #F2F5F3;
       --ink-2: #D4DDD7;
       --muted: #8E9B93;
@@ -86,20 +88,24 @@
       overflow-y: auto;
       overflow-x: hidden;
       scroll-snap-type: y mandatory;
-      scroll-behavior: smooth;
+      overscroll-behavior-y: contain;
+      touch-action: pan-y;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
+      transform: translateZ(0);
     }
     .deck::-webkit-scrollbar { display: none; }
 
     .sheet {
       width: 100%;
       height: 100%;
-      min-height: 585px;
       scroll-snap-align: start;
       scroll-snap-stop: always;
       display: flex;
       justify-content: center;
+      contain: layout paint style;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
     }
 
     .wrap {
@@ -130,21 +136,20 @@
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      -webkit-mask-image: linear-gradient(
+    }
+
+    .settled-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
         180deg,
-        rgba(0, 0, 0, 0.72) 0%,
-        rgba(0, 0, 0, 1) 14%,
-        rgba(0, 0, 0, 0.96) 52%,
-        rgba(0, 0, 0, 0.30) 78%,
-        rgba(0, 0, 0, 0) 100%
-      );
-      mask-image: linear-gradient(
-        180deg,
-        rgba(0, 0, 0, 0.72) 0%,
-        rgba(0, 0, 0, 1) 14%,
-        rgba(0, 0, 0, 0.96) 52%,
-        rgba(0, 0, 0, 0.30) 78%,
-        rgba(0, 0, 0, 0) 100%
+        rgba(var(--paper-rgb), 0.28) 0%,
+        rgba(var(--paper-rgb), 0) 14%,
+        rgba(var(--paper-rgb), 0.04) 52%,
+        rgba(var(--paper-rgb), 0.70) 78%,
+        rgb(var(--paper-rgb)) 100%
       );
     }
 
@@ -154,7 +159,6 @@
       object-fit: cover;
       display: block;
       opacity: var(--settled-opacity);
-      filter: contrast(1.04) saturate(1.06);
     }
 
     .fg-stack {
@@ -184,6 +188,7 @@
 
     @media (max-width: 500px) {
       .rail { right: 3px; }
+      .wrap { box-shadow: none; }
     }
 
     .rail-tick {
@@ -199,16 +204,17 @@
 
     .rail-bar {
       display: block;
-      width: 7px;
-      height: 2px;
+      width: 16px;
+      height: 2.5px;
       border-radius: 2px;
       background: var(--rail-idle);
-      transition: width 0.22s ease, background 0.22s ease, height 0.22s ease;
+      transform: scaleX(0.44);
+      transform-origin: right center;
+      transition: transform 0.18s ease, background-color 0.18s ease;
     }
 
     .rail-tick.active .rail-bar {
-      width: 16px;
-      height: 2.5px;
+      transform: scaleX(1);
       background: var(--green);
     }
 
@@ -333,7 +339,6 @@
       padding: 5px 5px 14px 5px;
       box-shadow: var(--cv-print-shadow);
       pointer-events: none;
-      will-change: transform;
     }
 
     .cv-print-img {
@@ -497,7 +502,7 @@
     /* 上半屏纯净开放式大图景深留白区（已去除表面小图） */
     .hero-stage {
       flex: 1 1 0;
-      min-height: 146px;
+      min-height: 64px;
       width: 100%;
       background: transparent;
       pointer-events: none;
@@ -871,7 +876,7 @@
 
   <script>
     const ASSETS = {"icon": "https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026/dqd-icon.png", "iconFb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/dqd-icon.png"};
-    const ARTICLE_IMGS = {"6610648": [{"src": "https://img1.qunliao.info/fastdfs8/M00/E6/3C/rBXRDGrsWumAdGO0AA0S2kprgfM365.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6610648_0_litpic.jpg", "w": 1600, "h": 1066}, {"src": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6610648_1_vid.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6610648_1_vid.jpg", "w": 1276, "h": 718}], "6268973": [{"src": "https://img1.qunliao.info/fastdfs8/M00/42/7E/rBXRDGqVmXSAc7WKAAgy8RtYKrs229.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6268973_0_body.jpg", "w": 1279, "h": 1600}, {"src": "https://img1.qunliao.info/fastdfs8/M00/42/A5/720x-/-/-/rBXRDGqVp0iAO_TWAAeRovZ29PU345.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6268973_1_body.jpg", "w": 1170, "h": 1463}], "6012103": [{"src": "https://img1.qunliao.info/fastdfs8/M00/7D/03/rBXRn2pNSVSARa6KAAWmLzYChv8922.png", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6012103_1_litpic.png", "w": 618, "h": 360}, {"src": "https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026/6012103_user_ziko.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6012103_user_ziko.jpg", "w": 1600, "h": 1066}], "6445971": [{"src": "https://img1.qunliao.info/fastdfs8/M00/A1/E3/rBXRn2rFQh6AeVhEAAhUKkC-r1s743.png", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6445971_1_pptpic.png", "w": 1025, "h": 512}, {"src": "https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026/6445971_user_cr7.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6445971_user_cr7.jpg", "w": 1103, "h": 1600}], "5605636": [{"src": "https://img1.qunliao.info/fastdfs8/M00/16/93/rBXRDGllonWADyHUAARafleRCXQ588.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/5605636_0_body.jpg", "w": 1000, "h": 1600}, {"src": "https://img1.qunliao.info/fastdfs8/M00/15/6A/rBXRn2llLEOAZ3amAASIaaf10cE912.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/5605636_1_litpic.jpg", "w": 1046, "h": 945}], "5592173": [{"src": "https://img1.qunliao.info/fastdfs7/M00/E6/13/rBUC6Glbq5uAG_aMAAZ0Q-DphwQ735.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/5592173_1_body.jpg", "w": 1000, "h": 1600}, {"src": "https://img1.qunliao.info/fastdfs7/M00/52/D6/rBUBsmlbjtWAWsruAAsZMe4Jh_g486.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/5592173_0_body.jpg", "w": 1600, "h": 1067}], "6420379": [{"src": "https://img1.qunliao.info/fastdfs8/M00/92/E4/rBXRn2q9WTOAG1nHAAyKLSG_3Ws283.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6420379_0_body.jpg", "w": 1600, "h": 1067}, {"src": "https://img1.qunliao.info/fastdfs8/M00/92/F1/rBXRn2q9X92AAF6UAAEf5pdjrEs960.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6420379_1_body.jpg", "w": 713, "h": 962}], "6141483": [{"src": "https://img1.qunliao.info/fastdfs8/M00/F1/A5/rBXRDGp3AqOAVRXAAAISuK6Z3Os719.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6141483_0_body.jpg", "w": 1200, "h": 630}, {"src": "https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026/6141483_user_jorge.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6141483_user_jorge.jpg", "w": 1111, "h": 1600}], "5878593": [{"src": "https://img1.qunliao.info/fastdfs8/M00/EE/B9/rBXRDGoXNqaAEiv8ABXPFl7gup8216.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/5878593_0_body.jpg", "w": 1200, "h": 1600}, {"src": "https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026/5878593_user_gordon.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/5878593_user_gordon.jpg", "w": 1600, "h": 1066}], "6276857": [{"src": "https://img1.qunliao.info/fastdfs8/M00/45/8D/rBXRn2qW9DqACwdaABXxH-u_fB8599.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6276857_0_body.jpg", "w": 1200, "h": 1600}, {"src": "https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026/6276857_user_enzo.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6276857_user_enzo.jpg", "w": 1066, "h": 1600}]};
+    const ARTICLE_IMGS = {"6610648": [{"src": "https://img1.qunliao.info/fastdfs8/M00/E6/3C/1080x-/-/-/rBXRDGrsWumAdGO0AA0S2kprgfM365.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6610648_0_litpic.jpg", "w": 1080, "h": 720}, {"src": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6610648_1_vid.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6610648_1_vid.jpg", "w": 1276, "h": 718}], "6268973": [{"src": "https://img1.qunliao.info/fastdfs8/M00/42/7E/1080x-/-/-/rBXRDGqVmXSAc7WKAAgy8RtYKrs229.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6268973_0_body.jpg", "w": 1080, "h": 1350}, {"src": "https://img1.qunliao.info/fastdfs8/M00/42/A5/720x-/-/-/rBXRDGqVp0iAO_TWAAeRovZ29PU345.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6268973_1_body.jpg", "w": 720, "h": 900}], "6012103": [{"src": "https://img1.qunliao.info/fastdfs8/M00/7D/03/480x-/-/-/rBXRn2pNSVSARa6KAAWmLzYChv8922.png", "fb": "https://img1.qunliao.info/fastdfs8/M00/7D/03/rBXRn2pNSVSARa6KAAWmLzYChv8922.png", "w": 480, "h": 280}, {"src": "https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026-1080/6012103_user_ziko.jpg", "fb": "https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026/6012103_user_ziko.jpg", "w": 1080, "h": 720}], "6445971": [{"src": "https://img1.qunliao.info/fastdfs8/M00/A1/E3/480x-/-/-/rBXRn2rFQh6AeVhEAAhUKkC-r1s743.png", "fb": "https://img1.qunliao.info/fastdfs8/M00/A1/E3/rBXRn2rFQh6AeVhEAAhUKkC-r1s743.png", "w": 480, "h": 240}, {"src": "https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026-1080/6445971_user_cr7.jpg", "fb": "https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026/6445971_user_cr7.jpg", "w": 745, "h": 1080}], "5605636": [{"src": "https://img1.qunliao.info/fastdfs8/M00/16/93/720x-/-/-/rBXRDGllonWADyHUAARafleRCXQ588.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/5605636_0_body.jpg", "w": 720, "h": 1152}, {"src": "https://img1.qunliao.info/fastdfs8/M00/15/6A/960x-/-/-/rBXRn2llLEOAZ3amAASIaaf10cE912.jpg", "fb": "https://img1.qunliao.info/fastdfs8/M00/15/6A/rBXRn2llLEOAZ3amAASIaaf10cE912.jpg", "w": 960, "h": 867}], "5592173": [{"src": "https://img1.qunliao.info/fastdfs7/M00/E6/13/480x-/-/-/rBUC6Glbq5uAG_aMAAZ0Q-DphwQ735.jpg", "fb": "https://img1.qunliao.info/fastdfs7/M00/E6/13/rBUC6Glbq5uAG_aMAAZ0Q-DphwQ735.jpg", "w": 480, "h": 768}, {"src": "https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026-1080/5592173_0_body.jpg", "fb": "https://img1.qunliao.info/fastdfs7/M00/52/D6/rBUBsmlbjtWAWsruAAsZMe4Jh_g486.jpg", "w": 1080, "h": 720}], "6420379": [{"src": "https://img1.qunliao.info/fastdfs8/M00/92/E4/1080x-/-/-/rBXRn2q9WTOAG1nHAAyKLSG_3Ws283.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6420379_0_body.jpg", "w": 1080, "h": 720}, {"src": "https://img1.qunliao.info/fastdfs8/M00/92/F1/rBXRn2q9X92AAF6UAAEf5pdjrEs960.jpg", "fb": "https://dqd-mvp-2026.github.io/top10-news-2026/orig/6420379_1_body.jpg", "w": 713, "h": 962}], "6141483": [{"src": "https://img1.qunliao.info/fastdfs8/M00/F1/A5/480x-/-/-/rBXRDGp3AqOAVRXAAAISuK6Z3Os719.jpg", "fb": "https://img1.qunliao.info/fastdfs8/M00/F1/A5/rBXRDGp3AqOAVRXAAAISuK6Z3Os719.jpg", "w": 480, "h": 252}, {"src": "https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026-1080/6141483_user_jorge.jpg", "fb": "https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026/6141483_user_jorge.jpg", "w": 750, "h": 1080}], "5878593": [{"src": "https://img1.qunliao.info/fastdfs8/M00/EE/B9/480x-/-/-/rBXRDGoXNqaAEiv8ABXPFl7gup8216.jpg", "fb": "https://img1.qunliao.info/fastdfs8/M00/EE/B9/rBXRDGoXNqaAEiv8ABXPFl7gup8216.jpg", "w": 480, "h": 640}, {"src": "https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026-1080/5878593_user_gordon.jpg", "fb": "https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026/5878593_user_gordon.jpg", "w": 1080, "h": 720}], "6276857": [{"src": "https://img1.qunliao.info/fastdfs8/M00/45/8D/480x-/-/-/rBXRn2qW9DqACwdaABXxH-u_fB8599.jpg", "fb": "https://img1.qunliao.info/fastdfs8/M00/45/8D/rBXRn2qW9DqACwdaABXxH-u_fB8599.jpg", "w": 480, "h": 640}, {"src": "https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026-1080/6276857_user_enzo.jpg", "fb": "https://hhbhszxclkmdzsgbjkma.supabase.co/storage/v1/object/public/mvp-assets/top10-2026/6276857_user_enzo.jpg", "w": 720, "h": 1080}]};
 
     const NEWS = [
       {
@@ -1358,21 +1363,49 @@
       const deck = document.getElementById("deckMain");
       deck.innerHTML = coverHtml + issuesHtml + endingHtml;
 
-      // IntersectionObserver 联动右侧刻度条高亮
-      const ticks = Array.from(document.querySelectorAll(".rail-tick"));
+      // O(1) 右侧刻度高亮（零布局重排）+ 空闲帧全量预解码所有图片到显存（滑动零掉帧）
+      const tickMap = new Map();
+      let activeTick = null;
+      document.querySelectorAll(".rail-tick").forEach(t => {
+        tickMap.set(t.dataset.target, t);
+        if (t.classList.contains("active")) activeTick = t;
+      });
       const io = new IntersectionObserver(entries => {
-        entries.forEach(ent => {
+        for (let i = 0; i < entries.length; i++) {
+          const ent = entries[i];
           if (ent.isIntersecting) {
-            const id = ent.target.id;
-            ticks.forEach(t => t.classList.toggle("active", t.dataset.target === id));
+            const next = tickMap.get(ent.target.id);
+            if (next && next !== activeTick) {
+              if (activeTick) activeTick.classList.remove("active");
+              next.classList.add("active");
+              activeTick = next;
+            }
           }
-        });
+        }
       }, { root: deck, threshold: 0.55 });
 
       sheetIds.forEach(id => {
         const sec = document.getElementById(id);
         if (sec) io.observe(sec);
       });
+
+      // 首屏渲染后按序预解码后续页面全部图片，彻底消除翻页瞬间的图片解码卡顿
+      const prewarmImages = () => {
+        const imgs = Array.from(deck.querySelectorAll("img"));
+        let idx = 0;
+        const step = () => {
+          if (idx >= imgs.length) return;
+          const img = imgs[idx++];
+          if (img.decode) {
+            img.decode().catch(() => {}).finally(() => setTimeout(step, 16));
+          } else {
+            setTimeout(step, 16);
+          }
+        };
+        setTimeout(step, 120);
+      };
+      if (document.readyState === "complete") prewarmImages();
+      else window.addEventListener("load", prewarmImages, { once: true });
     }
 
     window.addEventListener("keydown", e => {
