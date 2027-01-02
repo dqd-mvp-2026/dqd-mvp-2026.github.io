@@ -1017,12 +1017,12 @@ function scrollToSheet(id) {
 const ONLINE_SHARE_URL = "https://dqd-mvp-2026.github.io/top10-news-2026/";
 
 function getCleanShareUrl() {
-  const raw = String(window.location.href || "").split("#")[0];
-  if (/^https?:\/\//i.test(raw) && !/localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|192\.168\./i.test(raw)) {
-    return raw;
-  }
-  return ONLINE_SHARE_URL;
-}
+      const raw = String(window.location.href || "").split("#")[0];
+      if (/^https?:\/\//i.test(raw) && !/localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|192\.168\.|budongqiudi\.com/i.test(raw)) {
+        return raw;
+      }
+      return ONLINE_SHARE_URL;
+    }
 
 function showToast(msg) {
   const t = document.getElementById("toastBox");
@@ -1055,16 +1055,14 @@ function copyTextSync(text) {
 }
 
 function shareChronicle() {
-  const url = getCleanShareUrl();
-  copyTextSync(url);
-  const sub = document.getElementById("endShareSub");
-  if (sub) {
-    sub.innerHTML = `✓ 已复制链接：<span style="user-select:all;-webkit-user-select:all;text-decoration:underline;">${url}</span>`;
-    sub.style.color = "var(--green-ink)";
-    sub.style.fontWeight = "700";
-  }
-  showToast(`✓ 已复制链接：${url}`);
-}
+      const url = getCleanShareUrl();
+      copyTextSync(url);
+      const t = document.getElementById("toastBox");
+      t.textContent = "✓ 链接已复制";
+      t.classList.add("on");
+      clearTimeout(window.__dqdToastTimer);
+      window.__dqdToastTimer = setTimeout(() => t.classList.remove("on"), 2200);
+    }
 
 function renderCoverTile(n) {
   const numStr = String(n.no).padStart(2, "0");
