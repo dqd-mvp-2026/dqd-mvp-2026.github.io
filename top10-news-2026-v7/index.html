@@ -325,20 +325,31 @@
     .cv-scatter-stage {
       position: absolute;
       inset: 0;
-      z-index: 1;
+      z-index: 2;
       overflow: hidden;
-      pointer-events: none;
       user-select: none;
     }
 
     .cv-print {
+      appearance: none;
+      -webkit-appearance: none;
       position: absolute;
       background: var(--cv-print-bg);
       border: 1px solid var(--cv-print-line);
       border-radius: 4px;
       padding: 5px 5px 14px 5px;
       box-shadow: var(--cv-print-shadow);
-      pointer-events: none;
+      cursor: pointer;
+      pointer-events: auto;
+      touch-action: pan-y;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      transition: opacity 0.14s ease;
+    }
+
+    .cv-print:active {
+      opacity: 0.84;
     }
 
     .cv-print-img {
@@ -1162,12 +1173,12 @@
       const cfg = COVER_SCATTER_LAYOUT[n.no] || { cx: 50, cy: 50, w: 28, asp: "1", rot: 0, z: 1 };
       const pos = cfg.pos || n.tilePos || "50% 20%";
       return `
-        <div class="cv-print ${topCls}" style="left:${cfg.cx}%;top:${cfg.cy}%;width:${cfg.w}%;z-index:${cfg.z};transform:translate(-50%,-50%) rotate(${cfg.rot}deg);">
+        <button type="button" class="cv-print ${topCls}" onclick="scrollToSheet('p${numStr}')" title="${n.titlePlain}" aria-label="跳转 NO.${numStr}：${n.titlePlain}" style="left:${cfg.cx}%;top:${cfg.cy}%;width:${cfg.w}%;z-index:${cfg.z};transform:translate(-50%,-50%) rotate(${cfg.rot}deg);">
           <div class="cv-print-img" style="aspect-ratio:${cfg.asp};">
-            <img style="object-position:${pos};" decoding="async" fetchpriority="high" src="${getImg(n.key, n.tileImgIdx || 0)}" onerror="this.onerror=null;this.src='${getImgFb(n.key, n.tileImgIdx || 0)}'" alt="" />
+            <img style="object-position:${pos};" decoding="async" fetchpriority="high" src="${getImg(n.key, n.tileImgIdx || 0)}" onerror="this.onerror=null;this.src='${getImgFb(n.key, n.tileImgIdx || 0)}'" alt="${n.titlePlain}" />
           </div>
           <span class="cv-print-no din">NO.${numStr}</span>
-        </div>
+        </button>
       `;
     }
 
@@ -1185,7 +1196,7 @@
       const coverHtml = `
         <section class="sheet" id="cover" aria-label="封面">
           <div class="wrap">
-            <div class="cv-scatter-stage" aria-hidden="true">
+            <div class="cv-scatter-stage" aria-label="十大新闻相册入口">
               ${NEWS.map(renderScatteredPhoto).join("")}
             </div>
 
@@ -1310,7 +1321,6 @@
                       </div>
                       <div class="hot-right">
                         <span class="din">👍 ${n.cmtUp.toLocaleString()}</span>
-                        <a class="hot-jump" href="${url}"${targetAttr}>去评论区 ›</a>
                       </div>
                     </div>
                     <div class="hot-txt">${n.cmtText}</div>
